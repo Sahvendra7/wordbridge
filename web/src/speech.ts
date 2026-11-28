@@ -9,7 +9,8 @@ export function joinResults(results: ArrayLike<ArrayLike<Alt>>): string {
 
 export function speechErrorMessage(code: string): string {
   switch (code) {
-    case "no-speech": case "audio-capture": return MIC;
+    case "no-speech": return "I didn't hear anything. Tap and talk to try again.";
+    case "audio-capture": return MIC;
     case "not-allowed": return "Microphone permission is off for this page";
     case "language-not-supported": return "On-device speech isn't installed";
     default: return "Speech stopped. You can type instead.";

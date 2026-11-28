@@ -23,3 +23,9 @@ export function searchMyWords(words: string[], cue: string, firstLetter?: string
   const letter = firstLetter?.toLowerCase();
   return words.filter((w) => (letter && w.startsWith(letter)) || w.split(/\W+/).some((p) => cueWords.has(p))).slice(0, 5);
 }
+
+const words = (s: string) => ` ${s.toLowerCase().replace(/\W+/g, " ").trim()} `;
+/** Drops anything that is or contains a saved word: on-device guesses can echo My words, and those must not reach the cloud. */
+export function withoutMyWords(items: string[], mine: string[]): string[] {
+  return items.filter((it) => !mine.some((w) => words(it).includes(words(w))));
+}

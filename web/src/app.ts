@@ -4,7 +4,7 @@ import tpl from "../../shared/prompt.txt?raw";
 import { fillPrompt, composeCue, type Category } from "./prompt.ts";
 import { guessPlan, nextAfterNotIt } from "./route.ts";
 import { isMedicineCue } from "./safety.ts";
-import { MyWords, searchMyWords } from "./mywords.ts";
+import { MyWords, searchMyWords, withoutMyWords } from "./mywords.ts";
 import { ask, askCloudWithRetry, guessModel, initFirebase, warmUp, type Guess } from "./ai.ts";
 import { Listener } from "./speech.ts";
 import { modelState, speechState, installSpeech, downloadModel, type ModelState, type SpeechState } from "./availability.ts";
@@ -178,8 +178,8 @@ async function notIt(): Promise<void> {
   if (next === "describe-again") return go("describe", COPY.again);
   s.busy = "Asking a bigger model…"; render();
   try {
-    // Escalation sends the cue history and rejected words only: never My words.
-    const g = await askCloudWithRetry(fillPrompt(tpl, L.parts.join(" … "), { rejected: L.rejected }));
+    // Escalation sends the cue history and rejected words only: never My words (Nano's guesses can echo them).
+    const g = await askCloudWithRetry(fillPrompt(tpl, L.parts.join(" … "), { rejected: withoutMyWords(L.rejected, myWords.list()) }));
     g.cands = g.cands.filter((c) => !L.rejected.includes(c));
     s.busy = "";
     return g.cands.length ? show(g) : go("describe", COPY.again);

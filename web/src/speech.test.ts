@@ -4,10 +4,10 @@ import { joinResults, speechErrorMessage } from "./speech.ts";
 
 test("joins all segments, not just the first", () =>
   assert.equal(joinResults([[{ transcript: "the thing you" }], [{ transcript: " cut bread  with" }]]), "the thing you cut bread with"));
-test("silent mic maps to the mic copy", () => {
-  assert.equal(speechErrorMessage("no-speech"), "Check that Chrome can use the microphone in System Settings");
-  assert.equal(speechErrorMessage("audio-capture"), "Check that Chrome can use the microphone in System Settings");
-});
+test("a broken mic maps to the mic copy", () =>
+  assert.equal(speechErrorMessage("audio-capture"), "Check that Chrome can use the microphone in System Settings"));
+test("a pause is not a mic fault", () =>
+  assert.equal(speechErrorMessage("no-speech"), "I didn't hear anything. Tap and talk to try again."));
 test("other errors map to their copy", () => {
   assert.equal(speechErrorMessage("not-allowed"), "Microphone permission is off for this page");
   assert.equal(speechErrorMessage("language-not-supported"), "On-device speech isn't installed");

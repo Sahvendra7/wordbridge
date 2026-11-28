@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { MyWords, searchMyWords } from "./mywords.ts";
+import { MyWords, searchMyWords, withoutMyWords } from "./mywords.ts";
 
 const memStore = () => {
   const m = new Map<string, string>();
@@ -15,3 +15,5 @@ test("MyWords add/list/clear de-dupes", () => {
 });
 test("searchMyWords by first letter and cue word", () =>
   assert.deepEqual(searchMyWords(["meera", "metformin", "ravi"], "my daughter", "m"), ["meera", "metformin"]));
+test("withoutMyWords drops saved words from text bound for the cloud", () =>
+  assert.deepEqual(withoutMyWords(["Meera", "key", "Aunt Meera", "dr. patel", "lock", "meerut"], ["meera", "dr patel"]), ["key", "lock", "meerut"]));

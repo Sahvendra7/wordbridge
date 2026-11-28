@@ -24,8 +24,20 @@ export function searchMyWords(words: string[], cue: string, firstLetter?: string
   return words.filter((w) => (letter && w.startsWith(letter)) || w.split(/\W+/).some((p) => cueWords.has(p))).slice(0, 5);
 }
 
-const words = (s: string) => ` ${s.toLowerCase().replace(/\W+/g, " ").trim()} `;
+const escRe = (w: string) => w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+/** Saved words as whole words, any case or punctuation, with an optional -s/-es plural. */
+function savedWordsRe(mine: string[]): RegExp | null {
+  const alts = mine.map((w) => w.toLowerCase().split(/[^\p{L}\p{N}]+/u).filter(Boolean).map(escRe).join("[^\\p{L}\\p{N}]+")).filter(Boolean).sort((a, b) => b.length - a.length); // longest first: "meera sharma" before "meera"
+  // shortcut: regular plurals only (knifes, boxes); irregular ones like "knives" are not matched.
+  return alts.length ? new RegExp(`(?<![\\p{L}\\p{N}])(?:${alts.join("|")})(?:e?s)?(?![\\p{L}\\p{N}])`, "giu") : null;
+}
 /** Drops anything that is or contains a saved word: on-device guesses can echo My words, and those must not reach the cloud. */
 export function withoutMyWords(items: string[], mine: string[]): string[] {
-  return items.filter((it) => !mine.some((w) => words(it).includes(words(w))));
+  const re = savedWordsRe(mine);
+  return re ? items.filter((it) => it.search(re) < 0) : items;
+}
+/** Replaces saved words in text bound for the cloud with "…". */
+export function redactMyWords(text: string, mine: string[]): string {
+  const re = savedWordsRe(mine);
+  return re ? text.replace(re, "…") : text;
 }

@@ -13,3 +13,20 @@ test("other errors map to their copy", () => {
   assert.equal(speechErrorMessage("language-not-supported"), "On-device speech isn't installed");
   assert.equal(speechErrorMessage("network"), "Speech stopped. You can type instead.");
 });
+
+import { Listener } from "./speech.ts";
+test("Chrome ending a session on its own is reported; a Stop we asked for is not", () => {
+  const made: any[] = [];
+  (globalThis as any).SpeechRecognition = class { processLocally = false; start() { made.push(this); } stop() {} };
+  let ended = 0;
+  const a = new Listener(() => {}, () => {}, () => ended++);
+  a.start();
+  made[0].onend();
+  assert.equal(ended, 1);
+  const b = new Listener(() => {}, () => {}, () => ended++);
+  b.start();
+  b.release();
+  made[1].onend();
+  assert.equal(ended, 1);
+  delete (globalThis as any).SpeechRecognition;
+});

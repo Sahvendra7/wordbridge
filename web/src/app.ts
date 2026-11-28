@@ -4,7 +4,7 @@ import tpl from "../../shared/prompt.txt?raw";
 import { fillPrompt, composeCue, type Category } from "./prompt.ts";
 import { guessPlan, nextAfterNotIt } from "./route.ts";
 import { isMedicineCue } from "./safety.ts";
-import { MyWords, searchMyWords, withoutMyWords } from "./mywords.ts";
+import { MyWords, searchMyWords, withoutMyWords, redactMyWords } from "./mywords.ts";
 import { ask, askCloudWithRetry, guessModel, initFirebase, warmUp, type Guess } from "./ai.ts";
 import { Listener } from "./speech.ts";
 import { modelState, speechState, installSpeech, downloadModel, type ModelState, type SpeechState } from "./availability.ts";
@@ -20,7 +20,7 @@ type Screen = "home" | "consent" | "describe" | "tiles" | "settings" | "eval";
 const CATEGORIES: Category[] = ["thing", "person", "place", "food", "action", "feeling", "medicine"];
 const COPY = {
   consent: "Send what you said to Google's Gemini to get better guesses? Your saved words are never sent.",
-  offline: "No connection. Try another way to describe it.",
+  offline: "No connection, so cloud help can't answer. Try describing it another way.",
   busy: "Cloud help is busy. Try again in a minute.",
   medicine: "Check with your doctor or pharmacist",
   empty: "No guesses. Try another way to describe it.",
@@ -70,22 +70,22 @@ function render(): void {
   const L = s.lookup;
   const views: Record<Screen, () => string> = {
     home: () => `
-      <h1>Wordbridge</h1>
+      <h1 tabindex="-1">Wordbridge</h1>
       ${banner()}
       ${s.message ? `<p class="note" role="status">${esc(s.message)}</p>` : ""}
       <button class="primary huge" data-act="find">Find a word</button>
       <p class="status">Cloud help: <b>${getConsent() ? "on" : "off"}</b> · <button class="link" data-act="settings">My words and settings</button></p>`,
     consent: () => `
-      <h1>Cloud help</h1>
+      <h1 tabindex="-1">Cloud help</h1>
       <p class="big">${esc(COPY.consent)}</p>
       <div class="row"><button class="primary" data-act="consent-yes">Yes</button><button data-act="consent-no">Not now</button></div>
       <p class="small">You can change this any time in Settings. Without it, everything stays on this device.</p>`,
     describe: () => `
       <div class="row top"><button data-act="home">Back</button></div>
-      <h1>Describe the word</h1>
+      <h1 tabindex="-1">Describe the word</h1>
       ${s.message ? `<p class="note" role="status">${esc(s.message)}</p>` : ""}
       ${s.speech === "ready" ? `<button class="mic ${s.listening ? "on" : ""}" data-act="mic" aria-pressed="${s.listening}">${s.listening ? "Stop" : "Tap and talk"}</button>
-        <p class="interim" aria-live="polite">${esc(s.interim)}</p>` : ""}
+        <p class="interim" aria-live="polite">${esc(s.interim)}</p>` : `<p class="small">${s.speech === "install" ? "Speech input needs Chrome's speech pack. Install it from the home screen, or type." : "Speech input isn't available in this browser. You can type."}</p>`}
       <label for="cue">What you said (you can change it)</label>
       <textarea id="cue" rows="3" placeholder="the thing… you cut bread with">${esc(s.draft)}</textarea>
       <p class="label">It's a…</p>
@@ -98,10 +98,12 @@ function render(): void {
       const med = isMedicineCue(L.parts.join(" "), L.category);
       return `
       <div class="row top"><button data-act="describe">Change what I said</button></div>
+      <h1 tabindex="-1" class="sr">Is it one of these?</h1>
       <p class="cue">“${esc(L.parts.at(-1) ?? "")}”</p>
       <p class="badge">${badge(g)}</p>
+      <p class="small">Tap a word to say it out loud. Then tap “That's it”.</p>
       ${med ? `<p class="warn" role="note">${COPY.medicine}</p>` : ""}
-      <div class="tiles">${g.cands.map((w) => `<button class="tile ${s.chosen === w ? "chosen" : ""}" data-act="tile" data-v="${esc(w)}">${esc(w)}${med ? `<small>${COPY.medicine}</small>` : ""}</button>`).join("")}</div>
+      <div class="tiles">${g.cands.map((w) => `<button class="tile ${s.chosen === w ? "chosen" : ""}" aria-pressed="${s.chosen === w}" data-act="tile" data-v="${esc(w)}">${esc(w)}${med ? `<small>${COPY.medicine}</small>` : ""}</button>`).join("")}</div>
       <div class="row answer">
         <button class="primary" data-act="yes" ${s.chosen ? "" : "disabled"}>That's it</button>
         <button data-act="notit" ${s.busy ? "disabled" : ""}>${s.busy ? esc(s.busy) : "Not it"}</button>
@@ -109,7 +111,7 @@ function render(): void {
     },
     settings: () => `
       <div class="row top"><button data-act="home">Back</button></div>
-      <h1>My words and settings</h1>
+      <h1 tabindex="-1">My words and settings</h1>
       <label class="switch"><input type="checkbox" data-act="consent-toggle" ${getConsent() ? "checked" : ""}> Cloud help</label>
       <p class="small">${esc(COPY.consent)}</p>
       <h2>My words</h2>
@@ -128,7 +130,7 @@ function render(): void {
       };
       return `
       <div class="row top"><button data-act="settings">Back</button></div>
-      <h1>Eval: 40 cues</h1>
+      <h1 tabindex="-1">Eval: 40 cues</h1>
       <p class="small">The published set (eval/cues-v1.json): synthetic cues written by the team, not from people with aphasia. A hit means a correct word is in the top 5. Bare v1 prompt, no My words. Source comes from the SDK's <code>inferenceSource</code>.</p>
       <div class="row"><button data-act="eval-run" data-v="device" ${s.evalRunning ? "disabled" : ""}>Run on this device</button>
       <button data-act="eval-run" data-v="cloud" ${s.evalRunning ? "disabled" : ""}>Run in the cloud (about 3 min)</button></div>
@@ -137,7 +139,17 @@ function render(): void {
       <tbody>${row("On this device", s.evalRows.device)}${row("Cloud", s.evalRows.cloud)}</tbody></table>`;
     },
   };
+  const f = document.activeElement as HTMLElement | null;
+  const key = f?.dataset.act ? `[data-act="${f.dataset.act}"]${f.dataset.v ? `[data-v="${CSS.escape(f.dataset.v)}"]` : ""}` : f?.id ? `#${f.id}` : "";
+  const sameScreen = $("#app").dataset.screen === s.screen;
+  const ta = $("#cue") as HTMLTextAreaElement | null;
+  if (ta && sameScreen) s.draft = ta.value; // a background re-render (model warm-up) must not wipe what they typed
   $("#app").innerHTML = views[s.screen]();
+  $("#app").dataset.screen = s.screen;
+  // Re-rendering replaces every element, so put keyboard focus back (or on the new screen's heading).
+  const el = ((sameScreen && key && document.querySelector(key)) || (!sameScreen && document.querySelector("h1")) || null) as HTMLElement | null;
+  el?.focus();
+  if (el instanceof HTMLTextAreaElement) el.selectionStart = el.value.length;
 }
 
 function go(screen: Screen, message = ""): void { s.screen = screen; s.message = message; render(); }
@@ -157,7 +169,10 @@ async function guess(): Promise<void> {
   }
   s.busy = "Thinking…"; render();
   try {
-    const g = await ask(guessModel(plan.mode), fillPrompt(tpl, cue, { myWords: plan.includeMyWords ? myWords.list() : [], rejected: L.rejected }));
+    // PREFER_ON_DEVICE may fall back to the cloud, so it never carries saved words (guessPlan keeps My words out of its prompt).
+    const mine = plan.mode === "PREFER_ON_DEVICE" ? myWords.list() : [];
+    const prompt = fillPrompt(tpl, redactMyWords(cue, mine), { myWords: plan.includeMyWords ? myWords.list() : [], rejected: withoutMyWords(L.rejected, mine) });
+    const g = await ask(guessModel(plan.mode), prompt);
     g.cands = g.cands.filter((c) => !L.rejected.includes(c));
     s.busy = "";
     return g.cands.length ? show(g) : go("describe", COPY.empty);
@@ -178,8 +193,9 @@ async function notIt(): Promise<void> {
   if (next === "describe-again") return go("describe", COPY.again);
   s.busy = "Asking a bigger model…"; render();
   try {
-    // Escalation sends the cue history and rejected words only: never My words (Nano's guesses can echo them).
-    const g = await askCloudWithRetry(fillPrompt(tpl, L.parts.join(" … "), { rejected: withoutMyWords(L.rejected, myWords.list()) }));
+    // Escalation sends the cue history and rejected words only, with saved words removed from both (Nano's guesses can echo them).
+    const mine = myWords.list();
+    const g = await askCloudWithRetry(fillPrompt(tpl, redactMyWords(L.parts.join(" … "), mine), { rejected: withoutMyWords(L.rejected, mine) }));
     g.cands = g.cands.filter((c) => !L.rejected.includes(c));
     s.busy = "";
     return g.cands.length ? show(g) : go("describe", COPY.again);
@@ -200,6 +216,7 @@ function toggleMic(): void {
   listener = new Listener(
     (text) => { s.interim = text; s.draft = [before, text].filter(Boolean).join(" "); const ta = $("#cue") as HTMLTextAreaElement | null; if (ta) ta.value = s.draft; $(".interim") && ($(".interim").textContent = text); },
     (msg) => { s.listening = false; go("describe", msg); },
+    () => { s.listening = false; s.interim = ""; render(); }, // Chrome stopped by itself: show "Tap and talk" again, keep the text
   );
   s.listening = true; s.interim = ""; render();
   listener.start();

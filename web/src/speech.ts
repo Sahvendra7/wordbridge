@@ -21,8 +21,10 @@ export class Listener {
   private rec: any;
   private onText: (text: string, final: boolean) => void;
   private onError: (msg: string) => void;
-  constructor(onText: (text: string, final: boolean) => void, onError: (msg: string) => void) {
-    this.onText = onText; this.onError = onError;
+  private onEnd: () => void;
+  /** onEnd: Chrome stopped listening by itself (silence, another app took the mic), not because of release(). */
+  constructor(onText: (text: string, final: boolean) => void, onError: (msg: string) => void, onEnd: () => void = () => {}) {
+    this.onText = onText; this.onError = onError; this.onEnd = onEnd;
   }
   start(): void {
     const SR = (globalThis as any).SpeechRecognition ?? (globalThis as any).webkitSpeechRecognition;
@@ -31,6 +33,7 @@ export class Listener {
     Object.assign(rec, { processLocally: true, lang: "en-US", continuous: true, interimResults: true });
     rec.onresult = (e: any) => this.onText(joinResults(e.results), e.results[e.results.length - 1]?.isFinal ?? false);
     rec.onerror = (e: any) => this.onError(speechErrorMessage(e.error));
+    rec.onend = () => { if (this.rec === rec) { this.rec = undefined; this.onEnd(); } };
     this.rec = rec;
     rec.start();
   }

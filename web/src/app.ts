@@ -58,10 +58,10 @@ function badge(g: Shown): string {
 
 function banner(): string {
   const parts: string[] = [];
-  if (s.model === "download") parts.push(`<button data-act="get-model">Get the on-device model</button>`);
+  if (s.model === "download") parts.push(`<p>Guesses run on this computer, using the AI model built into Chrome. Chrome needs to download it once. It is large and can take a while.</p><button data-act="get-model">Get the on-device model</button>`);
   if (s.model === "downloading" || s.progress >= 0) parts.push(`<label>Downloading the on-device model <progress max="1" value="${Math.max(s.progress, 0)}"></progress></label>`);
   if (s.model === "unsupported") parts.push(`<p>This browser can't run the on-device model.${getConsent() ? " Cloud help will answer instead." : " You can still search your saved words."}</p>`);
-  if (s.speech === "install") parts.push(`<button data-act="install-speech">Install speech pack</button>`);
+  if (s.speech === "install") parts.push(`<p>To talk instead of type, Chrome needs its speech pack. Speech stays on this computer.</p><button data-act="install-speech">Install speech pack</button>`);
   if (s.model === "ready" && !s.ready) parts.push(`<p>Getting ready…</p>`);
   return parts.length ? `<div class="banner" role="status">${parts.join("")}</div>` : "";
 }

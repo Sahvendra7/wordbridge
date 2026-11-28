@@ -1,0 +1,533 @@
+{
+  "summary": {
+    "hits": 39,
+    "n": 40,
+    "top5": 0.975,
+    "medianMs": 1849,
+    "sources": {
+      "in_cloud": 40
+    }
+  },
+  "rows": [
+    {
+      "id": 1,
+      "cands": [
+        "knife",
+        "bread knife",
+        "cutting board",
+        "toaster",
+        "butter knife"
+      ],
+      "hit": true,
+      "ms": 2001,
+      "source": "in_cloud"
+    },
+    {
+      "id": 2,
+      "cands": [
+        "hospital",
+        "clinic",
+        "emergency room",
+        "doctor's office",
+        "urgent care"
+      ],
+      "hit": true,
+      "ms": 2728,
+      "source": "in_cloud"
+    },
+    {
+      "id": 3,
+      "cands": [
+        "pressure cooker",
+        "rice cooker",
+        "cooker",
+        "steamer",
+        "pot"
+      ],
+      "hit": true,
+      "ms": 1156,
+      "source": "in_cloud"
+    },
+    {
+      "id": 4,
+      "cands": [
+        "son-in-law",
+        "husband",
+        "boy",
+        "child",
+        "spouse"
+      ],
+      "hit": true,
+      "ms": 1894,
+      "source": "in_cloud"
+    },
+    {
+      "id": 5,
+      "cands": [
+        "aspirin",
+        "tylenol",
+        "advil",
+        "painkiller",
+        "ibuprofen"
+      ],
+      "hit": true,
+      "ms": 1767,
+      "source": "in_cloud"
+    },
+    {
+      "id": 6,
+      "cands": [
+        "tuk-tuk",
+        "rickshaw",
+        "jeepney",
+        "grocery cart",
+        "songthaew"
+      ],
+      "hit": true,
+      "ms": 2267,
+      "source": "in_cloud"
+    },
+    {
+      "id": 7,
+      "cands": [
+        "toothpaste",
+        "toothbrush",
+        "mint",
+        "gel",
+        "floss"
+      ],
+      "hit": true,
+      "ms": 1949,
+      "source": "in_cloud"
+    },
+    {
+      "id": 8,
+      "cands": [
+        "plumber",
+        "fixing leaks",
+        "pipe repair",
+        "water man",
+        "handyman"
+      ],
+      "hit": true,
+      "ms": 1849,
+      "source": "in_cloud"
+    },
+    {
+      "id": 9,
+      "cands": [
+        "elbow",
+        "joint",
+        "forearm",
+        "armpit",
+        "wrist"
+      ],
+      "hit": true,
+      "ms": 2186,
+      "source": "in_cloud"
+    },
+    {
+      "id": 10,
+      "cands": [
+        "remote control",
+        "remote",
+        "clicker",
+        "channel changer",
+        "control"
+      ],
+      "hit": true,
+      "ms": 1813,
+      "source": "in_cloud"
+    },
+    {
+      "id": 11,
+      "cands": [
+        "thermometer",
+        "temperature",
+        "oral thermometer",
+        "digital thermometer",
+        "mercury thermometer"
+      ],
+      "hit": true,
+      "ms": 1745,
+      "source": "in_cloud"
+    },
+    {
+      "id": 12,
+      "cands": [
+        "pencil",
+        "erasable pen",
+        "chalk",
+        "crayon",
+        "marker"
+      ],
+      "hit": true,
+      "ms": 1882,
+      "source": "in_cloud"
+    },
+    {
+      "id": 13,
+      "cands": [
+        "roti",
+        "chapati",
+        "tortilla",
+        "pita",
+        "naan"
+      ],
+      "hit": true,
+      "ms": 1811,
+      "source": "in_cloud"
+    },
+    {
+      "id": 14,
+      "cands": [
+        "blood pressure cuff",
+        "cuff",
+        "sphygmomanometer",
+        "monitor",
+        "band"
+      ],
+      "hit": true,
+      "ms": 1699,
+      "source": "in_cloud"
+    },
+    {
+      "id": 15,
+      "cands": [
+        "peacock",
+        "flamingo",
+        "swan",
+        "dove",
+        "stork"
+      ],
+      "hit": true,
+      "ms": 1684,
+      "source": "in_cloud"
+    },
+    {
+      "id": 16,
+      "cands": [
+        "cane",
+        "crutch",
+        "walker",
+        "walking stick",
+        "prosthetic"
+      ],
+      "hit": true,
+      "ms": 1768,
+      "source": "in_cloud"
+    },
+    {
+      "id": 17,
+      "cands": [
+        "pharmacy",
+        "chemist",
+        "drugstore",
+        "apothecary",
+        "dispensary"
+      ],
+      "hit": true,
+      "ms": 1624,
+      "source": "in_cloud"
+    },
+    {
+      "id": 18,
+      "cands": [
+        "atm",
+        "cash machine",
+        "automatic teller machine",
+        "cash dispenser",
+        "money machine"
+      ],
+      "hit": true,
+      "ms": 1955,
+      "source": "in_cloud"
+    },
+    {
+      "id": 19,
+      "cands": [
+        "light bulb",
+        "light fixture",
+        "chandelier",
+        "lamp",
+        "ceiling light"
+      ],
+      "hit": true,
+      "ms": 1745,
+      "source": "in_cloud"
+    },
+    {
+      "id": 20,
+      "cands": [
+        "electric kettle",
+        "kettle",
+        "teapot",
+        "urn",
+        "hot pot"
+      ],
+      "hit": true,
+      "ms": 2108,
+      "source": "in_cloud"
+    },
+    {
+      "id": 21,
+      "cands": [
+        "umbrella",
+        "parasol",
+        "awning",
+        "roof",
+        "raincoat"
+      ],
+      "hit": true,
+      "ms": 2101,
+      "source": "in_cloud"
+    },
+    {
+      "id": 22,
+      "cands": [
+        "mirror",
+        "looking glass",
+        "medicine cabinet",
+        "picture",
+        "clock"
+      ],
+      "hit": true,
+      "ms": 1949,
+      "source": "in_cloud"
+    },
+    {
+      "id": 23,
+      "cands": [
+        "bat",
+        "vampire bat",
+        "fruit bat",
+        "flying fox",
+        "nocturnal animal"
+      ],
+      "hit": true,
+      "ms": 1962,
+      "source": "in_cloud"
+    },
+    {
+      "id": 24,
+      "cands": [
+        "password",
+        "username",
+        "login",
+        "pin",
+        "enter"
+      ],
+      "hit": false,
+      "ms": 1976,
+      "source": "in_cloud"
+    },
+    {
+      "id": 25,
+      "cands": [
+        "coffee",
+        "espresso",
+        "cappuccino",
+        "latte",
+        "cup of joe"
+      ],
+      "hit": true,
+      "ms": 1697,
+      "source": "in_cloud"
+    },
+    {
+      "id": 26,
+      "cands": [
+        "smartphone",
+        "phone",
+        "remote",
+        "ring",
+        "watch"
+      ],
+      "hit": true,
+      "ms": 1654,
+      "source": "in_cloud"
+    },
+    {
+      "id": 27,
+      "cands": [
+        "jalapeno",
+        "chili pepper",
+        "serrano pepper",
+        "wasabi",
+        "cayenne"
+      ],
+      "hit": true,
+      "ms": 1941,
+      "source": "in_cloud"
+    },
+    {
+      "id": 28,
+      "cands": [
+        "tire",
+        "spare tire",
+        "flat tire",
+        "wheel",
+        "tubeless"
+      ],
+      "hit": true,
+      "ms": 1858,
+      "source": "in_cloud"
+    },
+    {
+      "id": 29,
+      "cands": [
+        "grandfather",
+        "grandpa",
+        "grandad",
+        "grandfather's",
+        "grandparent"
+      ],
+      "hit": true,
+      "ms": 1922,
+      "source": "in_cloud"
+    },
+    {
+      "id": 30,
+      "cands": [
+        "shower",
+        "bath",
+        "coffee",
+        "tea",
+        "hot tub"
+      ],
+      "hit": true,
+      "ms": 1772,
+      "source": "in_cloud"
+    },
+    {
+      "id": 31,
+      "cands": [
+        "newspaper",
+        "morning paper",
+        "daily news",
+        "the press",
+        "morning edition"
+      ],
+      "hit": true,
+      "ms": 1747,
+      "source": "in_cloud"
+    },
+    {
+      "id": 32,
+      "cands": [
+        "vaccine",
+        "shot",
+        "immunization",
+        "booster",
+        "flu shot"
+      ],
+      "hit": true,
+      "ms": 1818,
+      "source": "in_cloud"
+    },
+    {
+      "id": 33,
+      "cands": [
+        "thunder",
+        "lightning storm",
+        "thunderstorm",
+        "lightning",
+        "boom"
+      ],
+      "hit": true,
+      "ms": 1650,
+      "source": "in_cloud"
+    },
+    {
+      "id": 34,
+      "cands": [
+        "fry",
+        "sauté",
+        "pan-fry",
+        "deep-fry",
+        "sear"
+      ],
+      "hit": true,
+      "ms": 1870,
+      "source": "in_cloud"
+    },
+    {
+      "id": 35,
+      "cands": [
+        "laundry",
+        "washing machine",
+        "wash",
+        "detergent",
+        "clean clothes"
+      ],
+      "hit": true,
+      "ms": 1576,
+      "source": "in_cloud"
+    },
+    {
+      "id": 36,
+      "cands": [
+        "sleep",
+        "dream",
+        "pray",
+        "rest",
+        "snore"
+      ],
+      "hit": true,
+      "ms": 1827,
+      "source": "in_cloud"
+    },
+    {
+      "id": 37,
+      "cands": [
+        "lonely",
+        "homesick",
+        "missing someone",
+        "isolated",
+        "abandoned"
+      ],
+      "hit": true,
+      "ms": 1833,
+      "source": "in_cloud"
+    },
+    {
+      "id": 38,
+      "cands": [
+        "rent",
+        "mortgage",
+        "lease",
+        "landlord",
+        "payment"
+      ],
+      "hit": true,
+      "ms": 2031,
+      "source": "in_cloud"
+    },
+    {
+      "id": 39,
+      "cands": [
+        "dog",
+        "puppy",
+        "hound",
+        "canine",
+        "barking dog"
+      ],
+      "hit": true,
+      "ms": 2316,
+      "source": "in_cloud"
+    },
+    {
+      "id": 40,
+      "cands": [
+        "alarm clock",
+        "alarm",
+        "buzzer",
+        "clock",
+        "timer"
+      ],
+      "hit": true,
+      "ms": 1649,
+      "source": "in_cloud"
+    }
+  ]
+}

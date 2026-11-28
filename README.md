@@ -86,6 +86,8 @@ Debug-token flow for development:
 2. In the Firebase console, open App Check → Apps → your web app → ⋮ → **Manage debug tokens**, and add that exact value.
 3. Restart `npm run dev`. The App Check exchange (`exchangeDebugToken`) should return 200.
 
+The Firebase SDK also prints the debug token in the browser console during development, so don't paste local console logs into issues or chats.
+
 A test (`web/src/build.test.ts`) builds the app with a fake debug token in the environment and fails if that token appears in the bundle.
 
 ## Tests and results

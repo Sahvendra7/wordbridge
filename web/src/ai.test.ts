@@ -19,3 +19,17 @@ test("non-429 errors are not retried", async () => {
   await assert.rejects(askCloudWithRetry("p", async (ms) => { waits.push(ms); }, async () => { throw new Error("offline"); }), /offline/);
   assert.deepEqual(waits, []);
 });
+
+import { debugTokenSetting, isLocalDevHost } from "./ai.ts";
+test("debug token setting: 'true' asks the SDK to generate one; empty means none", () => {
+  assert.equal(debugTokenSetting("true"), true);
+  assert.equal(debugTokenSetting("1b2c3d4e-0000-4000-8000-000000000000"), "1b2c3d4e-0000-4000-8000-000000000000");
+  assert.equal(debugTokenSetting(""), undefined);
+  assert.equal(debugTokenSetting(undefined), undefined);
+  assert.equal(debugTokenSetting("  "), undefined);
+});
+test("debug tokens are only honoured on local dev hosts", () => {
+  assert.ok(isLocalDevHost("localhost"));
+  assert.ok(isLocalDevHost("127.0.0.1"));
+  assert.ok(!isLocalDevHost("wordbridge-hybrid-cxeg.web.app"));
+});

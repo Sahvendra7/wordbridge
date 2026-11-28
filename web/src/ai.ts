@@ -16,17 +16,26 @@ let app: FirebaseApp | undefined;
 let ai: AI | undefined;
 const models = new Map<string, TextModel>();
 
-export function initFirebase(): void {
+export type AppCheckOptions = { siteKey?: string; debugToken?: string | true };
+
+/** "true" asks the SDK to generate a token and print it in the console; a UUID reuses a registered one. */
+export function debugTokenSetting(raw: string | undefined): string | true | undefined {
+  const v = raw?.trim();
+  return !v ? undefined : v === "true" ? true : v;
+}
+export const isLocalDevHost = (host: string): boolean => host === "localhost" || host === "127.0.0.1";
+
+/** The browser entry (app.ts) passes App Check options; the Node eval runner passes none. */
+export function initFirebase(opts: AppCheckOptions = {}): void {
   if (app) return;
-  const env = (import.meta as { env?: Record<string, string> }).env ?? {};
-  if (typeof location !== "undefined" && location.hostname === "localhost" && env.VITE_APPCHECK_DEBUG_TOKEN) {
-    (self as unknown as { FIREBASE_APPCHECK_DEBUG_TOKEN: string }).FIREBASE_APPCHECK_DEBUG_TOKEN = env.VITE_APPCHECK_DEBUG_TOKEN;
+  if (opts.debugToken && typeof location !== "undefined" && isLocalDevHost(location.hostname)) {
+    (self as unknown as { FIREBASE_APPCHECK_DEBUG_TOKEN: string | true }).FIREBASE_APPCHECK_DEBUG_TOKEN = opts.debugToken;
   }
   app = initializeApp(config);
   // A missing key can't ship unnoticed: with App Check enforced (plan Task 8) every AI call would fail.
-  if (env.VITE_RECAPTCHA_SITE_KEY) {
-    initializeAppCheck(app, { provider: new ReCaptchaEnterpriseProvider(env.VITE_RECAPTCHA_SITE_KEY), isTokenAutoRefreshEnabled: true });
-  } else console.error("App Check is OFF: set VITE_RECAPTCHA_SITE_KEY in web/.env.local");
+  if (opts.siteKey) {
+    initializeAppCheck(app, { provider: new ReCaptchaEnterpriseProvider(opts.siteKey), isTokenAutoRefreshEnabled: true });
+  } else if (typeof location !== "undefined") console.error("App Check is OFF: set VITE_RECAPTCHA_SITE_KEY in web/.env.local");
   ai = getAI(app, { backend: new GoogleAIBackend() });
 }
 

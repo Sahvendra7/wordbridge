@@ -9,6 +9,7 @@ import { ask, askCloudWithRetry, guessModel, initFirebase, warmUp, type Guess } 
 import { Listener } from "./speech.ts";
 import { modelState, speechState, installSpeech, downloadModel, type ModelState, type SpeechState } from "./availability.ts";
 import { getConsent, setConsent, consentAsked } from "./consent.ts";
+import { appCheckOptions } from "./appcheck.ts";
 import { runEval, summarize, type EvalRow, type Cue } from "./eval.ts";
 import cueFile from "../../eval/cues-v1.json";
 
@@ -249,6 +250,6 @@ async function refresh(): Promise<void> {
   if (s.model === "ready" && !s.ready) { await warmUp(); s.ready = true; render(); }
 }
 
-initFirebase();
+initFirebase(appCheckOptions());
 render();
 refresh();

@@ -1,0 +1,16 @@
+{
+  "name": "wordbridge-web",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "test": "node --test --experimental-strip-types --no-warnings 'src/*.test.ts'"
+  },
+  "dependencies": {
+    "firebase": "13.4.0"
+  },
+  "devDependencies": {
+    "vite": "^8.4.0"
+  }
+}

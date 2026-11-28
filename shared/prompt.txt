@@ -1,0 +1,4 @@
+A person with aphasia is trying to say a word they can't find. They described it like this:
+"{cue}"
+List the 5 most likely words or short phrases they mean, most likely first, one per line.
+Rules: everyday words only; no numbering, no explanations; do not answer with a word that is just one of the words they already said.

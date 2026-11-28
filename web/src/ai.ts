@@ -19,7 +19,7 @@ const models = new Map<string, TextModel>();
 export function initFirebase(): void {
   if (app) return;
   const env = (import.meta as { env?: Record<string, string> }).env ?? {};
-  if (location.hostname === "localhost" && env.VITE_APPCHECK_DEBUG_TOKEN) {
+  if (typeof location !== "undefined" && location.hostname === "localhost" && env.VITE_APPCHECK_DEBUG_TOKEN) {
     (self as unknown as { FIREBASE_APPCHECK_DEBUG_TOKEN: string }).FIREBASE_APPCHECK_DEBUG_TOKEN = env.VITE_APPCHECK_DEBUG_TOKEN;
   }
   app = initializeApp(config);

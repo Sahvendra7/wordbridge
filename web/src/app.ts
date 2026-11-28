@@ -9,10 +9,12 @@ import { ask, askCloudWithRetry, guessModel, initFirebase, warmUp, type Guess } 
 import { Listener } from "./speech.ts";
 import { modelState, speechState, installSpeech, downloadModel, type ModelState, type SpeechState } from "./availability.ts";
 import { getConsent, setConsent, consentAsked } from "./consent.ts";
+import { runEval, summarize, type EvalRow, type Cue } from "./eval.ts";
+import cueFile from "../../eval/cues-v1.json";
 
 type Shown = Omit<Guess, "source"> & { source: Guess["source"] | "mywords" };
 type Lookup = { parts: string[]; category?: Category; firstLetter?: string; rejected: string[]; notItCount: number };
-type Screen = "home" | "consent" | "describe" | "tiles" | "settings";
+type Screen = "home" | "consent" | "describe" | "tiles" | "settings" | "eval";
 
 const CATEGORIES: Category[] = ["thing", "person", "place", "food", "action", "feeling", "medicine"];
 const COPY = {
@@ -39,6 +41,8 @@ const s = {
   chosen: "",
   message: "",
   busy: "",
+  evalRows: { device: [] as EvalRow[], cloud: [] as EvalRow[] },
+  evalRunning: "",
 };
 let listener: Listener | undefined;
 
@@ -113,7 +117,24 @@ function render(): void {
       <ul class="words">${myWords.list().map((w) => `<li>${esc(w)}</li>`).join("") || "<li>None yet</li>"}</ul>
       <button data-act="clear-words">Clear My words</button>
       <h2>About</h2>
-      <p class="small">Wordbridge is a word-finding aid for conversation, not therapy. Guesses run on this device first; cloud help is used only if you turn it on.</p>`,
+      <p class="small">Wordbridge is a word-finding aid for conversation, not therapy. Guesses run on this device first; cloud help is used only if you turn it on.</p>
+      <button data-act="eval">Run the 40-cue eval (for judges)</button>`,
+    eval: () => {
+      const row = (name: string, rows: EvalRow[]) => {
+        if (!rows.length) return `<tr><th>${name}</th><td colspan="4">not run</td></tr>`;
+        const m = summarize(rows);
+        return `<tr><th>${name}</th><td>${m.hits}/${m.n}</td><td>${(m.top5 * 100).toFixed(1)}%</td><td>${(m.medianMs / 1000).toFixed(2)} s</td><td>${esc(Object.entries(m.sources).map(([k, v]) => `${k} ${v}`).join(", "))}</td></tr>`;
+      };
+      return `
+      <div class="row top"><button data-act="settings">Back</button></div>
+      <h1>Eval: 40 cues</h1>
+      <p class="small">The published set (eval/cues-v1.json): synthetic cues written by the team, not from people with aphasia. A hit means a correct word is in the top 5. Bare v1 prompt, no My words. Source comes from the SDK's <code>inferenceSource</code>.</p>
+      <div class="row"><button data-act="eval-run" data-v="device" ${s.evalRunning ? "disabled" : ""}>Run on this device</button>
+      <button data-act="eval-run" data-v="cloud" ${s.evalRunning ? "disabled" : ""}>Run in the cloud (about 3 min)</button></div>
+      ${s.evalRunning ? `<p role="status">${esc(s.evalRunning)}</p>` : ""}
+      <table class="eval"><thead><tr><th>Path</th><th>Hits</th><th>Top-5</th><th>Median</th><th>Source</th></tr></thead>
+      <tbody>${row("On this device", s.evalRows.device)}${row("Cloud", s.evalRows.cloud)}</tbody></table>`;
+    },
   };
   $("#app").innerHTML = views[s.screen]();
 }
@@ -202,6 +223,15 @@ document.addEventListener("click", async (ev) => {
     case "tile": s.chosen = v; speak(v); return render();
     case "yes": myWords.add(s.chosen); return go("home", `Saved “${s.chosen}” to My words.`);
     case "notit": return notIt();
+    case "eval": return go("eval");
+    case "eval-run": {
+      const path = v as "device" | "cloud";
+      const cues = (cueFile as { cues: Cue[] }).cues;
+      s.evalRows[path] = [];
+      s.evalRunning = `Running ${path}: 0/${cues.length}`; render();
+      await runEval(path, cues, tpl, (r) => { s.evalRows[path].push(r); s.evalRunning = `Running ${path}: ${s.evalRows[path].length}/${cues.length}`; render(); });
+      s.evalRunning = ""; return render();
+    }
     case "add-word": myWords.add(($("#newword") as HTMLInputElement).value); return render();
     case "clear-words": myWords.clear(); return render();
     case "get-model": s.progress = 0; render(); await downloadModel((f) => { s.progress = f; const p = document.querySelector("progress"); if (p) p.value = f; }); s.progress = -1; return refresh();

@@ -48,3 +48,5 @@ textarea, input { width: 100%; border: 2px solid var(--line); border-radius: 14p
 .words { padding-left: 1.2em; }
 .switch { display: flex; gap: 12px; align-items: center; }
 .switch input { width: 28px; height: 28px; }
+.eval { width: 100%; border-collapse: collapse; margin-top: 16px; font-size: 18px; }
+.eval th, .eval td { text-align: left; padding: 8px; border-bottom: 1px solid var(--line); }

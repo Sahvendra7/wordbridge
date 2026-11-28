@@ -1,0 +1,224 @@
+// Wordbridge web app: describe a word → five guesses (on-device first) → tap to speak → "That's it" / "Not it".
+import "./style.css";
+import tpl from "../../shared/prompt.txt?raw";
+import { fillPrompt, composeCue, type Category } from "./prompt.ts";
+import { guessPlan, nextAfterNotIt } from "./route.ts";
+import { isMedicineCue } from "./safety.ts";
+import { MyWords, searchMyWords } from "./mywords.ts";
+import { ask, askCloudWithRetry, guessModel, initFirebase, warmUp, type Guess } from "./ai.ts";
+import { Listener } from "./speech.ts";
+import { modelState, speechState, installSpeech, downloadModel, type ModelState, type SpeechState } from "./availability.ts";
+import { getConsent, setConsent, consentAsked } from "./consent.ts";
+
+type Shown = Omit<Guess, "source"> & { source: Guess["source"] | "mywords" };
+type Lookup = { parts: string[]; category?: Category; firstLetter?: string; rejected: string[]; notItCount: number };
+type Screen = "home" | "consent" | "describe" | "tiles" | "settings";
+
+const CATEGORIES: Category[] = ["thing", "person", "place", "food", "action", "feeling", "medicine"];
+const COPY = {
+  consent: "Send what you said to Google's Gemini to get better guesses? Your saved words are never sent.",
+  offline: "No connection. Try another way to describe it.",
+  busy: "Cloud help is busy. Try again in a minute.",
+  medicine: "Check with your doctor or pharmacist",
+  empty: "No guesses. Try another way to describe it.",
+  again: "Try describing it another way, or pick what kind of word it is.",
+};
+
+const myWords = new MyWords(localStorage);
+const s = {
+  screen: "home" as Screen,
+  model: "unsupported" as ModelState,
+  speech: "unsupported" as SpeechState,
+  progress: -1,
+  ready: false,
+  lookup: newLookup(),
+  draft: "",
+  interim: "",
+  listening: false,
+  shown: null as Shown | null,
+  chosen: "",
+  message: "",
+  busy: "",
+};
+let listener: Listener | undefined;
+
+function newLookup(): Lookup { return { parts: [], rejected: [], notItCount: 0 }; }
+const esc = (t: string) => t.replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
+const $ = (sel: string) => document.querySelector(sel) as HTMLElement;
+
+function badge(g: Shown): string {
+  if (g.source === "mywords") return "From My words";
+  return `${g.source === "on_device" ? "On this device" : "Cloud"} · ${(g.ms / 1000).toFixed(1)} s`;
+}
+
+function banner(): string {
+  const parts: string[] = [];
+  if (s.model === "download") parts.push(`<button data-act="get-model">Get the on-device model</button>`);
+  if (s.model === "downloading" || s.progress >= 0) parts.push(`<label>Downloading the on-device model <progress max="1" value="${Math.max(s.progress, 0)}"></progress></label>`);
+  if (s.model === "unsupported") parts.push(`<p>This browser can't run the on-device model.${getConsent() ? " Cloud help will answer instead." : " You can still search your saved words."}</p>`);
+  if (s.speech === "install") parts.push(`<button data-act="install-speech">Install speech pack</button>`);
+  if (s.model === "ready" && !s.ready) parts.push(`<p>Getting ready…</p>`);
+  return parts.length ? `<div class="banner" role="status">${parts.join("")}</div>` : "";
+}
+
+function render(): void {
+  const L = s.lookup;
+  const views: Record<Screen, () => string> = {
+    home: () => `
+      <h1>Wordbridge</h1>
+      ${banner()}
+      ${s.message ? `<p class="note" role="status">${esc(s.message)}</p>` : ""}
+      <button class="primary huge" data-act="find">Find a word</button>
+      <p class="status">Cloud help: <b>${getConsent() ? "on" : "off"}</b> · <button class="link" data-act="settings">My words and settings</button></p>`,
+    consent: () => `
+      <h1>Cloud help</h1>
+      <p class="big">${esc(COPY.consent)}</p>
+      <div class="row"><button class="primary" data-act="consent-yes">Yes</button><button data-act="consent-no">Not now</button></div>
+      <p class="small">You can change this any time in Settings. Without it, everything stays on this device.</p>`,
+    describe: () => `
+      <div class="row top"><button data-act="home">Back</button></div>
+      <h1>Describe the word</h1>
+      ${s.message ? `<p class="note" role="status">${esc(s.message)}</p>` : ""}
+      ${s.speech === "ready" ? `<button class="mic ${s.listening ? "on" : ""}" data-act="mic" aria-pressed="${s.listening}">${s.listening ? "Stop" : "Tap and talk"}</button>
+        <p class="interim" aria-live="polite">${esc(s.interim)}</p>` : ""}
+      <label for="cue">What you said (you can change it)</label>
+      <textarea id="cue" rows="3" placeholder="the thing… you cut bread with">${esc(s.draft)}</textarea>
+      <p class="label">It's a…</p>
+      <div class="chips">${CATEGORIES.map((c) => `<button data-act="cat" data-v="${c}" aria-pressed="${L.category === c}">${c}</button>`).join("")}</div>
+      <p class="label">It starts with…</p>
+      <div class="letters">${[..."ABCDEFGHIJKLMNOPQRSTUVWXYZ"].map((l) => `<button data-act="letter" data-v="${l}" aria-pressed="${L.firstLetter === l}">${l}</button>`).join("")}</div>
+      <button class="primary huge" data-act="guess" ${s.busy ? "disabled" : ""}>${s.busy ? esc(s.busy) : "Find it"}</button>`,
+    tiles: () => {
+      const g = s.shown!;
+      const med = isMedicineCue(L.parts.join(" "), L.category);
+      return `
+      <div class="row top"><button data-act="describe">Change what I said</button></div>
+      <p class="cue">“${esc(L.parts.at(-1) ?? "")}”</p>
+      <p class="badge">${badge(g)}</p>
+      ${med ? `<p class="warn" role="note">${COPY.medicine}</p>` : ""}
+      <div class="tiles">${g.cands.map((w) => `<button class="tile ${s.chosen === w ? "chosen" : ""}" data-act="tile" data-v="${esc(w)}">${esc(w)}${med ? `<small>${COPY.medicine}</small>` : ""}</button>`).join("")}</div>
+      <div class="row answer">
+        <button class="primary" data-act="yes" ${s.chosen ? "" : "disabled"}>That's it</button>
+        <button data-act="notit" ${s.busy ? "disabled" : ""}>${s.busy ? esc(s.busy) : "Not it"}</button>
+      </div>`;
+    },
+    settings: () => `
+      <div class="row top"><button data-act="home">Back</button></div>
+      <h1>My words and settings</h1>
+      <label class="switch"><input type="checkbox" data-act="consent-toggle" ${getConsent() ? "checked" : ""}> Cloud help</label>
+      <p class="small">${esc(COPY.consent)}</p>
+      <h2>My words</h2>
+      <p class="small">Names, places and medicines you often need. They stay on this device.</p>
+      <div class="row"><input id="newword" aria-label="Add a word" placeholder="Meera"><button data-act="add-word">Add</button></div>
+      <ul class="words">${myWords.list().map((w) => `<li>${esc(w)}</li>`).join("") || "<li>None yet</li>"}</ul>
+      <button data-act="clear-words">Clear My words</button>
+      <h2>About</h2>
+      <p class="small">Wordbridge is a word-finding aid for conversation, not therapy. Guesses run on this device first; cloud help is used only if you turn it on.</p>`,
+  };
+  $("#app").innerHTML = views[s.screen]();
+}
+
+function go(screen: Screen, message = ""): void { s.screen = screen; s.message = message; render(); }
+function show(g: Shown): void { s.shown = g; s.chosen = ""; s.busy = ""; go("tiles"); }
+
+async function guess(): Promise<void> {
+  const L = s.lookup;
+  const text = ($("#cue") as HTMLTextAreaElement | null)?.value.trim() ?? s.draft;
+  s.draft = text;
+  const cue = composeCue({ text, category: L.category, firstLetter: L.firstLetter });
+  if (!cue) return go("describe", "Say or type a few words about it first.");
+  L.parts.push(cue);
+  const plan = guessPlan({ consent: getConsent(), online: navigator.onLine, modelReady: s.model === "ready", hasMyWords: myWords.list().length > 0 });
+  if (plan === "mywords-search") {
+    const cands = searchMyWords(myWords.list(), cue, L.firstLetter);
+    return cands.length ? show({ cands, source: "mywords", ms: 0 }) : go("describe", COPY.empty);
+  }
+  s.busy = "Thinking…"; render();
+  try {
+    const g = await ask(guessModel(plan.mode), fillPrompt(tpl, cue, { myWords: plan.includeMyWords ? myWords.list() : [], rejected: L.rejected }));
+    g.cands = g.cands.filter((c) => !L.rejected.includes(c));
+    s.busy = "";
+    return g.cands.length ? show(g) : go("describe", COPY.empty);
+  } catch {
+    s.busy = "";
+    L.notItCount = 0;
+    s.shown = null; // nothing was shown, so nothing is rejected
+    return notIt(); // a local failure counts as a miss
+  }
+}
+
+async function notIt(): Promise<void> {
+  const L = s.lookup;
+  L.rejected.push(...(s.shown?.cands ?? []));
+  L.notItCount += 1;
+  const next = nextAfterNotIt({ notItCount: L.notItCount, consent: getConsent(), online: navigator.onLine });
+  if (next === "offline") return go("describe", COPY.offline);
+  if (next === "describe-again") return go("describe", COPY.again);
+  s.busy = "Asking a bigger model…"; render();
+  try {
+    // Escalation sends the cue history and rejected words only: never My words.
+    const g = await askCloudWithRetry(fillPrompt(tpl, L.parts.join(" … "), { rejected: L.rejected }));
+    g.cands = g.cands.filter((c) => !L.rejected.includes(c));
+    s.busy = "";
+    return g.cands.length ? show(g) : go("describe", COPY.again);
+  } catch (e) {
+    s.busy = "";
+    return go("describe", (e as Error).message === "busy" ? COPY.busy : navigator.onLine ? COPY.again : COPY.offline);
+  }
+}
+
+function speak(word: string): void {
+  speechSynthesis.cancel();
+  speechSynthesis.speak(new SpeechSynthesisUtterance(`I mean: ${word}`));
+}
+
+function toggleMic(): void {
+  if (s.listening) { listener?.release(); s.listening = false; return render(); }
+  const before = (($("#cue") as HTMLTextAreaElement | null)?.value ?? s.draft).trim();
+  listener = new Listener(
+    (text) => { s.interim = text; s.draft = [before, text].filter(Boolean).join(" "); const ta = $("#cue") as HTMLTextAreaElement | null; if (ta) ta.value = s.draft; $(".interim") && ($(".interim").textContent = text); },
+    (msg) => { s.listening = false; go("describe", msg); },
+  );
+  s.listening = true; s.interim = ""; render();
+  listener.start();
+}
+
+document.addEventListener("click", async (ev) => {
+  const el = (ev.target as HTMLElement).closest("[data-act]") as HTMLElement | null;
+  if (!el) return;
+  const v = el.dataset.v ?? "";
+  const L = s.lookup;
+  switch (el.dataset.act) {
+    case "find": s.lookup = newLookup(); s.draft = ""; s.interim = ""; return go(consentAsked() ? "describe" : "consent");
+    case "consent-yes": setConsent(true); return go("describe");
+    case "consent-no": setConsent(false); return go("describe");
+    case "home": listener?.release(); s.listening = false; return go("home");
+    case "settings": return go("settings");
+    case "describe": return go("describe");
+    case "mic": return toggleMic();
+    case "cat": s.draft = ($("#cue") as HTMLTextAreaElement).value; L.category = L.category === v ? undefined : (v as Category); return render();
+    case "letter": s.draft = ($("#cue") as HTMLTextAreaElement).value; L.firstLetter = L.firstLetter === v ? undefined : v; return render();
+    case "guess": if (s.listening) { listener?.release(); s.listening = false; } return guess();
+    case "tile": s.chosen = v; speak(v); return render();
+    case "yes": myWords.add(s.chosen); return go("home", `Saved “${s.chosen}” to My words.`);
+    case "notit": return notIt();
+    case "add-word": myWords.add(($("#newword") as HTMLInputElement).value); return render();
+    case "clear-words": myWords.clear(); return render();
+    case "get-model": s.progress = 0; render(); await downloadModel((f) => { s.progress = f; const p = document.querySelector("progress"); if (p) p.value = f; }); s.progress = -1; return refresh();
+    case "install-speech": await installSpeech(); return refresh();
+  }
+});
+document.addEventListener("change", (ev) => {
+  const el = ev.target as HTMLInputElement;
+  if (el.dataset.act === "consent-toggle") { setConsent(el.checked); render(); }
+});
+
+async function refresh(): Promise<void> {
+  [s.model, s.speech] = await Promise.all([modelState(), speechState()]);
+  render();
+  if (s.model === "ready" && !s.ready) { await warmUp(); s.ready = true; render(); }
+}
+
+initFirebase();
+render();
+refresh();

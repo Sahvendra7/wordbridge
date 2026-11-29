@@ -97,6 +97,17 @@ The Firebase SDK also prints the debug token in the browser console during devel
 
 A test (`web/src/build.test.ts`) builds the app with a fake debug token in the environment and fails if that token appears in the bundle.
 
+**Enforcement:** App Check is **enforced** for Firebase AI Logic in the Wordbridge project (Basic enforcement; replay protection off). Checked on 2026-11-29:
+
+| Request | Result |
+|---|---|
+| Production build, reCAPTCHA Enterprise token | 200 |
+| Dev server, registered debug token | 200 |
+| No App Check token | **401** "Firebase App Check token is invalid." |
+| Made-up App Check token | **401** "Firebase App Check token is invalid." |
+
+The Node script `web/scripts/eval-cloud.ts` sends no App Check token, so it is blocked under enforcement. Use the in-app eval screen instead.
+
 ## Tests and results
 
 ```bash

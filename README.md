@@ -24,6 +24,13 @@ Built for **#BuildHybridAI 2026** with **Firebase AI Logic hybrid inference**. G
 
 If a description mentions medicine, every guess shows "Check with your doctor or pharmacist".
 
+### Why on-device first
+
+- **Privacy:** what someone struggles to say is personal (names, medicines, places). On-device guesses never leave the computer.
+- **Works offline:** a conversation doesn't wait for Wi-Fi. With Wi-Fi off, the device path keeps working and **Not it** says cloud help can't answer.
+- **Speed:** a median of 0.87 s on device in our benchmark. Short waits matter when someone is mid-sentence.
+- **Cloud only when it adds something:** the larger model is asked only after the person rejects the on-device guesses, and only with their consent.
+
 ### Firebase AI Logic hybrid routing
 
 The app uses the Firebase JS SDK (`firebase/ai`, 13.4.0) with three inference modes:

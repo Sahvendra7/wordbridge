@@ -1,0 +1,574 @@
+{
+  "device" : "iPhone",
+  "hits" : 39,
+  "medianMs" : 1406,
+  "n" : 40,
+  "route" : "cloudOnly",
+  "rows" : [
+    {
+      "cands" : [
+        "knife",
+        "bread knife",
+        "carving knife",
+        "kitchen knife"
+      ],
+      "error" : "",
+      "hit" : true,
+      "id" : 1,
+      "modelVersion" : "gemini-3.5-flash-lite",
+      "ms" : 2033
+    },
+    {
+      "cands" : [
+        "hospital",
+        "clinic",
+        "doctor's office",
+        "emergency room",
+        "infirmary"
+      ],
+      "error" : "",
+      "hit" : true,
+      "id" : 2,
+      "modelVersion" : "gemini-3.5-flash-lite",
+      "ms" : 1430
+    },
+    {
+      "cands" : [
+        "pressure cooker",
+        "cooker",
+        "rice cooker",
+        "steamer",
+        "pot"
+      ],
+      "error" : "",
+      "hit" : true,
+      "id" : 3,
+      "modelVersion" : "gemini-3.5-flash-lite",
+      "ms" : 4464
+    },
+    {
+      "cands" : [
+        "son-in-law",
+        "husband",
+        "boy",
+        "man",
+        "child"
+      ],
+      "error" : "",
+      "hit" : true,
+      "id" : 4,
+      "modelVersion" : "gemini-3.5-flash-lite",
+      "ms" : 6839
+    },
+    {
+      "cands" : [
+        "aspirin",
+        "ibuprofen",
+        "tylenol",
+        "painkiller",
+        "advil"
+      ],
+      "error" : "",
+      "hit" : true,
+      "id" : 5,
+      "modelVersion" : "gemini-3.5-flash-lite",
+      "ms" : 1184
+    },
+    {
+      "cands" : [
+        "tuk-tuk",
+        "rickshaw",
+        "jeepney",
+        "songthaew",
+        "bicycle taxi"
+      ],
+      "error" : "",
+      "hit" : true,
+      "id" : 6,
+      "modelVersion" : "gemini-3.5-flash-lite",
+      "ms" : 1229
+    },
+    {
+      "cands" : [
+        "toothpaste",
+        "colgate",
+        "crest",
+        "brush",
+        "mint"
+      ],
+      "error" : "",
+      "hit" : true,
+      "id" : 7,
+      "modelVersion" : "gemini-3.5-flash-lite",
+      "ms" : 1422
+    },
+    {
+      "cands" : [
+        "plumber",
+        "plumbing",
+        "pipe repairman",
+        "fix leaks",
+        "drain cleaner"
+      ],
+      "error" : "",
+      "hit" : true,
+      "id" : 8,
+      "modelVersion" : "gemini-3.5-flash-lite",
+      "ms" : 1243
+    },
+    {
+      "cands" : [
+        "elbow",
+        "joint",
+        "forearm",
+        "arm",
+        "crease"
+      ],
+      "error" : "",
+      "hit" : true,
+      "id" : 9,
+      "modelVersion" : "gemini-3.5-flash-lite",
+      "ms" : 1326
+    },
+    {
+      "cands" : [
+        "remote control",
+        "remote",
+        "clicker",
+        "control",
+        "channel changer"
+      ],
+      "error" : "",
+      "hit" : true,
+      "id" : 10,
+      "modelVersion" : "gemini-3.5-flash-lite",
+      "ms" : 1413
+    },
+    {
+      "cands" : [
+        "thermometer",
+        "temperature",
+        "degrees",
+        "fever",
+        "check"
+      ],
+      "error" : "",
+      "hit" : true,
+      "id" : 11,
+      "modelVersion" : "gemini-3.5-flash-lite",
+      "ms" : 1877
+    },
+    {
+      "cands" : [
+        "pencil",
+        "eraser",
+        "mechanical pencil",
+        "colored pencil",
+        "crayon"
+      ],
+      "error" : "",
+      "hit" : true,
+      "id" : 12,
+      "modelVersion" : "gemini-3.5-flash-lite",
+      "ms" : 6336
+    },
+    {
+      "cands" : [
+        "chapati",
+        "roti",
+        "tortilla",
+        "pita",
+        "flatbread"
+      ],
+      "error" : "",
+      "hit" : true,
+      "id" : 13,
+      "modelVersion" : "gemini-3.5-flash-lite",
+      "ms" : 3592
+    },
+    {
+      "cands" : [
+        "blood pressure cuff",
+        "cuff",
+        "sphygmomanometer",
+        "monitor",
+        "band"
+      ],
+      "error" : "",
+      "hit" : true,
+      "id" : 14,
+      "modelVersion" : "gemini-3.5-flash-lite",
+      "ms" : 1761
+    },
+    {
+      "cands" : [
+        "peacock",
+        "crane",
+        "flamingo",
+        "swan",
+        "ostrich"
+      ],
+      "error" : "",
+      "hit" : true,
+      "id" : 15,
+      "modelVersion" : "gemini-3.5-flash-lite",
+      "ms" : 1406
+    },
+    {
+      "cands" : [
+        "cane",
+        "walking stick",
+        "crutch",
+        "walker",
+        "prosthetic"
+      ],
+      "error" : "",
+      "hit" : true,
+      "id" : 16,
+      "modelVersion" : "gemini-3.5-flash-lite",
+      "ms" : 997
+    },
+    {
+      "cands" : [
+        "pharmacy",
+        "chemist",
+        "drugstore",
+        "apothecary",
+        "dispensary"
+      ],
+      "error" : "",
+      "hit" : true,
+      "id" : 17,
+      "modelVersion" : "gemini-3.5-flash-lite",
+      "ms" : 1129
+    },
+    {
+      "cands" : [
+        "atm",
+        "cash machine",
+        "automatic teller machine",
+        "money machine",
+        "cash dispenser"
+      ],
+      "error" : "",
+      "hit" : true,
+      "id" : 18,
+      "modelVersion" : "gemini-3.5-flash-lite",
+      "ms" : 1069
+    },
+    {
+      "cands" : [
+        "light bulb",
+        "ceiling light",
+        "lamp",
+        "chandelier",
+        "fixture"
+      ],
+      "error" : "",
+      "hit" : true,
+      "id" : 19,
+      "modelVersion" : "gemini-3.5-flash-lite",
+      "ms" : 1141
+    },
+    {
+      "cands" : [
+        "kettle",
+        "electric kettle",
+        "tea kettle",
+        "pot",
+        "urn"
+      ],
+      "error" : "",
+      "hit" : true,
+      "id" : 20,
+      "modelVersion" : "gemini-3.5-flash-lite",
+      "ms" : 5324
+    },
+    {
+      "cands" : [
+        "umbrella",
+        "parasol",
+        "awning",
+        "roof",
+        "raincoat"
+      ],
+      "error" : "",
+      "hit" : true,
+      "id" : 21,
+      "modelVersion" : "gemini-3.5-flash-lite",
+      "ms" : 7610
+    },
+    {
+      "cands" : [
+        "mirror",
+        "looking glass",
+        "bathroom mirror",
+        "wall mirror",
+        "glass"
+      ],
+      "error" : "",
+      "hit" : true,
+      "id" : 22,
+      "modelVersion" : "gemini-3.5-flash-lite",
+      "ms" : 1278
+    },
+    {
+      "cands" : [
+        "bat",
+        "vampire bat",
+        "fruit bat",
+        "flying fox",
+        "noctule"
+      ],
+      "error" : "",
+      "hit" : true,
+      "id" : 23,
+      "modelVersion" : "gemini-3.5-flash-lite",
+      "ms" : 1410
+    },
+    {
+      "cands" : [
+        "password",
+        "username",
+        "login",
+        "pin",
+        "key"
+      ],
+      "error" : "",
+      "hit" : false,
+      "id" : 24,
+      "modelVersion" : "gemini-3.5-flash-lite",
+      "ms" : 1133
+    },
+    {
+      "cands" : [
+        "coffee",
+        "espresso",
+        "cappuccino",
+        "latte",
+        "café au lait"
+      ],
+      "error" : "",
+      "hit" : true,
+      "id" : 25,
+      "modelVersion" : "gemini-3.5-flash-lite",
+      "ms" : 924
+    },
+    {
+      "cands" : [
+        "phone",
+        "smartphone",
+        "cell phone",
+        "remote",
+        "cards"
+      ],
+      "error" : "",
+      "hit" : true,
+      "id" : 26,
+      "modelVersion" : "gemini-3.5-flash-lite",
+      "ms" : 1285
+    },
+    {
+      "cands" : [
+        "jalapeño",
+        "chili pepper",
+        "serrano pepper",
+        "green chili",
+        "wasabi"
+      ],
+      "error" : "",
+      "hit" : true,
+      "id" : 27,
+      "modelVersion" : "gemini-3.5-flash-lite",
+      "ms" : 1282
+    },
+    {
+      "cands" : [
+        "tire",
+        "flat tire",
+        "spare tire",
+        "wheel",
+        "hubcap"
+      ],
+      "error" : "",
+      "hit" : true,
+      "id" : 28,
+      "modelVersion" : "gemini-3.5-flash-lite",
+      "ms" : 3149
+    },
+    {
+      "cands" : [
+        "grandfather",
+        "grandpa",
+        "grandfather's",
+        "granddad",
+        "patriarch"
+      ],
+      "error" : "",
+      "hit" : true,
+      "id" : 29,
+      "modelVersion" : "gemini-3.5-flash-lite",
+      "ms" : 8358
+    },
+    {
+      "cands" : [
+        "shower",
+        "coffee",
+        "bath",
+        "hot tub",
+        "sweat"
+      ],
+      "error" : "",
+      "hit" : true,
+      "id" : 30,
+      "modelVersion" : "gemini-3.5-flash-lite",
+      "ms" : 2221
+    },
+    {
+      "cands" : [
+        "newspaper",
+        "morning paper",
+        "daily",
+        "daily news",
+        "journal"
+      ],
+      "error" : "",
+      "hit" : true,
+      "id" : 31,
+      "modelVersion" : "gemini-3.5-flash-lite",
+      "ms" : 1036
+    },
+    {
+      "cands" : [
+        "vaccine",
+        "shot",
+        "immunization",
+        "flu shot",
+        "injection"
+      ],
+      "error" : "",
+      "hit" : true,
+      "id" : 32,
+      "modelVersion" : "gemini-3.5-flash-lite",
+      "ms" : 1283
+    },
+    {
+      "cands" : [
+        "thunder",
+        "lightning",
+        "storm",
+        "thunderstorm",
+        "boom"
+      ],
+      "error" : "",
+      "hit" : true,
+      "id" : 33,
+      "modelVersion" : "gemini-3.5-flash-lite",
+      "ms" : 978
+    },
+    {
+      "cands" : [
+        "fry",
+        "sauté",
+        "pan-fry",
+        "deep-fry",
+        "sear"
+      ],
+      "error" : "",
+      "hit" : true,
+      "id" : 34,
+      "modelVersion" : "gemini-3.5-flash-lite",
+      "ms" : 1388
+    },
+    {
+      "cands" : [
+        "laundry",
+        "washing machine",
+        "wash clothes",
+        "wash",
+        "do laundry"
+      ],
+      "error" : "",
+      "hit" : true,
+      "id" : 35,
+      "modelVersion" : "gemini-3.5-flash-lite",
+      "ms" : 1175
+    },
+    {
+      "cands" : [
+        "sleep",
+        "dream",
+        "pray",
+        "rest",
+        "blink"
+      ],
+      "error" : "",
+      "hit" : true,
+      "id" : 36,
+      "modelVersion" : "gemini-3.5-flash-lite",
+      "ms" : 1471
+    },
+    {
+      "cands" : [
+        "lonely",
+        "missing someone",
+        "homesick",
+        "isolated",
+        "solitude"
+      ],
+      "error" : "",
+      "hit" : true,
+      "id" : 37,
+      "modelVersion" : "gemini-3.5-flash-lite",
+      "ms" : 7755
+    },
+    {
+      "cands" : [
+        "rent",
+        "mortgage",
+        "lease",
+        "landlord payment",
+        "housing payment"
+      ],
+      "error" : "",
+      "hit" : true,
+      "id" : 38,
+      "modelVersion" : "gemini-3.5-flash-lite",
+      "ms" : 1300
+    },
+    {
+      "cands" : [
+        "dog",
+        "puppy",
+        "hound",
+        "canine",
+        "barking animal"
+      ],
+      "error" : "",
+      "hit" : true,
+      "id" : 39,
+      "modelVersion" : "gemini-3.5-flash-lite",
+      "ms" : 1410
+    },
+    {
+      "cands" : [
+        "alarm clock",
+        "alarm",
+        "buzzer",
+        "clock",
+        "timer"
+      ],
+      "error" : "",
+      "hit" : true,
+      "id" : 40,
+      "modelVersion" : "gemini-3.5-flash-lite",
+      "ms" : 1139
+    }
+  ],
+  "simulator" : "iPhone 18 Pro",
+  "sources" : {
+    "gemini-3.5-flash-lite" : 40
+  },
+  "system" : "27.2",
+  "when" : "2026-11-29T04:38:13Z"
+}

@@ -8,6 +8,12 @@ Built for **#BuildHybridAI 2026** with **Firebase AI Logic hybrid inference**. G
 |---|---|---|
 | ![Describe screen](screenshots/describe.jpg) | ![Guesses](screenshots/guesses-on-device.jpg) | ![Medicine warning](screenshots/medicine-warning.jpg) |
 
+## Live demo
+
+**https://wordbridge-hybrid-cxeg.web.app**. Open it in **desktop Chrome** (see [Requirements](#requirements)).
+
+On a first visit, Chrome may need two one-time downloads, and the home screen offers buttons for both: **Get the on-device model** and **Install speech pack**. On our Mac the speech pack was ready on `localhost` but the live site still showed **Install speech pack**, so expect to click it once per site. Until then you can type. Cloud help stays off unless you turn it on.
+
 ## Who it is for
 
 - **For:** adults with word-finding difficulty (anomia), for example after a stroke, who can still describe what they mean by speaking or typing. Also for the family members and carers who talk with them.

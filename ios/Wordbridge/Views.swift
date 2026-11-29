@@ -13,6 +13,8 @@ extension Color {
     static let chosen = Color(light: 0xe3f0f8, dark: 0x1d3242)
     static let warnBg = Color(light: 0xfff3d6, dark: 0x3a2f12)
     static let warnFg = Color(light: 0x6b4a00, dark: 0xffd98a)
+    /// Text on the accent fill (web --accent-fg): white on blue, near-black on the light dark-mode blue.
+    static let onAccent = Color(light: 0xffffff, dark: 0x0d1b24)
 }
 
 /// Keeps content at a comfortable reading width on iPad.
@@ -39,7 +41,7 @@ struct BigButton: View {
                 .frame(maxWidth: .infinity, minHeight: 64)
         }
         .buttonStyle(.plain)
-        .foregroundStyle(prominent ? Color.white : Color.accentColor)
+        .foregroundStyle(prominent ? Color.onAccent : Color.accentColor)
         .background(prominent ? Color.accentColor : Color.clear, in: .rect(cornerRadius: 18))
         .overlay(RoundedRectangle(cornerRadius: 18).strokeBorder(Color.accentColor, lineWidth: prominent ? 0 : 2))
         .contentShape(.rect(cornerRadius: 18))
@@ -215,7 +217,7 @@ struct MicButton: View {
                     .frame(maxWidth: .infinity, minHeight: 88)
                 }
                 .buttonStyle(.plain)
-                .foregroundStyle(on ? Color.white : Color.accentColor)
+                .foregroundStyle(on ? Color.onAccent : Color.accentColor)
                 .background(on ? Color.accentColor : Color.clear, in: .rect(cornerRadius: 22))
                 .overlay(RoundedRectangle(cornerRadius: 22).strokeBorder(Color.accentColor, lineWidth: 3))
                 .disabled(l.state == .finishing)

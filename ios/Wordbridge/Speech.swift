@@ -132,10 +132,14 @@ import WordbridgeCore
     }
 
     nonisolated func speechSynthesizer(_ s: AVSpeechSynthesizer, didStart u: AVSpeechUtterance) {
+        #if DEBUG
         print("WBTTS didStart \"\(u.speechString)\"")
+        #endif
     }
     nonisolated func speechSynthesizer(_ s: AVSpeechSynthesizer, didFinish u: AVSpeechUtterance) {
+        #if DEBUG
         print("WBTTS didFinish")
+        #endif
         Task { @MainActor in self.onFinish() }
     }
 }

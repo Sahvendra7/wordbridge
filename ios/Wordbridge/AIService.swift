@@ -67,7 +67,9 @@ import WordbridgeCore
 
     /// Evidence line for each AI call: route and the model Firebase reports. Never the person's words.
     static func trace(_ route: Route, _ what: String, _ t0: Date) {
+        #if DEBUG
         print("WBROUTE route=\(route.rawValue) \(what) ms=\(Int(Date().timeIntervalSince(t0) * 1000))")
+        #endif
     }
 
     // shortcut: Firebase's BackendError is internal, so the HTTP status is read from the error text;

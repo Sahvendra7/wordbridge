@@ -1,0 +1,575 @@
+{
+  "device" : "iPhone",
+  "hits" : 30,
+  "medianMs" : 551,
+  "n" : 40,
+  "route" : "deviceOnly",
+  "rows" : [
+    {
+      "cands" : [
+        "knife",
+        "kitchen",
+        "bread",
+        "cut",
+        "thing"
+      ],
+      "error" : "",
+      "hit" : true,
+      "id" : 1,
+      "modelVersion" : "apple-foundation-models-system-language-model",
+      "ms" : 2740
+    },
+    {
+      "cands" : [
+        "hospital",
+        "clinic",
+        "nurse",
+        "doctor",
+        "examination"
+      ],
+      "error" : "",
+      "hit" : true,
+      "id" : 2,
+      "modelVersion" : "apple-foundation-models-system-language-model",
+      "ms" : 547
+    },
+    {
+      "cands" : [
+        "whistle",
+        "rice cooker",
+        "pressure cooker",
+        "grill",
+        "stove"
+      ],
+      "error" : "",
+      "hit" : true,
+      "id" : 3,
+      "modelVersion" : "apple-foundation-models-system-language-model",
+      "ms" : 641
+    },
+    {
+      "cands" : [
+        "son",
+        "father",
+        "spouse",
+        "partner",
+        "husband"
+      ],
+      "error" : "",
+      "hit" : false,
+      "id" : 4,
+      "modelVersion" : "apple-foundation-models-system-language-model",
+      "ms" : 509
+    },
+    {
+      "cands" : [
+        "medicine",
+        "painkiller",
+        "pill",
+        "relief",
+        "treatment"
+      ],
+      "error" : "",
+      "hit" : true,
+      "id" : 5,
+      "modelVersion" : "apple-foundation-models-system-language-model",
+      "ms" : 715
+    },
+    {
+      "cands" : [
+        "taxi",
+        "market",
+        "yellow",
+        "green",
+        "wheels"
+      ],
+      "error" : "",
+      "hit" : false,
+      "id" : 6,
+      "modelVersion" : "apple-foundation-models-system-language-model",
+      "ms" : 535
+    },
+    {
+      "cands" : [
+        "toothbrush",
+        "toothpaste",
+        "tube",
+        "brush",
+        "paste"
+      ],
+      "error" : "",
+      "hit" : true,
+      "id" : 7,
+      "modelVersion" : "apple-foundation-models-system-language-model",
+      "ms" : 500
+    },
+    {
+      "cands" : [
+        "plumber",
+        "leak",
+        "fix",
+        "pipe",
+        "water"
+      ],
+      "error" : "",
+      "hit" : true,
+      "id" : 8,
+      "modelVersion" : "apple-foundation-models-system-language-model",
+      "ms" : 499
+    },
+    {
+      "cands" : [
+        "elbow",
+        "shoulder",
+        "wrist",
+        "hand",
+        "arm"
+      ],
+      "error" : "",
+      "hit" : true,
+      "id" : 9,
+      "modelVersion" : "apple-foundation-models-system-language-model",
+      "ms" : 495
+    },
+    {
+      "cands" : [
+        "remote",
+        "channel",
+        "settings",
+        "screen",
+        "button"
+      ],
+      "error" : "",
+      "hit" : true,
+      "id" : 10,
+      "modelVersion" : "apple-foundation-models-system-language-model",
+      "ms" : 495
+    },
+    {
+      "cands" : [
+        "thermometer",
+        "tongue test",
+        "fever check",
+        "under tongue tool",
+        "body scan"
+      ],
+      "error" : "",
+      "hit" : true,
+      "id" : 11,
+      "modelVersion" : "apple-foundation-models-system-language-model",
+      "ms" : 749
+    },
+    {
+      "cands" : [
+        "paper",
+        "pencil",
+        "slate",
+        "board",
+        "marker"
+      ],
+      "error" : "",
+      "hit" : true,
+      "id" : 12,
+      "modelVersion" : "apple-foundation-models-system-language-model",
+      "ms" : 472
+    },
+    {
+      "cands" : [
+        "bowl",
+        "plate",
+        "bread",
+        "griddle",
+        "towel"
+      ],
+      "error" : "",
+      "hit" : false,
+      "id" : 13,
+      "modelVersion" : "apple-foundation-models-system-language-model",
+      "ms" : 596
+    },
+    {
+      "cands" : [
+        "stethoscope",
+        "pulse",
+        "monitor",
+        "gauge",
+        "band"
+      ],
+      "error" : "",
+      "hit" : false,
+      "id" : 14,
+      "modelVersion" : "apple-foundation-models-system-language-model",
+      "ms" : 510
+    },
+    {
+      "cands" : [
+        "wedding",
+        "dance",
+        "blue",
+        "feathers",
+        "big"
+      ],
+      "error" : "",
+      "hit" : false,
+      "id" : 15,
+      "modelVersion" : "apple-foundation-models-system-language-model",
+      "ms" : 506
+    },
+    {
+      "cands" : [
+        "walking stick",
+        "cane",
+        "staff",
+        "pole",
+        "broom"
+      ],
+      "error" : "",
+      "hit" : true,
+      "id" : 16,
+      "modelVersion" : "apple-foundation-models-system-language-model",
+      "ms" : 518
+    },
+    {
+      "cands" : [
+        "medicine shop",
+        "pharmacy",
+        "drugstore",
+        "store for medicine",
+        "place to buy medicine"
+      ],
+      "error" : "",
+      "hit" : true,
+      "id" : 17,
+      "modelVersion" : "apple-foundation-models-system-language-model",
+      "ms" : 712
+    },
+    {
+      "cands" : [
+        "bank",
+        "card",
+        "cash",
+        "teller",
+        "withdrawal"
+      ],
+      "error" : "",
+      "hit" : false,
+      "id" : 18,
+      "modelVersion" : "apple-foundation-models-system-language-model",
+      "ms" : 556
+    },
+    {
+      "cands" : [
+        "lamp",
+        "mirror",
+        "light",
+        "window",
+        "bulb"
+      ],
+      "error" : "",
+      "hit" : true,
+      "id" : 19,
+      "modelVersion" : "apple-foundation-models-system-language-model",
+      "ms" : 562
+    },
+    {
+      "cands" : [
+        "teapot",
+        "electric kettle",
+        "spout",
+        "boiler",
+        "tea maker"
+      ],
+      "error" : "",
+      "hit" : true,
+      "id" : 20,
+      "modelVersion" : "apple-foundation-models-system-language-model",
+      "ms" : 712
+    },
+    {
+      "cands" : [
+        "umbrella",
+        "roof",
+        "cover",
+        "shade",
+        "top"
+      ],
+      "error" : "",
+      "hit" : true,
+      "id" : 21,
+      "modelVersion" : "apple-foundation-models-system-language-model",
+      "ms" : 510
+    },
+    {
+      "cands" : [
+        "photo",
+        "mirror",
+        "picture",
+        "screen",
+        "image"
+      ],
+      "error" : "",
+      "hit" : true,
+      "id" : 22,
+      "modelVersion" : "apple-foundation-models-system-language-model",
+      "ms" : 464
+    },
+    {
+      "cands" : [
+        "bat",
+        "spider",
+        "fly",
+        "raccoon",
+        "owl"
+      ],
+      "error" : "",
+      "hit" : true,
+      "id" : 23,
+      "modelVersion" : "apple-foundation-models-system-language-model",
+      "ms" : 573
+    },
+    {
+      "cands" : [
+        "keyboard",
+        "file",
+        "document",
+        "program",
+        "save"
+      ],
+      "error" : "",
+      "hit" : true,
+      "id" : 24,
+      "modelVersion" : "apple-foundation-models-system-language-model",
+      "ms" : 511
+    },
+    {
+      "cands" : [
+        "coffee",
+        "cappuccino",
+        "espresso",
+        "latte",
+        "milo"
+      ],
+      "error" : "",
+      "hit" : true,
+      "id" : 25,
+      "modelVersion" : "apple-foundation-models-system-language-model",
+      "ms" : 713
+    },
+    {
+      "cands" : [
+        "father",
+        "mother",
+        "teacher",
+        "doctor",
+        "friend"
+      ],
+      "error" : "",
+      "hit" : false,
+      "id" : 26,
+      "modelVersion" : "apple-foundation-models-system-language-model",
+      "ms" : 491
+    },
+    {
+      "cands" : [
+        "curry leaf",
+        "spicy bit",
+        "small leaf",
+        "green bit",
+        "cough spice"
+      ],
+      "error" : "",
+      "hit" : false,
+      "id" : 27,
+      "modelVersion" : "apple-foundation-models-system-language-model",
+      "ms" : 779
+    },
+    {
+      "cands" : [
+        "tire",
+        "wheel",
+        "rubber",
+        "flat",
+        "car"
+      ],
+      "error" : "",
+      "hit" : true,
+      "id" : 28,
+      "modelVersion" : "apple-foundation-models-system-language-model",
+      "ms" : 518
+    },
+    {
+      "cands" : [
+        "father",
+        "grandfather",
+        "grandfather's",
+        "old man's",
+        "my father's"
+      ],
+      "error" : "",
+      "hit" : true,
+      "id" : 29,
+      "modelVersion" : "apple-foundation-models-system-language-model",
+      "ms" : 707
+    },
+    {
+      "cands" : [
+        "coffee",
+        "milk",
+        "shower",
+        "sunshine",
+        "breathing"
+      ],
+      "error" : "",
+      "hit" : true,
+      "id" : 30,
+      "modelVersion" : "apple-foundation-models-system-language-model",
+      "ms" : 583
+    },
+    {
+      "cands" : [
+        "coffee",
+        "clock",
+        "window",
+        "sunlight",
+        "newspaper"
+      ],
+      "error" : "",
+      "hit" : true,
+      "id" : 31,
+      "modelVersion" : "apple-foundation-models-system-language-model",
+      "ms" : 532
+    },
+    {
+      "cands" : [
+        "help",
+        "pain relief",
+        "bandage",
+        "safety",
+        "comfort"
+      ],
+      "error" : "",
+      "hit" : false,
+      "id" : 32,
+      "modelVersion" : "apple-foundation-models-system-language-model",
+      "ms" : 635
+    },
+    {
+      "cands" : [
+        "light",
+        "thunder",
+        "flash",
+        "sound",
+        "explosion"
+      ],
+      "error" : "",
+      "hit" : true,
+      "id" : 33,
+      "modelVersion" : "apple-foundation-models-system-language-model",
+      "ms" : 551
+    },
+    {
+      "cands" : [
+        "butter",
+        "oil",
+        "cooking",
+        "pan",
+        "sizzle"
+      ],
+      "error" : "",
+      "hit" : false,
+      "id" : 34,
+      "modelVersion" : "apple-foundation-models-system-language-model",
+      "ms" : 521
+    },
+    {
+      "cands" : [
+        "soap",
+        "wash",
+        "rinse",
+        "clean",
+        "laundry"
+      ],
+      "error" : "",
+      "hit" : true,
+      "id" : 35,
+      "modelVersion" : "apple-foundation-models-system-language-model",
+      "ms" : 607
+    },
+    {
+      "cands" : [
+        "light",
+        "sleep",
+        "dark",
+        "pillow",
+        "bed"
+      ],
+      "error" : "",
+      "hit" : true,
+      "id" : 36,
+      "modelVersion" : "apple-foundation-models-system-language-model",
+      "ms" : 502
+    },
+    {
+      "cands" : [
+        "lonely",
+        "missing",
+        "distance",
+        "absence",
+        "separation"
+      ],
+      "error" : "",
+      "hit" : true,
+      "id" : 37,
+      "modelVersion" : "apple-foundation-models-system-language-model",
+      "ms" : 579
+    },
+    {
+      "cands" : [
+        "rent",
+        "owner",
+        "house",
+        "monthly",
+        "payment"
+      ],
+      "error" : "",
+      "hit" : true,
+      "id" : 38,
+      "modelVersion" : "apple-foundation-models-system-language-model",
+      "ms" : 509
+    },
+    {
+      "cands" : [
+        "dog",
+        "bark",
+        "pet",
+        "animal",
+        "fur"
+      ],
+      "error" : "",
+      "hit" : true,
+      "id" : 39,
+      "modelVersion" : "apple-foundation-models-system-language-model",
+      "ms" : 613
+    },
+    {
+      "cands" : [
+        "alarm",
+        "morning",
+        "bell",
+        "sound",
+        "time"
+      ],
+      "error" : "",
+      "hit" : true,
+      "id" : 40,
+      "modelVersion" : "apple-foundation-models-system-language-model",
+      "ms" : 620
+    }
+  ],
+  "simulator" : "iPhone 18 Pro",
+  "sources" : {
+    "apple-foundation-models-system-language-model" : 40
+  },
+  "system" : "27.2",
+  "when" : "2026-11-29T05:16:41Z"
+}

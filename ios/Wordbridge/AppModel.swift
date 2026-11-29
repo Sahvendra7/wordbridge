@@ -47,8 +47,15 @@ import WordbridgeCore
         #if DEBUG
         // Test hook: `-wbCue "text"` prefills the description (Simulator and device test runs only).
         if let i = CommandLine.arguments.firstIndex(of: "-wbCue"), i + 1 < CommandLine.arguments.count { text = CommandLine.arguments[i + 1] }
+        // Test hook: `-wbAutoFind` presses Find once after launch (physical devices can't be tapped remotely).
+        let autoFind = CommandLine.arguments.contains("-wbAutoFind")
+        #else
+        let autoFind = false
         #endif
-        Task { await listener.check(); await ai.prewarm() }
+        Task {
+            await listener.check(); await ai.prewarm()
+            if autoFind { await find() }
+        }
     }
 
     var cue: String { composeCue(text: text, category: category, firstLetter: letter) }

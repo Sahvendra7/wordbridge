@@ -142,6 +142,22 @@ public func redactMyWords(_ text: String, _ mine: [String]) -> String {
     return re.stringByReplacingMatches(in: text, range: NSRange(text.startIndex..., in: text), withTemplate: "…")
 }
 
+// MARK: Prompts per route (the privacy rule lives here so it is tested)
+
+/// The first guess. Only a device-only plan may carry My words; a cloud-capable (hybrid) prompt has saved words
+/// redacted from the description and dropped from the rejected list.
+public func guessPrompt(_ cue: String, plan: GuessPlan, myWords: [String], rejected: [String]) -> String {
+    switch plan {
+    case .deviceOnly(let include): return fillPrompt(cue, myWords: include ? myWords : [], rejected: rejected)
+    case .hybrid, .localUnavailable: return fillPrompt(redactMyWords(cue, myWords), rejected: withoutMyWords(rejected, myWords))
+    }
+}
+
+/// "Not it" escalation to the cloud: every description from this lookup, with My words removed everywhere.
+public func escalationPrompt(parts: [String], myWords: [String], rejected: [String]) -> String {
+    fillPrompt(redactMyWords(parts.joined(separator: " … "), myWords), rejected: withoutMyWords(rejected, myWords))
+}
+
 // MARK: Speech
 
 /// True when every peak in the last `windowSeconds` is 0 (the physical iPad's blocked mic).

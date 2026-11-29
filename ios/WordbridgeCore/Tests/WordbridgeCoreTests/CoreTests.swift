@@ -77,6 +77,23 @@ final class CoreTests: XCTestCase {
         XCTAssertEqual(redactMyWords("the thing you cut bread with", []), "the thing you cut bread with")
         XCTAssertEqual(redactMyWords("ask Meera Sharma", ["meera", "meera sharma"]), "ask …")
     }
+    func testCloudCapablePromptsNeverHoldMyWords() {
+        let mine = ["meera", "padlock", "dr patel"]
+        let rejected = ["Meera", "key", "padlocks", "lock"]
+        let hybrid = guessPrompt("ask Meera about the padlock", plan: .hybrid, myWords: mine, rejected: rejected)
+        let escalation = escalationPrompt(parts: ["ask Meera about the padlock", "Dr. Patel said"], myWords: mine, rejected: rejected)
+        for p in [hybrid, escalation] {
+            XCTAssertEqual(withoutMyWords([p], mine), [p], p) // no saved word anywhere in the text
+            XCTAssertFalse(p.contains("Words this person often needs"))
+            XCTAssertTrue(p.contains("They already rejected: key, lock."))
+        }
+        XCTAssertTrue(escalation.contains("ask … about the … … … said"))
+    }
+    func testDeviceOnlyPromptMayHoldMyWords() {
+        let p = guessPrompt("ask Meera", plan: .deviceOnly(includeMyWords: true), myWords: ["meera"], rejected: [])
+        XCTAssertTrue(p.contains("Words this person often needs: meera."))
+        XCTAssertTrue(p.contains("ask Meera"))
+    }
     func testSilence() {
         XCTAssertTrue(isSilent(peaks: Array(repeating: 0, count: 25), windowSeconds: 2, bufferSeconds: 0.085))
         XCTAssertFalse(isSilent(peaks: Array(repeating: 0, count: 24) + [0.02], windowSeconds: 2, bufferSeconds: 0.085))

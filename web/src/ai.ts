@@ -8,7 +8,9 @@ import type { GuessMode } from "./route.ts";
 
 export type Source = "on_device" | "in_cloud";
 export type Guess = { cands: string[]; source: Source; ms: number };
-type TextModel = { generateContent(p: string): Promise<{ response: { text(): string; inferenceSource?: string } }> };
+/** signal cancels the request when the lookup is abandoned; timeout bounds a slow cloud call (SDK default is 180 s). */
+export type CallOptions = { signal?: AbortSignal; timeout?: number };
+type TextModel = { generateContent(p: string, o?: CallOptions): Promise<{ response: { text(): string; inferenceSource?: string } }> };
 
 const CLOUD_MODEL = "gemini-3.5-flash-lite";
 const text = [{ type: "text" as const, languages: ["en"] }];
@@ -39,7 +41,11 @@ export function initFirebase(opts: AppCheckOptions = {}): void {
   ai = getAI(app, { backend: new GoogleAIBackend() });
 }
 
+// The SDK builds its on-device adapter only when LanguageModel exists; without one, ONLY_ON_DEVICE quietly calls the cloud.
+const NO_DEVICE: TextModel = { generateContent: async () => { throw new Error("The on-device model isn't available in this browser."); } };
+
 function model(mode: GuessMode | "ONLY_IN_CLOUD") {
+  if (mode === "ONLY_ON_DEVICE" && !(globalThis as { LanguageModel?: unknown }).LanguageModel) return NO_DEVICE as TextModel & { initializeDeviceModel?: undefined };
   initFirebase();
   if (!models.has(mode)) {
     models.set(mode, getGenerativeModel(ai!, {
@@ -53,9 +59,9 @@ function model(mode: GuessMode | "ONLY_IN_CLOUD") {
 export const guessModel = (mode: GuessMode) => model(mode);
 export const cloudModel = () => model("ONLY_IN_CLOUD");
 
-export async function ask(m: TextModel, prompt: string, now: () => number = () => performance.now()): Promise<Guess> {
+export async function ask(m: TextModel, prompt: string, now: () => number = () => performance.now(), opts?: CallOptions): Promise<Guess> {
   const t0 = now();
-  const r = await m.generateContent(prompt);
+  const r = await m.generateContent(prompt, opts);
   const ms = Math.round(now() - t0);
   const source: Source = r.response.inferenceSource?.toLowerCase() === "on_device" ? "on_device" : "in_cloud";
   return { cands: parseCandidates(r.response.text()), source, ms };
@@ -64,11 +70,17 @@ export async function ask(m: TextModel, prompt: string, now: () => number = () =
 const wait = (ms: number) => new Promise<void>((r) => setTimeout(r, ms));
 const is429 = (e: unknown) => /429/.test(String((e as Error)?.message ?? e));
 
-/** Cloud escalation: one retry after 5 s on a rate limit, then Error("busy"). */
-export async function askCloudWithRetry(prompt: string, sleep = wait, call: (p: string) => Promise<Guess> = (p) => ask(cloudModel(), p)): Promise<Guess> {
+export const CLOUD_TIMEOUT_MS = 30_000;
+
+/**
+ * Cloud escalation: one retry after 5 s on a rate limit, then Error("busy"). The retry is sent only if
+ * stillWanted() is true after the wait (same lookup, Cloud help not switched to Never); otherwise Error("canceled").
+ */
+export async function askCloudWithRetry(prompt: string, sleep = wait, call: (p: string) => Promise<Guess> = (p) => ask(cloudModel(), p), stillWanted: () => boolean = () => true): Promise<Guess> {
   try { return await call(prompt); } catch (e) {
     if (!is429(e)) throw e;
     await sleep(5000);
+    if (!stillWanted()) throw new Error("canceled");
     try { return await call(prompt); } catch (e2) { throw is429(e2) ? new Error("busy") : e2; }
   }
 }

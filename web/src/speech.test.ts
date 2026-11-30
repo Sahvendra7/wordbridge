@@ -30,3 +30,13 @@ test("Chrome ending a session on its own is reported; a Stop we asked for is not
   assert.equal(ended, 1);
   delete (globalThis as any).SpeechRecognition;
 });
+test("an error after release() doesn't pull the person back to the describe screen", () => {
+  const made: any[] = [];
+  (globalThis as any).SpeechRecognition = class { processLocally = false; start() { made.push(this); } stop() {} };
+  const errors: string[] = [];
+  const l = new Listener(() => {}, (m) => errors.push(m));
+  l.start(); l.release();
+  made[0].onerror({ error: "no-speech" });
+  assert.deepEqual(errors, []);
+  delete (globalThis as any).SpeechRecognition;
+});

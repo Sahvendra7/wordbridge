@@ -127,7 +127,7 @@ cd web && npm test        # node --test, 40 tests: routing, privacy filters, pro
 | On this device: Chrome Gemini Nano via Firebase AI Logic (`ONLY_ON_DEVICE`) | **36/40 (90.0%)** | 0.87 s (first call after launch 11–18 s, so the app warms up on open) | `inferenceSource = on_device` for 40/40 |
 | Cloud: `gemini-3.5-flash-lite` via Firebase AI Logic (`ONLY_IN_CLOUD`) | **39/40 (97.5%)** | 1.85 s | `inferenceSource = in_cloud` for 40/40 ([results](eval/results/cloud-2026-11-28.json)) |
 
-An earlier on-device run with the same prompt scored 38/40, so expect a little variation between runs. You can rerun both in the app under **My words and settings → Run the 40-cue eval**.
+An earlier on-device run with the same prompt scored 38/40, so expect a little variation between runs. You can rerun both in the app under **Settings** (the Cloud help button at the top) **→ Run the 40-cue eval**.
 
 **What these numbers are not:** the descriptions are synthetic and were typed, not spoken by people with aphasia. This is not clinical accuracy and not a measure of how well Wordbridge helps any real user.
 

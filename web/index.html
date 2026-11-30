@@ -2,12 +2,18 @@
 <html lang="en">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="description" content="Wordbridge helps you find the word you mean: describe it, pick from five guesses, and hear it said." />
+    <meta name="theme-color" content="#f4f6f9" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#10131c" media="(prefers-color-scheme: dark)" />
     <title>Wordbridge</title>
-    <link rel="icon" href="data:,">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='3' y='8' width='11' height='11' rx='2.5' fill='%232e3a8c'/%3E%3Crect x='18' y='8' width='11' height='11' rx='2.5' fill='%23f5c443'/%3E%3Crect x='1' y='22' width='30' height='3.5' rx='1.75' fill='%232e3a8c'/%3E%3C/svg%3E" />
   </head>
   <body>
-    <main id="app"></main>
+    <a class="skip" href="#app">Skip to content</a>
+    <header class="bar" id="bar"></header>
+    <main id="app" tabindex="-1"></main>
+    <div id="live" class="sr" aria-live="polite"></div>
     <script type="module" src="/src/app.ts"></script>
   </body>
 </html>

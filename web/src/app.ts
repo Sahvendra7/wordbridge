@@ -11,13 +11,16 @@ import { modelState, speechState, installSpeech, downloadModel, type ModelState,
 import { getConsent, setConsent, consentAsked } from "./consent.ts";
 import { appCheckOptions } from "./appcheck.ts";
 import { runEval, summarize, type EvalRow, type Cue } from "./eval.ts";
+import { icon, type Icon } from "./icons.ts";
 import cueFile from "../../eval/cues-v1.json";
 
 type Shown = Omit<Guess, "source"> & { source: Guess["source"] | "mywords" };
 type Lookup = { parts: string[]; category?: Category; firstLetter?: string; rejected: string[]; notItCount: number };
 type Screen = "home" | "consent" | "describe" | "tiles" | "settings" | "eval";
+type Tone = "" | "ok" | "warn";
 
 const CATEGORIES: Category[] = ["thing", "person", "place", "food", "action", "feeling", "medicine"];
+const TITLES: Record<Screen, string> = { home: "Wordbridge", consent: "Cloud help", describe: "Describe the word", tiles: "Is it one of these?", settings: "Settings", eval: "Eval" };
 const COPY = {
   consent: "Send what you said to Google's Gemini to get better guesses? Your saved words are never sent.",
   offline: "No connection, so cloud help can't answer. Try describing it another way.",
@@ -25,7 +28,9 @@ const COPY = {
   medicine: "Check with your doctor or pharmacist",
   empty: "No guesses. Try another way to describe it.",
   again: "Try describing it another way, or pick what kind of word it is.",
+  nothing: "Wordbridge can't guess yet: the on-device model isn't ready and Cloud help is off. Add words to My words, or turn on Cloud help.",
 };
+const LOGO = `<svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect x="3" y="8" width="11" height="11" rx="2.5" style="fill:var(--accent)"/><rect x="18" y="8" width="11" height="11" rx="2.5" style="fill:var(--chosen)"/><rect x="1" y="22" width="30" height="3.5" rx="1.75" style="fill:var(--accent)"/></svg>`;
 
 const myWords = new MyWords(localStorage);
 const s = {
@@ -41,6 +46,7 @@ const s = {
   shown: null as Shown | null,
   chosen: "",
   message: "",
+  tone: "" as Tone,
   busy: "",
   evalRows: { device: [] as EvalRow[], cloud: [] as EvalRow[] },
   evalRunning: "",
@@ -50,78 +56,166 @@ let listener: Listener | undefined;
 function newLookup(): Lookup { return { parts: [], rejected: [], notItCount: 0 }; }
 const esc = (t: string) => t.replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
 const $ = (sel: string) => document.querySelector(sel) as HTMLElement;
+const line = (i: Icon, t: string) => `<p class="route">${icon(i)}<span>${t}</span></p>`;
+const back = (act: string, label: string) => `<button class="quiet back" data-act="${act}">${icon("back")}${label}</button>`;
 
-function badge(g: Shown): string {
-  if (g.source === "mywords") return "From My words";
-  return `${g.source === "on_device" ? "On this device" : "Cloud"} · ${(g.ms / 1000).toFixed(1)} s`;
+/** One persistent live region: re-rendered role=status nodes aren't reliably announced. */
+let liveTimer = 0;
+function announce(t: string): void {
+  const el = $("#live");
+  el.textContent = "";
+  clearTimeout(liveTimer); // only the latest message is read, never a stale one
+  liveTimer = window.setTimeout(() => { el.textContent = t; }, 100); // a timer, not rAF: rAF stalls when the page isn't painting
 }
 
-function banner(): string {
-  const parts: string[] = [];
-  if (s.model === "download") parts.push(`<p>Guesses run on this computer, using the AI model built into Chrome. Chrome needs to download it once. It is large and can take a while.</p><button data-act="get-model">Get the on-device model</button>`);
-  if (s.model === "downloading" || s.progress >= 0) parts.push(`<label>Downloading the on-device model <progress max="1" value="${Math.max(s.progress, 0)}"></progress></label>`);
-  if (s.model === "unsupported") parts.push(`<p>This browser can't run the on-device model.${getConsent() ? " Cloud help will answer instead." : " You can still search your saved words."}</p>`);
-  if (s.speech === "install") parts.push(`<p>To talk instead of type, Chrome needs its speech pack. Speech stays on this computer.</p><button data-act="install-speech">Install speech pack</button>`);
-  if (s.model === "ready" && !s.ready) parts.push(`<p>Getting ready…</p>`);
-  return parts.length ? `<div class="banner" role="status">${parts.join("")}</div>` : "";
+/** Where the guess came from and what left the device, in words (the person must never have to guess). */
+function sourceText(g: Shown): string {
+  const secs = `${(g.ms / 1000).toFixed(1)} s`;
+  if (g.source === "mywords") return "From your saved words. Nothing you said was sent.";
+  if (g.source === "on_device") return `Guessed on this device in ${secs}. Nothing you said was sent.`;
+  return `Guessed by Cloud help (Google's Gemini) in ${secs}. Your saved words were not sent.`;
+}
+
+/** Before asking: where this guess will run, from the same guessPlan the guess uses. */
+function routeNote(): string {
+  const consent = getConsent();
+  const plan = guessPlan({ consent, online: navigator.onLine, modelReady: s.model === "ready", hasMyWords: myWords.list().length > 0 });
+  if (plan === "mywords-search") {
+    if (!myWords.list().length) return `<div class="note warn">${icon("alert")}<div class="grow"><span>${COPY.nothing}</span><button data-act="settings">Open settings</button></div></div>`;
+    return line("book", consent ? "You're offline, so only your saved words are searched. Nothing you said is sent." : "Only your saved words are searched. Nothing you said leaves this device.");
+  }
+  if (plan.mode === "ONLY_ON_DEVICE") return line("device", "Guesses run on this device. Nothing you said is sent.");
+  return s.model === "ready"
+    ? line("cloud", "Guesses run on this device first. If it can't answer, Cloud help sends what you said to Google's Gemini.")
+    : line("cloud", "Cloud help answers: what you said is sent to Google's Gemini. Your saved words are not.");
+}
+
+function note(): string {
+  if (!s.message) return "";
+  const i = s.tone === "ok" ? icon("check") : s.tone === "warn" ? icon(navigator.onLine ? "alert" : "offline") : "";
+  return `<p class="note ${s.tone}">${i}<span>${esc(s.message)}</span></p>`;
+}
+
+function readiness(): string {
+  const consent = getConsent();
+  const n = myWords.list().length;
+  const row = (i: Icon, body: string) => `<li>${icon(i)}<div class="body">${body}</div></li>`;
+  const model = s.model === "downloading" || s.progress >= 0
+    ? `<label class="small"><b>Downloading the on-device model</b><progress max="1" value="${Math.max(s.progress, 0)}"></progress></label>`
+    : s.model === "ready" ? `<b>On-device model ready</b><span class="small">${s.ready ? "Guesses run on this device." : "Getting ready…"}</span>`
+    : s.model === "download" ? `<b>On-device model needs a one-time download</b><span class="small">Chrome downloads its built-in AI model once. It is large and can take a while.</span><button data-act="get-model">Get the on-device model</button>`
+    : `<b>On-device model not available</b><span class="small">This browser can't run it. ${consent ? "Cloud help answers instead." : "With Cloud help off, only your saved words can be searched."}</span>`;
+  const speech = s.speech === "ready" ? `<b>Speech input ready</b><span class="small">Talk or type. Speech is recognised on this device.</span>`
+    : s.speech === "install" ? `<b>Speech input needs Chrome's speech pack</b><span class="small">Speech stays on this device.</span><button data-act="install-speech">Install speech pack</button>`
+    : `<b>Speech input not available</b><span class="small">This browser can't recognise speech on the device. You can type.</span>`;
+  return `
+    <section class="status" aria-labelledby="h-status">
+      <h2 id="h-status">How guesses are made</h2>
+      <ul>
+        ${navigator.onLine ? "" : row("offline", `<b>You're offline</b><span class="small">Cloud help can't answer until you're back online.</span>`)}
+        ${row("device", model)}
+        ${row(consent ? "cloud" : "cloudOff", consent
+          ? `<b>Cloud help on</b><span class="small">When needed, what you said is sent to Google's Gemini. Your saved words never are.</span>`
+          : `<b>Cloud help off</b><span class="small">Nothing you say leaves this device.</span>`)}
+        ${row("mic", speech)}
+        ${row("book", n ? `<b>My words: ${n} saved</b><span class="small">Kept on this device and never sent.</span>` : `<b>No saved words yet</b><span class="small">Words you pick with “That's it” are saved here, on this device.</span>`)}
+      </ul>
+    </section>`;
+}
+
+function header(): string {
+  const cloud = getConsent();
+  const state = !navigator.onLine ? `${icon("offline")}Offline` : `${icon(cloud ? "cloud" : "cloudOff")}Cloud help ${cloud ? "on" : "off"}`;
+  const tools = s.screen === "settings" || s.screen === "eval" ? (navigator.onLine ? "" : `<span class="route">${icon("offline")}Offline</span>`)
+    : `<button class="quiet" data-act="settings"><span class="sr">Settings: </span>${state}${icon("settings", "wide")}</button>`;
+  return `<button class="quiet brand" data-act="home">${LOGO}Wordbridge</button><div class="end">${tools}</div>`;
 }
 
 function render(): void {
   const L = s.lookup;
   const views: Record<Screen, () => string> = {
     home: () => `
-      <h1 tabindex="-1">Wordbridge</h1>
-      ${banner()}
-      ${s.message ? `<p class="note" role="status">${esc(s.message)}</p>` : ""}
+      <div class="stack">
+        <h1 tabindex="-1">Find the word you mean</h1>
+        <p class="lede muted">Describe it in your own words. Wordbridge suggests up to five, and says the one you pick out loud.</p>
+      </div>
+      ${note()}
       <button class="primary huge" data-act="find">Find a word</button>
-      <p class="status">Cloud help: <b>${getConsent() ? "on" : "off"}</b> · <button class="link" data-act="settings">My words and settings</button></p>`,
+      ${readiness()}`,
     consent: () => `
-      <h1 tabindex="-1">Cloud help</h1>
-      <p class="big">${esc(COPY.consent)}</p>
-      <div class="row"><button class="primary" data-act="consent-yes">Yes</button><button data-act="consent-no">Not now</button></div>
-      <p class="small">You can change this any time in Settings. Without it, everything stays on this device.</p>`,
+      <div class="stack">
+        <h1 tabindex="-1">Use Cloud help?</h1>
+        <p class="lede">${esc(COPY.consent)}</p>
+      </div>
+      <div class="compare">
+        <div><b>${icon("cloud")}Sent to Gemini</b><p class="small">What you say or type about the word, the hints you pick, and guesses you turned down.</p></div>
+        <div><b>${icon("shield")}Never sent</b><p class="small">Your saved words (My words).</p></div>
+      </div>
+      <p class="small">Without Cloud help, what you say stays on this device. You can change this any time in Settings.</p>
+      <div class="actionbar"><button class="primary" data-act="consent-yes">Use Cloud help</button><button data-act="consent-no">Not now</button></div>`,
     describe: () => `
-      <div class="row top"><button data-act="home">Back</button></div>
+      ${back("home", "Back")}
       <h1 tabindex="-1">Describe the word</h1>
-      ${s.message ? `<p class="note" role="status">${esc(s.message)}</p>` : ""}
-      ${s.speech === "ready" ? `<button class="mic ${s.listening ? "on" : ""}" data-act="mic" aria-pressed="${s.listening}">${s.listening ? "Stop" : "Tap and talk"}</button>
-        <p class="interim" aria-live="polite">${esc(s.interim)}</p>` : `<p class="small">${s.speech === "install" ? "Speech input needs Chrome's speech pack. Install it from the home screen, or type." : "Speech input isn't available in this browser. You can type."}</p>`}
-      <label for="cue">What you said (you can change it)</label>
-      <textarea id="cue" rows="3" placeholder="the thing… you cut bread with">${esc(s.draft)}</textarea>
-      <p class="label">It's a…</p>
-      <div class="chips">${CATEGORIES.map((c) => `<button data-act="cat" data-v="${c}" aria-pressed="${L.category === c}">${c}</button>`).join("")}</div>
-      <p class="label">It starts with…</p>
-      <div class="letters">${[..."ABCDEFGHIJKLMNOPQRSTUVWXYZ"].map((l) => `<button data-act="letter" data-v="${l}" aria-pressed="${L.firstLetter === l}">${l}</button>`).join("")}</div>
-      <button class="primary huge" data-act="guess" ${s.busy ? "disabled" : ""}>${s.busy ? esc(s.busy) : "Find it"}</button>`,
+      ${note()}
+      ${routeNote()}
+      ${s.speech === "ready" ? `<div><button class="mic ${s.listening ? "on" : ""}" data-act="mic">${icon(s.listening ? "stop" : "mic")}${s.listening ? "Stop listening" : "Tap and talk"}</button>
+        <p class="interim" aria-live="polite">${esc(s.interim)}</p></div>` : `<p class="small">${s.speech === "install" ? "Speech input needs Chrome's speech pack. Install it from the home screen, or type." : "Speech input isn't available in this browser. You can type."}</p>`}
+      <div>
+        <label for="cue">What you said <span class="hint">(you can change it)</span></label>
+        <textarea id="cue" rows="3" placeholder="the thing… you cut bread with">${esc(s.draft)}</textarea>
+      </div>
+      <div role="group" aria-labelledby="l-cat">
+        <p class="label" id="l-cat">It's a… <span class="hint">(optional)</span></p>
+        <div class="chips">${CATEGORIES.map((c) => `<button data-act="cat" data-v="${c}" aria-pressed="${L.category === c}">${c}</button>`).join("")}</div>
+      </div>
+      <div role="group" aria-labelledby="l-letter">
+        <p class="label" id="l-letter">It starts with… <span class="hint">(optional)</span></p>
+        <div class="letters">${[..."ABCDEFGHIJKLMNOPQRSTUVWXYZ"].map((l) => `<button data-act="letter" data-v="${l}" aria-pressed="${L.firstLetter === l}">${l}</button>`).join("")}</div>
+      </div>
+      <div class="actionbar"><button class="primary huge" data-act="guess" ${s.busy ? `disabled aria-busy="true"` : ""}>${s.busy ? `${icon("loader", "spin")}${esc(s.busy)}` : "Find it"}</button></div>`,
     tiles: () => {
       const g = s.shown!;
       const med = isMedicineCue(L.parts.join(" "), L.category);
+      const escalates = nextAfterNotIt({ notItCount: L.notItCount + 1, consent: getConsent(), online: navigator.onLine }) === "escalate";
       return `
-      <div class="row top"><button data-act="describe">Change what I said</button></div>
-      <h1 tabindex="-1" class="sr">Is it one of these?</h1>
-      <p class="cue">“${esc(L.parts.at(-1) ?? "")}”</p>
-      <p class="badge">${badge(g)}</p>
-      <p class="small">Tap a word to say it out loud. Then tap “That's it”.</p>
-      ${med ? `<p class="warn" role="note">${COPY.medicine}</p>` : ""}
-      <div class="tiles">${g.cands.map((w) => `<button class="tile ${s.chosen === w ? "chosen" : ""}" aria-pressed="${s.chosen === w}" data-act="tile" data-v="${esc(w)}">${esc(w)}${med ? `<small>${COPY.medicine}</small>` : ""}</button>`).join("")}</div>
-      <div class="row answer">
+      ${back("describe", "Change what I said")}
+      <div class="stack">
+        <h1 tabindex="-1">Is it one of these?</h1>
+        <p class="cue">You said “${esc(L.parts.at(-1) ?? "")}”</p>
+        ${line(g.source === "in_cloud" ? "cloud" : g.source === "mywords" ? "book" : "device", sourceText(g))}
+      </div>
+      ${med ? `<p class="note warn" role="note">${icon("alert")}<span>${COPY.medicine}</span></p>` : ""}
+      <p class="small">Tap a word to hear it. Then tap “That's it”.</p>
+      <div class="tiles">${g.cands.map((w, i) => `<button class="tile ${s.chosen === w ? "chosen" : ""}" style="--i:${i}" aria-pressed="${s.chosen === w}" data-act="tile" data-v="${esc(w)}"><span>${esc(w)}${med ? `<small>${COPY.medicine}</small>` : ""}</span>${s.chosen === w ? `<span class="tag" aria-hidden="true">${icon("check")}Chosen</span>` : icon("speaker")}</button>`).join("")}</div>
+      ${escalates ? `<p class="small">“Not it” asks Cloud help, which sends what you said to Google's Gemini.</p>` : ""}
+      <div class="actionbar">
         <button class="primary" data-act="yes" ${s.chosen ? "" : "disabled"}>That's it</button>
-        <button data-act="notit" ${s.busy ? "disabled" : ""}>${s.busy ? esc(s.busy) : "Not it"}</button>
+        <button data-act="notit" ${s.busy ? `disabled aria-busy="true"` : ""}>${s.busy ? `${icon("loader", "spin")}${esc(s.busy)}` : "Not it"}</button>
       </div>`;
     },
-    settings: () => `
-      <div class="row top"><button data-act="home">Back</button></div>
-      <h1 tabindex="-1">My words and settings</h1>
-      <label class="switch"><input type="checkbox" data-act="consent-toggle" ${getConsent() ? "checked" : ""}> Cloud help</label>
-      <p class="small">${esc(COPY.consent)}</p>
-      <h2>My words</h2>
-      <p class="small">Names, places and medicines you often need. They stay on this device.</p>
-      <div class="row"><input id="newword" aria-label="Add a word" placeholder="Meera"><button data-act="add-word">Add</button></div>
-      <ul class="words">${myWords.list().map((w) => `<li>${esc(w)}</li>`).join("") || "<li>None yet</li>"}</ul>
-      <button data-act="clear-words">Clear My words</button>
-      <h2>About</h2>
-      <p class="small">Wordbridge is a word-finding aid for conversation, not therapy. Guesses run on this device first; cloud help is used only if you turn it on.</p>
-      <button data-act="eval">Run the 40-cue eval (for judges)</button>`,
+    settings: () => {
+      const words = myWords.list();
+      return `
+      ${back("home", "Back")}
+      <h1 tabindex="-1">Settings</h1>
+      <section aria-labelledby="h-cloud">
+        <h2 id="h-cloud">Cloud help</h2>
+        <label class="switch"><input type="checkbox" role="switch" data-act="consent-toggle" aria-describedby="d-cloud" ${getConsent() ? "checked" : ""}>Use Cloud help <span class="state" aria-hidden="true">${getConsent() ? "On" : "Off"}</span></label>
+        <p class="small" id="d-cloud">${esc(COPY.consent)} Without it, what you say stays on this device.</p>
+      </section>
+      <section aria-labelledby="h-words">
+        <h2 id="h-words">My words</h2>
+        <p class="small">Names, places and medicines you often need. They stay on this device and are never sent.</p>
+        <form class="inline" data-form="add-word"><label class="sr" for="newword">Add a word</label><input type="text" id="newword" placeholder="Meera" required autocomplete="off" enterkeyhint="done"><button type="submit" id="add-word">Add</button></form>
+        ${words.length ? `<ul class="words" aria-label="Saved words">${words.map((w) => `<li>${esc(w)}</li>`).join("")}</ul>
+        <button data-act="clear-words">Clear all My words</button>` : `<p class="empty">No saved words yet.</p>`}
+      </section>
+      <section aria-labelledby="h-about">
+        <h2 id="h-about">About</h2>
+        <p class="small">Wordbridge is a word-finding aid for conversation, not therapy. Guesses run on this device first; Cloud help is used only if you turn it on.</p>
+        <button data-act="eval">Run the 40-cue eval (for judges)</button>
+      </section>`;
+    },
     eval: () => {
       const row = (name: string, rows: EvalRow[]) => {
         if (!rows.length) return `<tr><th>${name}</th><td colspan="4">not run</td></tr>`;
@@ -129,31 +223,41 @@ function render(): void {
         return `<tr><th>${name}</th><td>${m.hits}/${m.n}</td><td>${(m.top5 * 100).toFixed(1)}%</td><td>${(m.medianMs / 1000).toFixed(2)} s</td><td>${esc(Object.entries(m.sources).map(([k, v]) => `${k} ${v}`).join(", "))}</td></tr>`;
       };
       return `
-      <div class="row top"><button data-act="settings">Back</button></div>
+      ${back("settings", "Back")}
       <h1 tabindex="-1">Eval: 40 cues</h1>
       <p class="small">The published set (eval/cues-v1.json): synthetic cues written by the team, not from people with aphasia. A hit means a correct word is in the top 5. Bare v1 prompt, no My words. Source comes from the SDK's <code>inferenceSource</code>.</p>
-      <div class="row"><button data-act="eval-run" data-v="device" ${s.evalRunning ? "disabled" : ""}>Run on this device</button>
+      <div class="inline"><button data-act="eval-run" data-v="device" ${s.evalRunning ? "disabled" : ""}>Run on this device</button>
       <button data-act="eval-run" data-v="cloud" ${s.evalRunning ? "disabled" : ""}>Run in the cloud (about 3 min)</button></div>
-      ${s.evalRunning ? `<p role="status">${esc(s.evalRunning)}</p>` : ""}
-      <table class="eval"><thead><tr><th>Path</th><th>Hits</th><th>Top-5</th><th>Median</th><th>Source</th></tr></thead>
-      <tbody>${row("On this device", s.evalRows.device)}${row("Cloud", s.evalRows.cloud)}</tbody></table>`;
+      ${s.evalRunning ? `<p class="route">${icon("loader", "spin")}<span>${esc(s.evalRunning)}</span></p>` : ""}
+      <div class="scroll"><table class="eval"><thead><tr><th>Path</th><th>Hits</th><th>Top-5</th><th>Median</th><th>Source</th></tr></thead>
+      <tbody>${row("On this device", s.evalRows.device)}${row("Cloud", s.evalRows.cloud)}</tbody></table></div>`;
     },
   };
   const f = document.activeElement as HTMLElement | null;
   const key = f?.dataset.act ? `[data-act="${f.dataset.act}"]${f.dataset.v ? `[data-v="${CSS.escape(f.dataset.v)}"]` : ""}` : f?.id ? `#${f.id}` : "";
-  const sameScreen = $("#app").dataset.screen === s.screen;
+  const app = $("#app");
+  const sameScreen = app.dataset.screen === s.screen;
   const ta = $("#cue") as HTMLTextAreaElement | null;
   if (ta && sameScreen) s.draft = ta.value; // a background re-render (model warm-up) must not wipe what they typed
-  $("#app").innerHTML = views[s.screen]();
-  $("#app").dataset.screen = s.screen;
+  $("#bar").innerHTML = header();
+  app.innerHTML = views[s.screen]();
+  app.dataset.screen = s.screen;
+  app.classList.toggle("entering", !sameScreen); // tiles animate in once, not on every tap
+  document.title = s.screen === "home" ? "Wordbridge" : `${TITLES[s.screen]} · Wordbridge`;
+  if (!sameScreen) window.scrollTo(0, 0);
   // Re-rendering replaces every element, so put keyboard focus back (or on the new screen's heading).
-  const el = ((sameScreen && key && document.querySelector(key)) || (!sameScreen && document.querySelector("h1")) || null) as HTMLElement | null;
+  const el = ((sameScreen && key && document.querySelector(key)) || (!sameScreen && app.querySelector("h1")) || null) as HTMLElement | null;
   el?.focus();
   if (el instanceof HTMLTextAreaElement) el.selectionStart = el.value.length;
 }
 
-function go(screen: Screen, message = ""): void { s.screen = screen; s.message = message; render(); }
+function go(screen: Screen, message = "", tone: Tone = ""): void {
+  s.screen = screen; s.message = message; s.tone = tone; render();
+  if (message) announce(message);
+}
 function show(g: Shown): void { s.shown = g; s.chosen = ""; s.busy = ""; go("tiles"); }
+/** label fits a half-width phone button; spoken says what is happening in full. */
+function setBusy(label: string, spoken = label): void { s.busy = label; render(); announce(spoken); }
 
 async function guess(): Promise<void> {
   const L = s.lookup;
@@ -165,9 +269,9 @@ async function guess(): Promise<void> {
   const plan = guessPlan({ consent: getConsent(), online: navigator.onLine, modelReady: s.model === "ready", hasMyWords: myWords.list().length > 0 });
   if (plan === "mywords-search") {
     const cands = searchMyWords(myWords.list(), cue, L.firstLetter);
-    return cands.length ? show({ cands, source: "mywords", ms: 0 }) : go("describe", COPY.empty);
+    return cands.length ? show({ cands, source: "mywords", ms: 0 }) : go("describe", myWords.list().length ? COPY.empty : COPY.nothing);
   }
-  s.busy = "Thinking…"; render();
+  setBusy("Thinking…");
   try {
     // PREFER_ON_DEVICE may fall back to the cloud, so it never carries saved words (guessPlan keeps My words out of its prompt).
     const mine = plan.mode === "PREFER_ON_DEVICE" ? myWords.list() : [];
@@ -189,9 +293,9 @@ async function notIt(): Promise<void> {
   L.rejected.push(...(s.shown?.cands ?? []));
   L.notItCount += 1;
   const next = nextAfterNotIt({ notItCount: L.notItCount, consent: getConsent(), online: navigator.onLine });
-  if (next === "offline") return go("describe", COPY.offline);
+  if (next === "offline") return go("describe", COPY.offline, "warn");
   if (next === "describe-again") return go("describe", COPY.again);
-  s.busy = "Asking a bigger model…"; render();
+  setBusy("Asking…", "Asking Cloud help…");
   try {
     // Escalation sends the cue history and rejected words only, with saved words removed from both (Nano's guesses can echo them).
     const mine = myWords.list();
@@ -201,7 +305,8 @@ async function notIt(): Promise<void> {
     return g.cands.length ? show(g) : go("describe", COPY.again);
   } catch (e) {
     s.busy = "";
-    return go("describe", (e as Error).message === "busy" ? COPY.busy : navigator.onLine ? COPY.again : COPY.offline);
+    const busy = (e as Error).message === "busy";
+    return go("describe", busy ? COPY.busy : navigator.onLine ? COPY.again : COPY.offline, busy || !navigator.onLine ? "warn" : "");
   }
 }
 
@@ -215,7 +320,7 @@ function toggleMic(): void {
   const before = (($("#cue") as HTMLTextAreaElement | null)?.value ?? s.draft).trim();
   listener = new Listener(
     (text) => { s.interim = text; s.draft = [before, text].filter(Boolean).join(" "); const ta = $("#cue") as HTMLTextAreaElement | null; if (ta) ta.value = s.draft; $(".interim") && ($(".interim").textContent = text); },
-    (msg) => { s.listening = false; go("describe", msg); },
+    (msg) => { s.listening = false; go("describe", msg, "warn"); },
     () => { s.listening = false; s.interim = ""; render(); }, // Chrome stopped by itself: show "Tap and talk" again, keep the text
   );
   s.listening = true; s.interim = ""; render();
@@ -232,14 +337,14 @@ document.addEventListener("click", async (ev) => {
     case "consent-yes": setConsent(true); return go("describe");
     case "consent-no": setConsent(false); return go("describe");
     case "home": listener?.release(); s.listening = false; return go("home");
-    case "settings": return go("settings");
+    case "settings": listener?.release(); s.listening = false; return go("settings");
     case "describe": return go("describe");
     case "mic": return toggleMic();
     case "cat": s.draft = ($("#cue") as HTMLTextAreaElement).value; L.category = L.category === v ? undefined : (v as Category); return render();
     case "letter": s.draft = ($("#cue") as HTMLTextAreaElement).value; L.firstLetter = L.firstLetter === v ? undefined : v; return render();
     case "guess": if (s.listening) { listener?.release(); s.listening = false; } return guess();
     case "tile": s.chosen = v; speak(v); return render();
-    case "yes": myWords.add(s.chosen); return go("home", `Saved “${s.chosen}” to My words.`);
+    case "yes": myWords.add(s.chosen); return go("home", `Saved “${s.chosen}” to My words.`, "ok");
     case "notit": return notIt();
     case "eval": return go("eval");
     case "eval-run": {
@@ -248,18 +353,37 @@ document.addEventListener("click", async (ev) => {
       s.evalRows[path] = [];
       s.evalRunning = `Running ${path}: 0/${cues.length}`; render();
       await runEval(path, cues, tpl, (r) => { s.evalRows[path].push(r); s.evalRunning = `Running ${path}: ${s.evalRows[path].length}/${cues.length}`; render(); });
-      s.evalRunning = ""; return render();
+      s.evalRunning = ""; render(); return announce(`Eval on ${path} finished.`);
     }
-    case "add-word": myWords.add(($("#newword") as HTMLInputElement).value); return render();
-    case "clear-words": myWords.clear(); return render();
+    case "clear-words": {
+      const n = myWords.list().length;
+      if (!confirm(`Delete all ${n} saved word${n === 1 ? "" : "s"} from this device? This can't be undone.`)) return;
+      myWords.clear(); render(); return announce("My words cleared.");
+    }
     case "get-model": s.progress = 0; render(); await downloadModel((f) => { s.progress = f; const p = document.querySelector("progress"); if (p) p.value = f; }); s.progress = -1; return refresh();
     case "install-speech": await installSpeech(); return refresh();
   }
 });
+document.addEventListener("submit", (ev) => {
+  const form = ev.target as HTMLFormElement;
+  if (form.dataset.form !== "add-word") return;
+  ev.preventDefault();
+  const word = ($("#newword") as HTMLInputElement).value.trim();
+  const had = myWords.list().includes(word.toLowerCase());
+  myWords.add(word);
+  render();
+  announce(had ? `“${word}” is already saved.` : `Added “${word}”.`);
+});
 document.addEventListener("change", (ev) => {
   const el = ev.target as HTMLInputElement;
-  if (el.dataset.act === "consent-toggle") { setConsent(el.checked); render(); }
+  if (el.dataset.act === "consent-toggle") { setConsent(el.checked); render(); announce(`Cloud help ${el.checked ? "on" : "off"}.`); }
 });
+document.addEventListener("keydown", (ev) => {
+  // Ctrl/Cmd+Enter in the description asks for guesses, so keyboard users needn't tab past 33 buttons.
+  if (ev.key === "Enter" && (ev.metaKey || ev.ctrlKey) && (ev.target as HTMLElement).id === "cue") { ev.preventDefault(); ($('[data-act="guess"]') as HTMLButtonElement | null)?.click(); }
+});
+addEventListener("online", () => render());
+addEventListener("offline", () => render());
 
 async function refresh(): Promise<void> {
   [s.model, s.speech] = await Promise.all([modelState(), speechState()]);

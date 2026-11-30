@@ -41,7 +41,8 @@ import WordbridgeCore
     }
 
     /// One fresh session per request: a GenerativeModelSession keeps chat history, and each guess stands alone.
-    func ask(_ prompt: String, route: Route) async -> Result<Answer, Failure> {
+    /// `stillWanted` is checked before the rate-limit retry, so a lookup the person abandoned is never re-sent.
+    func ask(_ prompt: String, route: Route, stillWanted: () -> Bool = { true }) async -> Result<Answer, Failure> {
         let t0 = Date()
         do {
             let r = try await ai.generativeModelSession(model: model(route)).respond(to: prompt)
@@ -55,7 +56,7 @@ import WordbridgeCore
             // One automatic retry on a cloud rate limit (spec §5.10).
             if f == .busy, route != .deviceOnly {
                 try? await Task.sleep(for: .seconds(5))
-                if let r = try? await ai.generativeModelSession(model: model(route)).respond(to: prompt) {
+                if stillWanted(), let r = try? await ai.generativeModelSession(model: model(route)).respond(to: prompt) {
                     let version = r.rawResponse.modelVersion
                     return .success(Answer(candidates: parseCandidates(r.content), source: source(modelVersion: version),
                                            modelVersion: version, ms: Int(Date().timeIntervalSince(t0) * 1000)))

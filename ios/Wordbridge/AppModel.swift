@@ -86,7 +86,7 @@ import WordbridgeCore
         let c = cue
         guard !c.isEmpty, !isThinking else { return }
         if listener.state == .listening { await listener.stop() }
-        cueParts.append(c)
+        if cueParts.last != c { cueParts.append(c) } // Find again with the same words must not repeat them in a rescue
         let plan = guessPlan(consent: consent, online: ai.online, modelReady: ai.deviceReady, hasMyWords: !words.isEmpty)
         switch plan {
         case .localUnavailable:
@@ -161,7 +161,7 @@ import WordbridgeCore
         // Test evidence only: the exact text a cloud-capable route may send (never printed in release builds).
         if route != .deviceOnly { print("WBPROMPT route=\(route.rawValue) " + prompt.replacingOccurrences(of: "\n", with: " ⏎ ")) }
         #endif
-        let result = await ai.ask(prompt, route: route)
+        let result = await ai.ask(prompt, route: route) { id == self.lookupID }
         guard id == lookupID else { return } // they started over meanwhile: don't overwrite the new lookup
         switch result {
         case .success(let a):

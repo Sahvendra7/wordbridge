@@ -70,11 +70,14 @@ struct EvalView: View {
             Section {
                 Text("40 synthetic cues written by the team, not by people with aphasia. A hit means the target is in the top 5.")
                     .font(.footnote)
+                Text(m.cloudMode == .never ? "Cloud Help is set to Never, so only the on-device run is available."
+                     : "The cloud, hybrid and Cloud Help runs send these 40 test cues (never your own words) to Google's Gemini.")
+                    .font(.footnote).foregroundStyle(.secondary)
                 Button("Run on this device only") { Task { await runner.run(.deviceOnly, ai: m.ai) } }.disabled(runner.running || !m.ai.deviceReady)
-                Button("Run in the cloud only") { Task { await runner.run(.cloudOnly, ai: m.ai) } }.disabled(runner.running || !m.ai.online)
-                Button("Run hybrid (Firebase routing)") { Task { await runner.run(.hybrid, ai: m.ai) } }.disabled(runner.running)
+                Button("Run in the cloud only") { Task { await runner.run(.cloudOnly, ai: m.ai) } }.disabled(runner.running || !m.ai.online || m.cloudMode == .never)
+                Button("Run hybrid (Firebase routing)") { Task { await runner.run(.hybrid, ai: m.ai) } }.disabled(runner.running || m.cloudMode == .never)
                 Button("Run device, then Cloud Help on a miss") { Task { await runner.run(.deviceOnly, ai: m.ai, escalate: true) } }
-                    .disabled(runner.running || !m.ai.deviceReady || !m.ai.online)
+                    .disabled(runner.running || !m.ai.deviceReady || !m.ai.online || m.cloudMode == .never)
                 if runner.running { ProgressView("\(runner.rows.count) / 40") }
                 if !runner.summary.isEmpty { Text(runner.summary).font(.headline) }
             }

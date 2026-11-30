@@ -301,14 +301,21 @@ struct FlowLayout: Layout {
 // MARK: Thinking
 
 struct ThinkingView: View {
+    @Environment(AppModel.self) private var m
     let label: String
     var body: some View {
         VStack(spacing: 20) {
-            ProgressView().controlSize(.large)
-            Text(label).font(.title2)
+            VStack(spacing: 20) {
+                ProgressView().controlSize(.large)
+                Text(label).font(.title2).multilineTextAlignment(.center)
+            }
+            .accessibilityElement(children: .combine)
+            // A slow or stuck answer must not trap the person; a late answer is dropped (lookupID).
+            Button("Start over") { m.reset() }.font(.title3).frame(minHeight: 44)
+                .accessibilityHint("Stops waiting and clears this lookup")
         }
+        .padding(20)
         .frame(maxWidth: .infinity, maxHeight: .infinity).background(Color.paper)
-        .accessibilityElement(children: .combine)
     }
 }
 

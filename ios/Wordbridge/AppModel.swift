@@ -86,7 +86,7 @@ import WordbridgeCore
         let c = cue
         guard !c.isEmpty, !isThinking else { return }
         if listener.state == .listening { await listener.stop() }
-        if cueParts.last != c { cueParts.append(c) } // Find again with the same words must not repeat them in a rescue
+        cueParts = addingCue(c, to: cueParts)
         let plan = guessPlan(consent: consent, online: ai.online, modelReady: ai.deviceReady, hasMyWords: !words.isEmpty)
         switch plan {
         case .localUnavailable:
@@ -176,6 +176,9 @@ import WordbridgeCore
             case .busy: phase = .message("Cloud Help is busy. Try again in a minute.")
             case .offline: phase = .message("No connection. Try describing it another way.")
             case .appCheck: phase = .message("Cloud Help couldn't confirm this app is genuine. Your words weren't used.")
+            case .other where route != .deviceOnly:
+                // The service failed, not the description.
+                phase = .message("Cloud Help couldn't answer this time. Try again in a minute.")
             case .refused, .other:
                 // An on-device refusal or error counts as a miss: Not it can still ask the cloud (with consent).
                 canAskCloud = cloudMode != .never && !rescued && route == .deviceOnly

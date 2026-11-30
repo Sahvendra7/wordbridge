@@ -53,6 +53,18 @@ final class CoreTests: XCTestCase {
         XCTAssertEqual(CloudMode.stored(nil, oldConsent: false), .ask)
         XCTAssertEqual(CloudMode.stored("never", oldConsent: true), .never)
     }
+    func testNeverBlocksCloudBenchmarks() {
+        XCTAssertFalse(benchmarkAllowed(cloudCapable: true, mode: .never))
+        XCTAssertTrue(benchmarkAllowed(cloudCapable: false, mode: .never))
+        XCTAssertTrue(benchmarkAllowed(cloudCapable: true, mode: .ask))
+        XCTAssertTrue(benchmarkAllowed(cloudCapable: true, mode: .always))
+    }
+    func testSameDescriptionIsSentOnce() {
+        let parts = addingCue("the thing you cut bread with", to: addingCue("the thing you cut bread with", to: []))
+        XCTAssertEqual(parts, ["the thing you cut bread with"])
+        XCTAssertEqual(addingCue("for toast", to: parts), ["the thing you cut bread with", "for toast"])
+        XCTAssertEqual(rescueRequest(parts: parts, myWords: [], rejected: []).said, "the thing you cut bread with")
+    }
     func testRescueRequestShowsWhatIsSent() {
         let r = rescueRequest(parts: ["sweet stuff for tea", "white, in a bowl"], myWords: [], rejected: ["coffee", "milk"])
         XCTAssertEqual(r.prompt, escalationPrompt(parts: ["sweet stuff for tea", "white, in a bowl"], myWords: [], rejected: ["coffee", "milk"]))

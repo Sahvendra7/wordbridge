@@ -53,7 +53,31 @@ cd ios/WordbridgeCore && swift test
 
 Settings → Benchmark runs the published 40-cue set (`eval/cues-v1.json`, bundled) through the app's own Firebase client and App Check, on-device, in the cloud, hybrid, or **device then Cloud Help on a miss** (the app's own None-of-these loop). For automated runs, launch with `-wbEval deviceOnly|cloudOnly|hybrid|escalate`. Each run writes `Documents/eval-<route>-<time>.json`.
 
+With Cloud Help set to **Never**, only the on-device run is available: the other buttons are disabled, and `-wbEval cloudOnly|hybrid|escalate` does nothing (`benchmarkAllowed` in `WordbridgeCore`, tested).
+
 All cues are synthetic, written by the team, not by people with aphasia. This is not a clinical measure.
+
+## Demo in the Simulator (judging path)
+
+Debug build with the App Check debug token (steps 1–4 above). Results vary between runs; record what actually happens.
+
+1. Settings → Cloud Help → **Ask each time** (the default on a new install).
+2. Type "the thing you cut bread with" → **Find my word**. Guesses appear with the **On this device** badge.
+3. **One is close** → tap a near guess. New guesses come from this device again; nothing is sent.
+4. **None of these** → the "Ask Cloud Help for this word?" sheet shows exactly what would be sent and the free-tier note.
+5. **Not now** → "Nothing was sent", and your description stays in the box.
+6. **Find my word** → **None of these** → **Send this once** → guesses with the **Cloud** badge (one request).
+7. Optional: add a saved word in My words and describe something that uses it. The sheet shows it as "…".
+8. Settings → **Always**: Home shows "Cloud Help: always" and the free-tier note. **Never**: None of these offers to describe it another way, and nothing is sent.
+
+## What is and isn't verified
+
+| | Status |
+|---|---|
+| Simulator, Debug, App Check debug provider | Flows above checked in the iPhone Simulator. iPad Simulator: layout checked in landscape and dark mode |
+| Physical iPad (10th gen, no Apple Intelligence), Debug, debug provider | Installs and runs. With no on-device model, Find opens the send sheet and nothing is sent before consent |
+| Release code path | Compiles unsigned. It selects only `AppAttestProvider`, with no debug provider or debug log lines |
+| Signed Release, App Attest at runtime, archive, TestFlight | **Not verified.** The team is a free Personal Team, whose profile doesn't include App Attest. Distribution needs a paid Apple Developer Program team |
 
 ## Layout
 

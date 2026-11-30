@@ -64,6 +64,7 @@ import WordbridgeCore
 struct EvalView: View {
     @Environment(AppModel.self) private var m
     @State private var runner = EvalRunner()
+    private var cloudOK: Bool { benchmarkAllowed(cloudCapable: true, mode: m.cloudMode) }
 
     var body: some View {
         List {
@@ -74,10 +75,10 @@ struct EvalView: View {
                      : "The cloud, hybrid and Cloud Help runs send these 40 test cues (never your own words) to Google's Gemini.")
                     .font(.footnote).foregroundStyle(.secondary)
                 Button("Run on this device only") { Task { await runner.run(.deviceOnly, ai: m.ai) } }.disabled(runner.running || !m.ai.deviceReady)
-                Button("Run in the cloud only") { Task { await runner.run(.cloudOnly, ai: m.ai) } }.disabled(runner.running || !m.ai.online || m.cloudMode == .never)
-                Button("Run hybrid (Firebase routing)") { Task { await runner.run(.hybrid, ai: m.ai) } }.disabled(runner.running || m.cloudMode == .never)
+                Button("Run in the cloud only") { Task { await runner.run(.cloudOnly, ai: m.ai) } }.disabled(runner.running || !m.ai.online || !cloudOK)
+                Button("Run hybrid (Firebase routing)") { Task { await runner.run(.hybrid, ai: m.ai) } }.disabled(runner.running || !cloudOK)
                 Button("Run device, then Cloud Help on a miss") { Task { await runner.run(.deviceOnly, ai: m.ai, escalate: true) } }
-                    .disabled(runner.running || !m.ai.deviceReady || !m.ai.online || m.cloudMode == .never)
+                    .disabled(runner.running || !m.ai.deviceReady || !m.ai.online || !cloudOK)
                 if runner.running { ProgressView("\(runner.rows.count) / 40") }
                 if !runner.summary.isEmpty { Text(runner.summary).font(.headline) }
             }
@@ -98,6 +99,7 @@ struct EvalView: View {
             // Automation hook for the recorded benchmark runs: launch with `-wbEval deviceOnly|cloudOnly|hybrid|escalate`.
             if let i = CommandLine.arguments.firstIndex(of: "-wbEval"), i + 1 < CommandLine.arguments.count {
                 let arg = CommandLine.arguments[i + 1]
+                guard benchmarkAllowed(cloudCapable: arg != AIService.Route.deviceOnly.rawValue, mode: m.cloudMode) else { return } // Never covers automation too
                 if arg == "escalate" { await runner.run(.deviceOnly, ai: m.ai, escalate: true) }
                 else if let r = AIService.Route(rawValue: arg) { await runner.run(r, ai: m.ai) }
             }

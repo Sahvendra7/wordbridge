@@ -85,6 +85,12 @@ public func nextAfterNotIt(rescued: Bool, mode: CloudMode, online: Bool) -> Afte
     return mode == .always ? .escalate : .confirm
 }
 
+/// Benchmark runs that can reach the cloud are allowed unless Cloud Help is "Never": buttons and launch hooks alike.
+public func benchmarkAllowed(cloudCapable: Bool, mode: CloudMode) -> Bool { !cloudCapable || mode != .never }
+
+/// Each Find adds its description to what a rescue sends; the same words twice in a row are kept once.
+public func addingCue(_ cue: String, to parts: [String]) -> [String] { parts.last == cue ? parts : parts + [cue] }
+
 public enum Source: String, Sendable { case onDevice = "On this device", cloud = "Cloud", myWords = "From My words" }
 
 /// Firebase reports the model that answered in `rawResponse.modelVersion`.

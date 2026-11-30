@@ -48,6 +48,7 @@ import WordbridgeCore
             let r = try await ai.generativeModelSession(model: model(route)).respond(to: prompt)
             let version = r.rawResponse.modelVersion
             Self.trace(route, "modelVersion=\(version)", t0)
+            if source(modelVersion: version) == .onDevice { deviceResponding = true } // a refused warm-up mustn't stick
             return .success(Answer(candidates: parseCandidates(r.content), source: source(modelVersion: version),
                                    modelVersion: version, ms: Int(Date().timeIntervalSince(t0) * 1000)))
         } catch {

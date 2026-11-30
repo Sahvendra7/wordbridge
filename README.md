@@ -1,5 +1,7 @@
 # Wordbridge
 
+**Private first. Rescued with consent.**
+
 A word-finding aid for conversation. When you know what you mean but the word won't come, describe it in your own way ("the thing… you cut bread with"). Wordbridge shows five likely words. Tap one to say it out loud, then confirm.
 
 Built for **#BuildHybridAI 2026** with **Firebase AI Logic hybrid inference**, as one product on two platforms:
@@ -8,6 +10,10 @@ Built for **#BuildHybridAI 2026** with **Firebase AI Logic hybrid inference**, a
 - **iPhone and iPad (native SwiftUI):** guesses run on the device with **Apple Foundation Models**.
 
 On both, Gemini in the cloud is used only if you turn on **Cloud help**, and every answer says where it ran.
+
+**In one run per platform, on 40 synthetic descriptions:** the device answered first; on a miss, Cloud help was asked once with the words already turned down. **iOS Simulator: 40/40** (30 on the device, the cloud rescued all 10 misses). **Web (Chrome): 38/40** (37 on the device, the cloud rescued 1 of 3). Details in [Tests and results](#tests-and-results).
+
+**Demo video:** VIDEO LINK PENDING
 
 | Web: describe | Web: five guesses, on this device | Web: medicine safety note |
 |---|---|---|
@@ -39,6 +45,21 @@ On a first visit, Chrome may need two one-time downloads, and the home screen of
 
 If a description mentions medicine, every guess shows "Check with your doctor or pharmacist".
 
+### Architecture
+
+```mermaid
+flowchart LR
+  D[Describe: speech on device, or type] --> L[On-device model via Firebase AI Logic<br/>web: Gemini Nano · iOS: Apple Foundation Models]
+  L --> T[Five suggestions + where it ran]
+  T -->|tap| S[Say it out loud, then That's it]
+  T -->|Not it| C{Cloud help on<br/>and online?}
+  C -->|no| A[Describe it another way<br/>nothing sent]
+  C -->|yes, once| G[Gemini via Firebase AI Logic<br/>App Check, My words removed]
+  G --> T
+```
+
+On iOS the **Not it** button is labelled **None of these**.
+
 ### Why this needs hybrid
 
 - **Small models miss sometimes.** An assistive tool can't just be wrong. Wordbridge shows **five** candidates, **never speaks until the person taps one**, and on **Not it** asks the larger Gemini model once, only if they allowed it.
@@ -50,7 +71,7 @@ If a description mentions medicine, every guess shows "Check with your doctor or
 
 - **Privacy:** what someone struggles to say is personal (names, medicines, places). On-device guesses never leave the computer.
 - **Works offline:** a conversation doesn't wait for Wi-Fi. With Wi-Fi off, the device path keeps working and **Not it** says cloud help can't answer.
-- **Speed:** a median of 0.87 s on device in our benchmark. Short waits matter when someone is mid-sentence.
+- **Speed:** a median of 0.86 s (web) and 0.55 s (iOS Simulator) on device in our benchmark. Short waits matter when someone is mid-sentence.
 - **Cloud only when it adds something:** the larger model is asked only after the person rejects the on-device guesses, and only with their consent.
 
 ### Firebase AI Logic hybrid routing
@@ -83,8 +104,8 @@ The iOS badge comes from Firebase's `rawResponse.modelVersion`. The prompt, rout
 - **Cloud help is off until you turn it on.** You're asked once ("Send what you said to Google's Gemini…?"), and you can change it any time in Settings.
 - **My words never leave the device.** Saved words go only into on-device prompts. Before anything is sent to the cloud, saved words are removed both from the description (replaced with "…") and from the list of rejected guesses. Matching is whole-word, ignores case and punctuation, and covers phrases and regular plurals (`-s`, `-es`). It does not cover irregular plurals such as "knives". See [`web/src/mywords.ts`](web/src/mywords.ts).
 - **No audio is recorded or stored.** Chrome turns speech into text on this computer. Descriptions are kept in memory only for the current search. Only My words and the cloud-help setting are saved, in this browser's `localStorage`.
-- **No accounts, analytics or server of our own.** Cloud requests go from the browser to Firebase AI Logic and are protected by App Check.
-- **One thing does load with Cloud help off:** on the web, Firebase App Check starts Google reCAPTCHA Enterprise when the page opens (bot protection for the cloud path). It carries none of your words. Loading it only after Cloud help is turned on is planned.
+- **No accounts, analytics or server of our own.** Cloud requests go from the app to Firebase AI Logic (Gemini Developer API) and are protected by App Check. If Firebase AI monitoring is enabled for the project, cloud requests may also be kept in the project's Cloud Logging.
+- **One thing does load with Cloud help off:** on the web, Firebase App Check starts Google reCAPTCHA Enterprise when the page opens (bot protection for the cloud path). It carries none of your words (checked on the live site on 2026-11-30: with Cloud help off, the only other hosts contacted were `www.google.com/recaptcha` and `www.gstatic.com/recaptcha`, and no AI request was made). Google receives the usual signals reCAPTCHA collects. Loading it only after Cloud help is turned on is planned.
 
 ## Requirements
 
@@ -157,6 +178,7 @@ cd ios/WordbridgeCore && swift test   # iOS logic: prompts, routing, privacy, sa
 | **Web, on this device:** Chrome Gemini Nano (`ONLY_ON_DEVICE`) | **36/40 (90.0%)** | 0.86 s | `on_device` 40/40 | [web-device-2026-11-30](eval/results/web-device-2026-11-30.json) |
 | **Web, device then Cloud help on a miss** (the app's own loop, below) | **38/40 (95.0%)** | 0.86 s | `on_device` 37, `in_cloud` 3 | [web-escalate-2026-11-30](eval/results/web-escalate-2026-11-30.json) |
 | Web, cloud only: `gemini-3.5-flash-lite` (`ONLY_IN_CLOUD`) | 39/40 (97.5%) | 1.85 s | `in_cloud` 40/40 | [cloud-2026-11-28](eval/results/cloud-2026-11-28.json) |
+| **iOS Simulator, device then Cloud help on a miss** (same loop, one run) | **40/40 (100%)** | 0.68 s | on-device 30, Gemini 10 | [ios-sim-escalate](eval/results/ios-sim-escalate-2026-11-30.json) |
 | **iOS Simulator, on this device:** Apple Foundation Models via Firebase | **30/40 (75.0%)** | 0.55 s | `apple-foundation-models…` 40/40 | [ios-sim-device](eval/results/ios-sim-device-2026-11-29.json) |
 | iOS Simulator, hybrid (`.hybridModel`, Cloud help on) | 31/40 (77.5%) | 0.64 s | on-device 40/40 (no fallback needed) | [ios-sim-hybrid](eval/results/ios-sim-hybrid-2026-11-29.json) |
 | iOS Simulator, cloud only | 39/40 (97.5%) | 1.41 s | Gemini 40/40 | [ios-sim-cloud](eval/results/ios-sim-cloud-2026-11-29.json) |
@@ -167,6 +189,8 @@ cd ios/WordbridgeCore && swift test   # iOS logic: prompts, routing, privacy, sa
   - When the right word isn't in the five, it acts as if the person tapped **Not it**: it asks the cloud once, using the same escalation prompt and the words they turned down ([`web/src/eval.ts`](web/src/eval.ts)).
   - In this run, **37 of 40 were answered without anything leaving the laptop**, and the cloud found 1 of the 3 the device missed.
   - The two it missed (ids 24 and 26) are descriptions where the person corrects themselves mid-sentence ("you put it in the lock… no, the one on the computer"). The cloud-only runs also miss id 24.
+- **iOS, same loop** (Settings → Benchmark → **Run device, then Cloud Help on a miss**, [`EvalView.swift`](ios/Wordbridge/EvalView.swift)): 30 of 40 answered on the device; Gemini found all 10 the device missed (2 of the 10 were on-device refusals, which the app also treats as a miss). Median 0.68 s; the 10 rescued lookups took 1.7–2.3 s in total.
+- **Why web and iOS differ:** Chrome's Gemini Nano answered more cues itself (37 vs 30), so fewer reached the cloud; the two web misses are self-corrections that the cloud also struggles with. Both are single runs on 40 cues.
 - **Variation:** on-device results vary a little between runs (web: 36, 37 and 38 of 40 so far).
 - **Safety by design:** nothing is spoken until the person taps a word, so spoken without a tap = 0. On-device guesses cost nothing per lookup.
 - **Rerun them yourself:** in the app, under **Settings** (the Cloud help button at the top) **→ Run the 40-cue eval**. Each run can be downloaded as JSON.

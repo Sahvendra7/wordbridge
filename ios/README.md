@@ -45,7 +45,7 @@ cd ios/WordbridgeCore && swift test
 
 ## Benchmark
 
-Settings → Benchmark runs the published 40-cue set (`eval/cues-v1.json`, bundled) through the app's own Firebase client and App Check, on-device, in the cloud, or hybrid. For automated runs, launch with `-wbEval deviceOnly|cloudOnly|hybrid`. Each run writes `Documents/eval-<route>-<time>.json`.
+Settings → Benchmark runs the published 40-cue set (`eval/cues-v1.json`, bundled) through the app's own Firebase client and App Check, on-device, in the cloud, hybrid, or **device then Cloud Help on a miss** (the app's own None-of-these loop). For automated runs, launch with `-wbEval deviceOnly|cloudOnly|hybrid|escalate`. Each run writes `Documents/eval-<route>-<time>.json`.
 
 All cues are synthetic, written by the team, not by people with aphasia. This is not a clinical measure.
 

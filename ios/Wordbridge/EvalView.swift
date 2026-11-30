@@ -12,14 +12,27 @@ import WordbridgeCore
     private(set) var running = false
     private(set) var summary = ""
 
-    func run(_ route: AIService.Route, ai: AIService) async {
+    /// `escalate` replays the app's own "None of these" loop (AppModel.notIt): device first; on a miss or device
+    /// error, one cloud call with escalationPrompt and the rejected words filtered out, as the app does.
+    func run(_ route: AIService.Route, ai: AIService, escalate: Bool = false) async {
         guard !running, let url = Bundle.main.url(forResource: "cues-v1", withExtension: "json"),
               let cues = try? JSONDecoder().decode(CueFile.self, from: Data(contentsOf: url)).cues else { return }
         running = true; rows = []; summary = ""
         for (i, c) in cues.enumerated() {
             // Free-tier cloud quota: pace cloud-capable calls 4.5 s apart (same as web).
-            if route != .deviceOnly, i > 0 { try? await Task.sleep(for: .milliseconds(4500)) }
-            let r = await ai.ask(fillPrompt(c.cue), route: route)
+            if route != .deviceOnly, !escalate, i > 0 { try? await Task.sleep(for: .milliseconds(4500)) }
+            var r = await ai.ask(fillPrompt(c.cue), route: route)
+            if escalate {
+                let device = try? r.get()
+                if device.map({ !isHit($0.candidates, c.accept) }) ?? true {
+                    let rejected = device?.candidates ?? []
+                    try? await Task.sleep(for: .milliseconds(4500))
+                    r = await ai.ask(escalationPrompt(parts: [c.cue], myWords: [], rejected: rejected), route: .cloudOnly).map {
+                        .init(candidates: $0.candidates.filter { !rejected.contains($0) }, source: $0.source,
+                              modelVersion: $0.modelVersion, ms: (device?.ms ?? 0) + $0.ms)
+                    }
+                }
+            }
             let row: Row
             switch r {
             case .success(let a): row = Row(id: c.id, hit: isHit(a.candidates, c.accept), ms: a.ms, modelVersion: a.modelVersion, cands: a.candidates, error: nil)
@@ -33,16 +46,17 @@ import WordbridgeCore
         let median = times.isEmpty ? 0 : times[times.count / 2]
         let sources = Dictionary(grouping: rows, by: { $0.modelVersion.isEmpty ? "error" : $0.modelVersion }).mapValues(\.count)
         summary = "\(hits)/\(rows.count) top-5 · median \(String(format: "%.2f", Double(median) / 1000)) s · \(sources.map { "\($0.key): \($0.value)" }.sorted().joined(separator: ", "))"
-        let out: [String: Any] = ["route": route.rawValue, "hits": hits, "n": rows.count, "medianMs": median, "sources": sources,
+        let name = escalate ? "escalate" : route.rawValue
+        let out: [String: Any] = ["route": name, "hits": hits, "n": rows.count, "medianMs": median, "sources": sources,
                                   "device": UIDevice.current.model, "system": UIDevice.current.systemVersion,
                                   "simulator": ProcessInfo.processInfo.environment["SIMULATOR_DEVICE_NAME"] ?? "no",
                                   "when": ISO8601DateFormatter().string(from: Date()),
                                   "rows": rows.map { ["id": $0.id, "hit": $0.hit, "ms": $0.ms, "modelVersion": $0.modelVersion, "cands": $0.cands, "error": $0.error ?? ""] }]
         if let data = try? JSONSerialization.data(withJSONObject: out, options: [.prettyPrinted, .sortedKeys]),
            let dir = FileManager.default.urls(for: .documentDirectory, in: .userDomainMask).first {
-            try? data.write(to: dir.appendingPathComponent("eval-\(route.rawValue)-\(Int(Date().timeIntervalSince1970)).json"))
+            try? data.write(to: dir.appendingPathComponent("eval-\(name)-\(Int(Date().timeIntervalSince1970)).json"))
         }
-        print("WBEVAL-SUMMARY \(route.rawValue) \(summary)")
+        print("WBEVAL-SUMMARY \(name) \(summary)")
         running = false
     }
 }
@@ -59,6 +73,8 @@ struct EvalView: View {
                 Button("Run on this device only") { Task { await runner.run(.deviceOnly, ai: m.ai) } }.disabled(runner.running || !m.ai.deviceReady)
                 Button("Run in the cloud only") { Task { await runner.run(.cloudOnly, ai: m.ai) } }.disabled(runner.running || !m.ai.online)
                 Button("Run hybrid (Firebase routing)") { Task { await runner.run(.hybrid, ai: m.ai) } }.disabled(runner.running)
+                Button("Run device, then Cloud Help on a miss") { Task { await runner.run(.deviceOnly, ai: m.ai, escalate: true) } }
+                    .disabled(runner.running || !m.ai.deviceReady || !m.ai.online)
                 if runner.running { ProgressView("\(runner.rows.count) / 40") }
                 if !runner.summary.isEmpty { Text(runner.summary).font(.headline) }
             }
@@ -76,9 +92,12 @@ struct EvalView: View {
         }
         .navigationTitle("Benchmark")
         .task {
-            // Automation hook for the recorded benchmark runs: launch with `-wbEval deviceOnly|cloudOnly|hybrid`.
-            if let i = CommandLine.arguments.firstIndex(of: "-wbEval"), i + 1 < CommandLine.arguments.count,
-               let r = AIService.Route(rawValue: CommandLine.arguments[i + 1]) { await runner.run(r, ai: m.ai) }
+            // Automation hook for the recorded benchmark runs: launch with `-wbEval deviceOnly|cloudOnly|hybrid|escalate`.
+            if let i = CommandLine.arguments.firstIndex(of: "-wbEval"), i + 1 < CommandLine.arguments.count {
+                let arg = CommandLine.arguments[i + 1]
+                if arg == "escalate" { await runner.run(.deviceOnly, ai: m.ai, escalate: true) }
+                else if let r = AIService.Route(rawValue: arg) { await runner.run(r, ai: m.ai) }
+            }
         }
     }
 }

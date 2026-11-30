@@ -108,6 +108,18 @@ struct RootView: View {
         }
         .tint(Color.accentColor)
         .sheet(item: $m.pendingRescue) { RescueSheet(request: $0) }
+        // VoiceOver doesn't reliably notice the whole screen swapping, so say what changed (web: the #live region).
+        .onChange(of: m.phase) { _, p in
+            let text: String? = switch p {
+            case .thinking(let label): label
+            case .results: "\(m.candidates.count) guesses. Is it one of these?"
+            case .localUnavailable: m.candidates.isEmpty ? "No matches in My words. Nothing was sent." : "\(m.candidates.count) matches from My words."
+            case .message(let s): s
+            case .describeAgain: "Try describing it another way."
+            case .describe: nil
+            }
+            if let text { AccessibilityNotification.Announcement(text).post() }
+        }
     }
 }
 
@@ -187,6 +199,7 @@ struct StatusCard: View {
                 Label("Cloud Help: \(m.cloudMode.title.lowercased())", systemImage: m.cloudMode == .never ? "icloud.slash" : "cloud")
             }
             if !m.ai.online { Label("Offline", systemImage: "wifi.slash") }
+            if m.cloudMode == .always { Text(googleUseNote).font(.footnote) } // "Always" never shows the send sheet
         }
         .font(.subheadline).foregroundStyle(.secondary)
         .accessibilityElement(children: .combine)
@@ -398,6 +411,9 @@ struct ConfirmView: View {
 
 // MARK: Ask Cloud Help once
 
+/// The project uses the Gemini API's unpaid tier (Spark plan); its terms allow this use of what is sent (web: COPY.google).
+let googleUseNote = "Cloud Help uses Google's free Gemini service. Google may use what is sent to improve its products, and people at Google may read it."
+
 extension CloudMode {
     var title: String { switch self { case .ask: "Ask each time"; case .always: "Always"; case .never: "Never" } }
     var detail: String {
@@ -436,6 +452,8 @@ struct RescueSheet: View {
                 .padding(16).frame(maxWidth: .infinity, alignment: .leading)
                 .overlay(RoundedRectangle(cornerRadius: 16).strokeBorder(Color.accentColor, lineWidth: 2))
                 Label("Never sent: your saved words, your voice, and your other lookups.", systemImage: "checkmark.shield")
+                    .font(.subheadline).foregroundStyle(.secondary)
+                Label(googleUseNote, systemImage: "exclamationmark.circle")
                     .font(.subheadline).foregroundStyle(.secondary)
                 BigButton(title: "Send this once", systemImage: "paperplane") { Task { await m.rescue(request) } }
                 BigButton(title: "Not now", prominent: false) { m.declineRescue() }
@@ -515,7 +533,7 @@ struct SettingsView: View {
                 } label: { Text("Cloud Help") }
                 .pickerStyle(.inline).labelsHidden()
             } header: { Text("Cloud Help") } footer: {
-                Text("Cloud Help sends what you said to Google's Gemini when the guesses on this device are wrong. Your saved words are never sent. Sound is never sent: only the text.")
+                Text("Cloud Help sends what you said to Google's Gemini when the guesses on this device are wrong. Your saved words are never sent. Sound is never sent: only the text. " + googleUseNote)
             }
             Section("On this device") {
                 Label(m.localStatus, systemImage: m.ai.deviceReady ? "checkmark.circle" : "exclamationmark.circle")

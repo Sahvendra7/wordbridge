@@ -24,8 +24,11 @@ const CATEGORIES: Category[] = ["thing", "person", "place", "food", "action", "f
 const TITLES: Record<Screen, string> = { home: "Wordbridge", send: "Ask Cloud help", describe: "Describe the word", tiles: "Is it one of these?", settings: "Settings", eval: "Eval" };
 const COPY = {
   cloud: "Cloud help sends what you said to Google's Gemini when the guesses on this device are wrong. Your saved words are never sent.",
+  // The project uses the Gemini API's unpaid tier (Spark plan); its terms allow this use of what is sent.
+  google: "Cloud help uses Google's free Gemini service. Google may use what is sent to improve its products, and people at Google may read it.",
   offline: "No connection, so cloud help can't answer. Try describing it another way.",
   busy: "Cloud help is busy. Try again in a minute.",
+  cloudFailed: "Cloud help couldn't answer this time. Try describing it another way.",
   medicine: "Check with your doctor or pharmacist",
   empty: "No guesses. Try another way to describe it.",
   again: "Try describing it another way, or pick what kind of word it is.",
@@ -126,7 +129,7 @@ function readiness(): string {
         ${navigator.onLine ? "" : row("offline", `<b>You're offline</b><span class="small">Cloud help can't answer until you're back online.</span>`)}
         ${row("device", model)}
         ${row(mode === "never" ? "cloudOff" : "cloud", mode === "always"
-          ? `<b>Cloud help: always</b><span class="small">When needed, what you said is sent to Google's Gemini. Your saved words never are.</span>`
+          ? `<b>Cloud help: always</b><span class="small">When needed, what you said is sent to Google's Gemini. Your saved words never are. ${COPY.google}</span>`
           : mode === "ask" ? `<b>Cloud help: ask each time</b><span class="small">If the guesses are wrong, you'll see exactly what would be sent to Google's Gemini. Nothing goes until you tap Send.</span>`
           : `<b>Cloud help: never</b><span class="small">Nothing you say leaves this device.</span>`)}
         ${row("mic", speech)}
@@ -174,6 +177,7 @@ function render(): void {
         <details><summary>See the full text</summary><pre>${esc(r.prompt)}</pre></details>
       </section>
       <p class="route">${icon("shield")}<span>Never sent: your saved words, your voice, and your other lookups.</span></p>
+      <p class="route">${icon("alert")}<span>${COPY.google}</span></p>
       <div class="actionbar">
         <button class="primary" data-act="send-once" ${busy}>${s.busy ? `${icon("loader", "spin")}${esc(s.busy)}` : "Send this once"}</button>
         <button data-act="send-no" ${busy}>Not now</button>
@@ -231,7 +235,7 @@ function render(): void {
       <h1 tabindex="-1">Settings</h1>
       <section aria-labelledby="h-cloud">
         <h2 id="h-cloud">Cloud help</h2>
-        <p class="small" id="d-cloud">${esc(COPY.cloud)}</p>
+        <p class="small" id="d-cloud">${esc(COPY.cloud)} ${esc(COPY.google)}</p>
         <fieldset class="choices" aria-describedby="d-cloud"><legend class="sr">Cloud help</legend>
           ${MODES.map((m) => `<label class="choice"><input type="radio" name="cloud" value="${m.v}" data-act="cloud-mode" data-v="${m.v}" ${getCloudMode() === m.v ? "checked" : ""}><span><b>${m.t}</b><span class="small">${m.d}</span></span></label>`).join("")}
         </fieldset>
@@ -318,10 +322,12 @@ async function guess(): Promise<void> {
     const mine = plan.mode === "PREFER_ON_DEVICE" ? myWords.list() : [];
     const prompt = fillPrompt(tpl, redactMyWords(cue, mine), { myWords: plan.includeMyWords ? myWords.list() : [], rejected: withoutMyWords(L.rejected, mine), close: withoutMyWords(L.close, mine) });
     const g = await ask(guessModel(plan.mode), prompt);
+    if (s.lookup !== L) return; // they started another word meanwhile: drop this answer
     g.cands = g.cands.filter((c) => !L.rejected.includes(c) && !L.close.includes(c));
     s.busy = "";
     return g.cands.length ? show(g) : go("describe", COPY.empty);
   } catch {
+    if (s.lookup !== L) return; // a stale failure must not start a cloud rescue for a newer word
     s.busy = "";
     s.shown = null; // nothing was shown, so nothing is rejected
     return notIt(); // a local failure counts as a miss
@@ -348,13 +354,15 @@ async function rescue(req: RescueRequest): Promise<void> {
   try {
     const g = await askCloudWithRetry(req.prompt);
     L.rescued = true;
+    if (s.lookup !== L) return;
     g.cands = g.cands.filter((c) => !L.rejected.includes(c) && !L.close.includes(c));
     s.busy = ""; s.pending = null;
     return g.cands.length ? show(g) : go("describe", COPY.again);
   } catch (e) {
+    if (s.lookup !== L) return;
     s.busy = ""; s.pending = null;
     const busy = (e as Error).message === "busy";
-    return go("describe", busy ? COPY.busy : navigator.onLine ? COPY.again : COPY.offline, busy || !navigator.onLine ? "warn" : "");
+    return go("describe", busy ? COPY.busy : navigator.onLine ? COPY.cloudFailed : COPY.offline, "warn");
   }
 }
 
@@ -368,10 +376,12 @@ async function closeTo(word: string): Promise<void> {
   try {
     const prompt = fillPrompt(tpl, L.parts.join(" … "), { myWords: myWords.list(), rejected: L.rejected, close: L.close });
     const g = await ask(guessModel("ONLY_ON_DEVICE"), prompt);
+    if (s.lookup !== L) return;
     g.cands = g.cands.filter((c) => !L.rejected.includes(c) && c !== word);
     s.busy = "";
     return g.cands.length ? show(g) : go("describe", `No new guesses near “${word}”. Try describing it another way.`);
   } catch {
+    if (s.lookup !== L) return;
     s.busy = "";
     return go("describe", `No new guesses near “${word}”. Try describing it another way.`);
   }
@@ -400,7 +410,7 @@ document.addEventListener("click", async (ev) => {
   const v = el.dataset.v ?? "";
   const L = s.lookup;
   switch (el.dataset.act) {
-    case "find": s.lookup = newLookup(); s.draft = ""; s.interim = ""; s.closing = false; return go("describe");
+    case "find": s.lookup = newLookup(); s.draft = ""; s.interim = ""; s.closing = false; s.busy = ""; s.pending = null; return go("describe");
     case "send-once": return s.pending ? rescue(s.pending) : undefined;
     case "send-no": s.pending = null; return go("describe", COPY.declined);
     case "close-start": s.closing = true; s.chosen = ""; render(); return announce(COPY.close);

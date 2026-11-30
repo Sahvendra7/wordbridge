@@ -84,7 +84,7 @@ import WordbridgeCore
 
     func find() async {
         let c = cue
-        guard !c.isEmpty else { return }
+        guard !c.isEmpty, !isThinking else { return }
         if listener.state == .listening { await listener.stop() }
         cueParts.append(c)
         let plan = guessPlan(consent: consent, online: ai.online, modelReady: ai.deviceReady, hasMyWords: !words.isEmpty)
@@ -148,14 +148,22 @@ import WordbridgeCore
                   route: .deviceOnly, label: "Looking near “\(word)”…")
     }
 
+    /// Bumped when a lookup ends, so an answer that arrives afterwards is dropped.
+    private var lookupID = 0
+    var isThinking: Bool { if case .thinking = phase { true } else { false } }
+
     private func run(_ prompt: String, route: AIService.Route, label: String) async {
+        guard !isThinking else { return } // one AI request at a time: a double tap must not send twice
+        let id = lookupID
         phase = .thinking(label)
         canAskCloud = false
         #if DEBUG
         // Test evidence only: the exact text a cloud-capable route may send (never printed in release builds).
         if route != .deviceOnly { print("WBPROMPT route=\(route.rawValue) " + prompt.replacingOccurrences(of: "\n", with: " ⏎ ")) }
         #endif
-        switch await ai.ask(prompt, route: route) {
+        let result = await ai.ask(prompt, route: route)
+        guard id == lookupID else { return } // they started over meanwhile: don't overwrite the new lookup
+        switch result {
         case .success(let a):
             // Saved words may show on device; anything the person already turned down doesn't come back.
             candidates = a.candidates.filter { !rejected.contains($0) && !close.contains($0) }
@@ -191,6 +199,7 @@ import WordbridgeCore
     func clearWords() { store.clear(); words = store.list() }
 
     func reset() {
+        lookupID += 1
         text = ""; category = nil; letter = nil; candidates = []; source = nil; rejected = []; rescued = false; close = []
         closing = false; pendingRescue = nil; cueParts = []; ms = 0; modelVersion = ""; canAskCloud = false; phase = .describe
     }

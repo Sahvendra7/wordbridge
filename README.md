@@ -205,10 +205,10 @@ cd ios/WordbridgeCore && swift test   # iOS logic: prompts, routing, privacy, sa
   - When the right word isn't in the five, it acts as if the person tapped **Not it**: it asks the cloud once, using the same escalation prompt and the words they turned down ([`web/src/eval.ts`](web/src/eval.ts)).
   - In this run, **37 of 40 were answered without anything leaving the laptop**, and the cloud found 1 of the 3 the device missed.
   - The two it missed (ids 24 and 26) are descriptions where the person corrects themselves mid-sentence ("you put it in the lock… no, the one on the computer"). The cloud-only runs also miss id 24.
-- **iOS, same loop** (Settings → Benchmark → **Run device, then Cloud Help on a miss**, [`EvalView.swift`](ios/Wordbridge/EvalView.swift)): 30 of 40 answered on the device; Gemini found all 10 the device missed (2 of the 10 were on-device refusals, which the app also treats as a miss). Median 0.68 s; the 10 rescued lookups took 1.7–2.3 s in total.
+- **iOS, same loop** (Settings → Benchmark → **Run device, then Cloud Help on a miss**, [`EvalView.swift`](ios/Wordbridge/EvalView.swift)): 30 of 40 answered on the device; Gemini found all 10 the device missed. Median 0.68 s; the 10 rescued lookups took 1.7–2.3 s in total.
 - **Why web and iOS differ:** Chrome's Gemini Nano answered more cues itself (37 vs 30), so fewer reached the cloud; the two web misses are self-corrections that the cloud also struggles with. Both are single runs on 40 cues.
-- **Variation:** on-device results vary a little between runs (web: 36, 37 and 38 of 40 so far).
-- **Safety by design:** nothing is spoken until the person taps a word, so spoken without a tap = 0. On-device guesses cost nothing per lookup.
+- **Variation:** on-device results vary a little between runs: Chrome's Gemini Nano answered 36 of 40 in the device-only run and 37 of 40 in the device-then-cloud run.
+- **Safety by design:** nothing is spoken until the person taps a word.
 - **Rerun them yourself:** in the app, under **Settings** (the Cloud help button at the top) **→ Run the 40-cue eval**. Each run can be downloaded as JSON. The cloud runs send only the 40 published synthetic descriptions; nothing you typed is used. With Cloud help set to **Never**, the cloud runs are turned off.
 - **Machines:** web on one M4 MacBook Air (Chrome 158); iOS on Xcode 27.2 Simulators (the Mac's Apple Intelligence) and a physical iPad. **No iPhone was used.**
 
@@ -224,10 +224,11 @@ cd ios/WordbridgeCore && swift test   # iOS logic: prompts, routing, privacy, sa
 - Saved-word filtering doesn't catch irregular plurals ("knives" for "knife").
 - Medicine detection is a keyword list, not a classifier.
 - Not tested with people with aphasia or reviewed by a clinician.
+- No screen-reader pass (spoken VoiceOver or a desktop screen reader) or formal accessibility audit has been done yet.
 - **iOS:**
   - On-device guesses need a device with Apple Intelligence; others use Cloud help.
   - Tested in Simulators and on one physical iPad, **not on an iPhone**.
-  - The demo builds use the App Check debug provider. Release builds use App Attest, which is registered for the iOS app in App Check (Team ID set, 2026-11-30), but no Release build has been run yet.
+  - The demo builds use the App Check debug provider. Release builds use only App Attest, which is registered for the iOS app in App Check (Team ID set, 2026-11-30). The Release configuration compiles unsigned, but a signed Release build, App Attest at runtime, an archive and TestFlight have **not** been verified: the team is a free Apple Personal Team.
 - The web page can't be reloaded while offline yet (no service worker). An already-open page keeps working.
 
 ## Project layout

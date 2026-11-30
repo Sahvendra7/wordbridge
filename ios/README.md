@@ -37,7 +37,10 @@ So the project pins `exactVersion 12.19.3`. That keeps the routing in Firebase r
      1. Create a token once: `uuidgen > ios/appcheck-debug-token.txt` (git-ignored).
      2. Register it in Firebase console → App Check → Apps → Wordbridge iOS → Manage debug tokens.
      3. Pass it at launch as the `AppCheckDebugToken` environment variable. In Xcode: Edit Scheme → Run → Environment Variables. With simctl: `SIMCTL_CHILD_AppCheckDebugToken="$(cat ios/appcheck-debug-token.txt)" xcrun simctl launch booted dev.wordbridge.app`.
-   - **Release builds** use **App Attest**. Register App Attest for Wordbridge iOS in App Check (it needs the Apple Team ID). The `Wordbridge-Release.entitlements` file requests the App Attest capability.
+   - **Release builds** use **App Attest**. Register App Attest for Wordbridge iOS in App Check (it needs the Apple Team ID). The `Wordbridge-Release.entitlements` file requests the App Attest capability (`production`).
+     - A signed Release build needs a provisioning profile that includes App Attest: enable **App Attest** for `dev.wordbridge.app` in the Apple Developer portal (Identifiers), then let Xcode refresh the profile. TestFlight also needs a paid Apple Developer Program team and an App Store Connect app record.
+     - Check the Release code path without signing: `xcodebuild -project ios/Wordbridge.xcodeproj -scheme Wordbridge -configuration Release -destination 'generic/platform=iOS' CODE_SIGNING_ALLOWED=NO build`.
+     - App Attest only works on a real device. The Simulator can't show that Release App Check passes.
 4. Open `ios/Wordbridge.xcodeproj` and run the **Wordbridge** scheme.
 
 Tests for the pure logic (prompt, parser, routing, privacy, safety, My words):

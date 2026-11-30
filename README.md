@@ -113,7 +113,8 @@ The iOS badge comes from Firebase's `rawResponse.modelVersion`. The prompt, rout
 - **Nothing goes to the cloud without consent, and by default you see exactly what goes.** Cloud help asks each time: the sheet shows the words that would be sent, and **Send this once** covers that one request. You can choose **Always** or **Never** in Settings. A stored "Cloud help on" from an earlier version becomes **Always**, so nothing changes silently for that person.
 - **My words never leave the device.** Saved words go only into on-device prompts. Before anything is sent to the cloud, saved words are removed both from the description (replaced with "…") and from the list of rejected guesses. Matching is whole-word, ignores case and punctuation, and covers phrases and regular plurals (`-s`, `-es`). It does not cover irregular plurals such as "knives". See [`web/src/mywords.ts`](web/src/mywords.ts).
 - **No audio is recorded or stored.** Chrome turns speech into text on this computer. Descriptions are kept in memory only for the current search. Only My words and the Cloud help setting are saved, in this browser's `localStorage`.
-- **No accounts, analytics or server of our own.** Cloud requests go from the app to Firebase AI Logic (Gemini Developer API) and are protected by App Check. If Firebase AI monitoring is enabled for the project, cloud requests may also be kept in the project's Cloud Logging.
+- **No accounts, analytics or server of our own.** Cloud requests go from the app to Firebase AI Logic (Gemini Developer API) and are protected by App Check. Firebase AI monitoring is **off** for this project (checked 2026-11-30), so the project keeps no log of prompts.
+- **What Google may do with a Cloud help request.** The project is on Firebase's no-cost Spark plan, so Cloud help uses the Gemini API's **unpaid** tier. Under the [Gemini API terms](https://ai.google.dev/gemini-api/terms), Google may use what is sent (the description, turned-down and close guesses) to improve its products, and human reviewers may read it; Google says it disconnects it from the account first. The send screen, Settings and the Always status say this in plain words. The same terms allow only the paid tier for apps offered to people in the EEA, Switzerland or the UK, which this deployment does not meet yet; a billing-enabled (Blaze) project would.
 - **One thing does load with Cloud help off:** on the web, Firebase App Check starts Google reCAPTCHA Enterprise when the page opens (bot protection for the cloud path). It carries none of your words (checked on the live site on 2026-11-30: with Cloud help off, the only other hosts contacted were `www.google.com/recaptcha` and `www.gstatic.com/recaptcha`, and no AI request was made). Google receives the usual signals reCAPTCHA collects. Loading it only after Cloud help is turned on is planned.
 
 ## Requirements
@@ -176,7 +177,7 @@ The Node script `web/scripts/eval-cloud.ts` sends no App Check token, so it is b
 ## Tests and results
 
 ```bash
-cd web && npm test        # node --test, 43 tests: routing, privacy filters, prompt, parser, speech, eval loop, App Check build check
+cd web && npm test        # node --test, 53 tests: routing, Cloud help default and upgrade, privacy filters, prompt, parser, speech, eval loop, App Check build check
 cd ios/WordbridgeCore && swift test   # iOS logic: prompts, routing, privacy, safety, My words
 ```
 
@@ -202,7 +203,7 @@ cd ios/WordbridgeCore && swift test   # iOS logic: prompts, routing, privacy, sa
 - **Why web and iOS differ:** Chrome's Gemini Nano answered more cues itself (37 vs 30), so fewer reached the cloud; the two web misses are self-corrections that the cloud also struggles with. Both are single runs on 40 cues.
 - **Variation:** on-device results vary a little between runs (web: 36, 37 and 38 of 40 so far).
 - **Safety by design:** nothing is spoken until the person taps a word, so spoken without a tap = 0. On-device guesses cost nothing per lookup.
-- **Rerun them yourself:** in the app, under **Settings** (the Cloud help button at the top) **→ Run the 40-cue eval**. Each run can be downloaded as JSON.
+- **Rerun them yourself:** in the app, under **Settings** (the Cloud help button at the top) **→ Run the 40-cue eval**. Each run can be downloaded as JSON. The cloud runs send only the 40 published synthetic descriptions, whatever Cloud help is set to; nothing you typed is used.
 - **Machines:** web on one M4 MacBook Air (Chrome 158); iOS on Xcode 27.2 Simulators (the Mac's Apple Intelligence) and a physical iPad. **No iPhone was used.**
 
 **What these numbers are not:** the descriptions are synthetic and were typed, not spoken by people with aphasia. This is not clinical accuracy and not a measure of how well Wordbridge helps any real user.
@@ -220,7 +221,7 @@ cd ios/WordbridgeCore && swift test   # iOS logic: prompts, routing, privacy, sa
 - **iOS:**
   - On-device guesses need a device with Apple Intelligence; others use Cloud help.
   - Tested in Simulators and on one physical iPad, **not on an iPhone**.
-  - The demo builds use the App Check debug provider; Release builds are set up for App Attest but haven't been run.
+  - The demo builds use the App Check debug provider. Release builds use App Attest, which is registered for the iOS app in App Check (Team ID set, 2026-11-30), but no Release build has been run yet.
 - The web page can't be reloaded while offline yet (no service worker). An already-open page keeps working.
 
 ## Project layout

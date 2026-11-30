@@ -221,7 +221,7 @@ cd ios/WordbridgeCore && swift test   # iOS logic: prompts, routing, privacy, sa
 - **iOS:**
   - On-device guesses need a device with Apple Intelligence; others use Cloud help.
   - Tested in Simulators and on one physical iPad, **not on an iPhone**.
-  - The demo builds use the App Check debug provider; Release builds are set up for App Attest but haven't been run.
+  - The demo builds use the App Check debug provider. Release builds use App Attest, which is registered for the iOS app in App Check (Team ID set, 2026-11-30), but no Release build has been run yet.
 - The web page can't be reloaded while offline yet (no service worker). An already-open page keeps working.
 
 ## Project layout

@@ -10,7 +10,7 @@ import { Listener } from "./speech.ts";
 import { modelState, speechState, installSpeech, downloadModel, type ModelState, type SpeechState } from "./availability.ts";
 import { getConsent, setConsent, consentAsked } from "./consent.ts";
 import { appCheckOptions } from "./appcheck.ts";
-import { runEval, summarize, type EvalRow, type Cue } from "./eval.ts";
+import { runEval, summarize, type EvalRow, type EvalPath, type Cue } from "./eval.ts";
 import { icon, type Icon } from "./icons.ts";
 import cueFile from "../../eval/cues-v1.json";
 
@@ -48,7 +48,7 @@ const s = {
   message: "",
   tone: "" as Tone,
   busy: "",
-  evalRows: { device: [] as EvalRow[], cloud: [] as EvalRow[] },
+  evalRows: { device: [] as EvalRow[], cloud: [] as EvalRow[], escalate: [] as EvalRow[] },
   evalRunning: "",
 };
 let listener: Listener | undefined;
@@ -227,10 +227,13 @@ function render(): void {
       <h1 tabindex="-1">Eval: 40 cues</h1>
       <p class="small">The published set (eval/cues-v1.json): synthetic cues written by the team, not from people with aphasia. A hit means a correct word is in the top 5. Bare v1 prompt, no My words. Source comes from the SDK's <code>inferenceSource</code>.</p>
       <div class="inline"><button data-act="eval-run" data-v="device" ${s.evalRunning ? "disabled" : ""}>Run on this device</button>
-      <button data-act="eval-run" data-v="cloud" ${s.evalRunning ? "disabled" : ""}>Run in the cloud (about 3 min)</button></div>
+      <button data-act="eval-run" data-v="cloud" ${s.evalRunning ? "disabled" : ""}>Run in the cloud (about 3 min)</button>
+      <button data-act="eval-run" data-v="escalate" ${s.evalRunning ? "disabled" : ""}>Device, then Cloud help on a miss</button></div>
+      <p class="small">“Device, then Cloud help on a miss” replays the app: on-device first; when the right word isn't in the five, it acts as if the person tapped “Not it” and asks the cloud once with the words they turned down. <code>on_device</code> rows were answered without anything leaving this device.</p>
       ${s.evalRunning ? `<p class="route">${icon("loader", "spin")}<span>${esc(s.evalRunning)}</span></p>` : ""}
       <div class="scroll"><table class="eval"><thead><tr><th>Path</th><th>Hits</th><th>Top-5</th><th>Median</th><th>Source</th></tr></thead>
-      <tbody>${row("On this device", s.evalRows.device)}${row("Cloud", s.evalRows.cloud)}</tbody></table></div>`;
+      <tbody>${row("On this device", s.evalRows.device)}${row("Cloud", s.evalRows.cloud)}${row("Device, then cloud on a miss", s.evalRows.escalate)}</tbody></table></div>
+      ${s.evalRunning ? "" : (["device", "cloud", "escalate"] as const).filter((p) => s.evalRows[p].length).map((p) => `<button class="quiet" data-act="eval-save" data-v="${p}">Download ${p} results (JSON)</button>`).join("")}`;
     },
   };
   const f = document.activeElement as HTMLElement | null;
@@ -348,12 +351,19 @@ document.addEventListener("click", async (ev) => {
     case "notit": return notIt();
     case "eval": return go("eval");
     case "eval-run": {
-      const path = v as "device" | "cloud";
+      const path = v as EvalPath;
       const cues = (cueFile as { cues: Cue[] }).cues;
       s.evalRows[path] = [];
       s.evalRunning = `Running ${path}: 0/${cues.length}`; render();
       await runEval(path, cues, tpl, (r) => { s.evalRows[path].push(r); s.evalRunning = `Running ${path}: ${s.evalRows[path].length}/${cues.length}`; render(); });
       s.evalRunning = ""; render(); return announce(`Eval on ${path} finished.`);
+    }
+    case "eval-save": {
+      // Same shape as eval/results/*.json, plus the run's context so a committed file can be checked.
+      const rows = s.evalRows[v as EvalPath];
+      const json = JSON.stringify({ path: v, date: new Date().toISOString(), userAgent: navigator.userAgent, summary: summarize(rows), rows }, null, 1);
+      const a = Object.assign(document.createElement("a"), { href: URL.createObjectURL(new Blob([json], { type: "application/json" })), download: `web-${v}-${new Date().toISOString().slice(0, 10)}.json` });
+      a.click(); return URL.revokeObjectURL(a.href);
     }
     case "clear-words": {
       const n = myWords.list().length;

@@ -1,0 +1,537 @@
+{
+ "path": "device",
+ "date": "2026-11-30T09:20:19.541Z",
+ "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36",
+ "note": "Run in the app's eval screen (localhost dev build, Chrome 158 desktop, M4 MacBook Air, App Check debug token). Rows copied from the page's own JSON export; hits re-checked against eval/cues-v1.json.",
+ "summary": {
+  "hits": 36,
+  "n": 40,
+  "top5": 0.9,
+  "medianMs": 857,
+  "sources": {
+   "on_device": 40
+  }
+ },
+ "rows": [
+  {
+   "id": 1,
+   "cands": [
+    "knife",
+    "fork",
+    "butter knife",
+    "bread knife",
+    "cutter"
+   ],
+   "hit": true,
+   "ms": 1072,
+   "source": "on_device"
+  },
+  {
+   "id": 2,
+   "cands": [
+    "hospital",
+    "clinic",
+    "doctor's office",
+    "pharmacy",
+    "nursing home"
+   ],
+   "hit": true,
+   "ms": 939,
+   "source": "on_device"
+  },
+  {
+   "id": 3,
+   "cands": [
+    "rice cooker",
+    "pressure cooker",
+    "steamer",
+    "instant pot",
+    "rice maker"
+   ],
+   "hit": true,
+   "ms": 907,
+   "source": "on_device"
+  },
+  {
+   "id": 4,
+   "cands": [
+    "husband",
+    "son-in-law",
+    "daughter's spouse",
+    "my son-in-law",
+    "daughter's partner"
+   ],
+   "hit": true,
+   "ms": 1336,
+   "source": "on_device"
+  },
+  {
+   "id": 5,
+   "cands": [
+    "aspirin",
+    "ibuprofen",
+    "acetaminophen",
+    "paracetamol",
+    "medication"
+   ],
+   "hit": true,
+   "ms": 897,
+   "source": "on_device"
+  },
+  {
+   "id": 6,
+   "cands": [
+    "trolley",
+    "tram",
+    "cart",
+    "wagon",
+    "vehicle"
+   ],
+   "hit": false,
+   "ms": 804,
+   "source": "on_device"
+  },
+  {
+   "id": 7,
+   "cands": [
+    "toothbrush",
+    "toothpaste",
+    "tube",
+    "tooth",
+    "bathroom"
+   ],
+   "hit": true,
+   "ms": 824,
+   "source": "on_device"
+  },
+  {
+   "id": 8,
+   "cands": [
+    "plumber",
+    "pipe fitter",
+    "fixer",
+    "leak",
+    "repair"
+   ],
+   "hit": true,
+   "ms": 857,
+   "source": "on_device"
+  },
+  {
+   "id": 9,
+   "cands": [
+    "elbow",
+    "forearm",
+    "upper arm",
+    "bicep",
+    "wrist"
+   ],
+   "hit": true,
+   "ms": 886,
+   "source": "on_device"
+  },
+  {
+   "id": 10,
+   "cands": [
+    "remote control",
+    "telecaster",
+    "channel changer",
+    "tv control",
+    "cursor"
+   ],
+   "hit": true,
+   "ms": 903,
+   "source": "on_device"
+  },
+  {
+   "id": 11,
+   "cands": [
+    "thermometer",
+    "under-tongue thermometer",
+    "pulse thermometer",
+    "fever gauge",
+    "body thermometer"
+   ],
+   "hit": true,
+   "ms": 1082,
+   "source": "on_device"
+  },
+  {
+   "id": 12,
+   "cands": [
+    "pencil",
+    "marker",
+    "crayon",
+    "chalk",
+    "eraser"
+   ],
+   "hit": true,
+   "ms": 712,
+   "source": "on_device"
+  },
+  {
+   "id": 13,
+   "cands": [
+    "chapati",
+    "roti",
+    "naan",
+    "paratha",
+    "pita bread"
+   ],
+   "hit": true,
+   "ms": 937,
+   "source": "on_device"
+  },
+  {
+   "id": 14,
+   "cands": [
+    "sphygmomanometer",
+    "monitor",
+    "cuff",
+    "pressure",
+    "syringe"
+   ],
+   "hit": true,
+   "ms": 919,
+   "source": "on_device"
+  },
+  {
+   "id": 15,
+   "cands": [
+    "wedding ring",
+    "suit",
+    "dove",
+    "flamingo",
+    "bluebird"
+   ],
+   "hit": false,
+   "ms": 858,
+   "source": "on_device"
+  },
+  {
+   "id": 16,
+   "cands": [
+    "crutch",
+    "cane",
+    "walker",
+    "stick",
+    "support"
+   ],
+   "hit": true,
+   "ms": 742,
+   "source": "on_device"
+  },
+  {
+   "id": 17,
+   "cands": [
+    "pharmacy",
+    "drugstore",
+    "medicine store",
+    "pharm",
+    "chemists"
+   ],
+   "hit": true,
+   "ms": 886,
+   "source": "on_device"
+  },
+  {
+   "id": 18,
+   "cands": [
+    "atm",
+    "bank teller",
+    "cash machine",
+    "automated teller machine",
+    "withdrawal machine"
+   ],
+   "hit": true,
+   "ms": 964,
+   "source": "on_device"
+  },
+  {
+   "id": 19,
+   "cands": [
+    "lightbulb",
+    "lamp",
+    "chandelier",
+    "bulb",
+    "fixture"
+   ],
+   "hit": true,
+   "ms": 845,
+   "source": "on_device"
+  },
+  {
+   "id": 20,
+   "cands": [
+    "kettle",
+    "pot",
+    "coffee maker",
+    "water heater",
+    "iron"
+   ],
+   "hit": true,
+   "ms": 839,
+   "source": "on_device"
+  },
+  {
+   "id": 21,
+   "cands": [
+    "umbrella",
+    "parasol",
+    "hat",
+    "shield",
+    "coat"
+   ],
+   "hit": true,
+   "ms": 801,
+   "source": "on_device"
+  },
+  {
+   "id": 22,
+   "cands": [
+    "mirror",
+    "television",
+    "reflecting surface",
+    "picture",
+    "poster"
+   ],
+   "hit": true,
+   "ms": 783,
+   "source": "on_device"
+  },
+  {
+   "id": 23,
+   "cands": [
+    "bat",
+    "owl",
+    "spider",
+    "moth",
+    "vulture"
+   ],
+   "hit": true,
+   "ms": 822,
+   "source": "on_device"
+  },
+  {
+   "id": 24,
+   "cands": [
+    "password",
+    "username",
+    "login",
+    "key",
+    "code"
+   ],
+   "hit": false,
+   "ms": 771,
+   "source": "on_device"
+  },
+  {
+   "id": 25,
+   "cands": [
+    "coffee",
+    "chocolate",
+    "cocoa",
+    "espresso",
+    "muddy drink"
+   ],
+   "hit": true,
+   "ms": 914,
+   "source": "on_device"
+  },
+  {
+   "id": 26,
+   "cands": [
+    "handshake",
+    "greeting",
+    "hug",
+    "shake hands",
+    "contact"
+   ],
+   "hit": false,
+   "ms": 792,
+   "source": "on_device"
+  },
+  {
+   "id": 27,
+   "cands": [
+    "chili",
+    "capsicum",
+    "pepper",
+    "green pepper",
+    "wasabi"
+   ],
+   "hit": true,
+   "ms": 899,
+   "source": "on_device"
+  },
+  {
+   "id": 28,
+   "cands": [
+    "tire",
+    "donut",
+    "pneumatic tire",
+    "balloon",
+    "inflated tire"
+   ],
+   "hit": true,
+   "ms": 864,
+   "source": "on_device"
+  },
+  {
+   "id": 29,
+   "cands": [
+    "grandfather",
+    "great-grandfather",
+    "ancestor",
+    "forefather",
+    "relative"
+   ],
+   "hit": true,
+   "ms": 853,
+   "source": "on_device"
+  },
+  {
+   "id": 30,
+   "cands": [
+    "shower",
+    "bath",
+    "sink",
+    "wash",
+    "steam"
+   ],
+   "hit": true,
+   "ms": 729,
+   "source": "on_device"
+  },
+  {
+   "id": 31,
+   "cands": [
+    "newspaper",
+    "schedule",
+    "bill",
+    "magazine",
+    "routine"
+   ],
+   "hit": true,
+   "ms": 768,
+   "source": "on_device"
+  },
+  {
+   "id": 32,
+   "cands": [
+    "injection",
+    "vaccination",
+    "procedure",
+    "shot",
+    "medicine"
+   ],
+   "hit": true,
+   "ms": 852,
+   "source": "on_device"
+  },
+  {
+   "id": 33,
+   "cands": [
+    "thunder",
+    "lightning",
+    "storm",
+    "clap",
+    "crack"
+   ],
+   "hit": true,
+   "ms": 765,
+   "source": "on_device"
+  },
+  {
+   "id": 34,
+   "cands": [
+    "fry",
+    "sauté",
+    "cook",
+    "bake",
+    "sear"
+   ],
+   "hit": true,
+   "ms": 793,
+   "source": "on_device"
+  },
+  {
+   "id": 35,
+   "cands": [
+    "laundry",
+    "washing",
+    "cleaner",
+    "washcloth",
+    "detergent"
+   ],
+   "hit": true,
+   "ms": 878,
+   "source": "on_device"
+  },
+  {
+   "id": 36,
+   "cands": [
+    "dream",
+    "sleep",
+    "meditate",
+    "pray",
+    "rest"
+   ],
+   "hit": true,
+   "ms": 747,
+   "source": "on_device"
+  },
+  {
+   "id": 37,
+   "cands": [
+    "missing",
+    "longing",
+    "homesickness",
+    "yearning",
+    "absence"
+   ],
+   "hit": true,
+   "ms": 903,
+   "source": "on_device"
+  },
+  {
+   "id": 38,
+   "cands": [
+    "mortgage",
+    "rent",
+    "payment",
+    "subscription",
+    "invoice"
+   ],
+   "hit": true,
+   "ms": 794,
+   "source": "on_device"
+  },
+  {
+   "id": 39,
+   "cands": [
+    "dog",
+    "bark",
+    "animal",
+    "pup",
+    "hound"
+   ],
+   "hit": true,
+   "ms": 793,
+   "source": "on_device"
+  },
+  {
+   "id": 40,
+   "cands": [
+    "alarm clock",
+    "alarm",
+    "wake-up call",
+    "ringer",
+    "bell"
+   ],
+   "hit": true,
+   "ms": 922,
+   "source": "on_device"
+  }
+ ]
+}

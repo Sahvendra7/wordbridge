@@ -2,11 +2,20 @@
 
 A word-finding aid for conversation. When you know what you mean but the word won't come, describe it in your own way ("the thing… you cut bread with"). Wordbridge shows five likely words. Tap one to say it out loud, then confirm.
 
-Built for **#BuildHybridAI 2026** with **Firebase AI Logic hybrid inference**. Guesses run on your computer with Chrome's built-in Gemini Nano. Gemini in the cloud is used only if you turn it on.
+Built for **#BuildHybridAI 2026** with **Firebase AI Logic hybrid inference**, as one product on two platforms:
 
-| Describe | Five guesses, on this device | Medicine safety note |
+- **Web (Chrome):** guesses run on your computer with Chrome's built-in **Gemini Nano**.
+- **iPhone and iPad (native SwiftUI):** guesses run on the device with **Apple Foundation Models**.
+
+On both, Gemini in the cloud is used only if you turn on **Cloud help**, and every answer says where it ran.
+
+| Web: describe | Web: five guesses, on this device | Web: medicine safety note |
 |---|---|---|
 | ![Describe screen](screenshots/describe.jpg) | ![Guesses](screenshots/guesses-on-device.jpg) | ![Medicine warning](screenshots/medicine-warning.jpg) |
+
+| iOS: on this device (Apple Foundation Models) | iOS: device missed, "Not it", Cloud help rescues | iPad without Apple Intelligence, Cloud help off: nothing sent, text kept |
+|---|---|---|
+| ![iOS on-device](screenshots/ios/sim-on-device-firebase.png) | ![iOS cloud rescue](screenshots/ios/sim-on-device-miss-cloud-rescue.png) | ![iPad not eligible](screenshots/ios/ipad-device-consent-off-not-eligible.png) |
 
 ## Live demo
 
@@ -30,6 +39,13 @@ On a first visit, Chrome may need two one-time downloads, and the home screen of
 
 If a description mentions medicine, every guess shows "Check with your doctor or pharmacist".
 
+### Why this needs hybrid
+
+- **Small models miss sometimes.** An assistive tool can't just be wrong. Wordbridge shows **five** candidates, **never speaks until the person taps one**, and on **Not it** asks the larger Gemini model once, only if they allowed it.
+- This is the app's own logic. The Firebase SDK's `PREFER_ON_DEVICE` falls back to the cloud only when no local model is *available*, not when the local answer is *wrong*.
+- **Not every device has a local model.** On the tested iPad (no Apple Intelligence) and in browsers without Nano, Cloud help is how the person gets guesses at all.
+- **Conversations happen offline.** With no signal, the on-device path keeps working, and the app says plainly that cloud help can't answer.
+
 ### Why on-device first
 
 - **Privacy:** what someone struggles to say is personal (names, medicines, places). On-device guesses never leave the computer.
@@ -50,7 +66,17 @@ The app uses the Firebase JS SDK (`firebase/ai`, 13.4.0) with three inference mo
 | No on-device model, cloud help on and online | `PREFER_ON_DEVICE` (saved words removed first) | Yes |
 | No on-device model, cloud help off or offline | No AI: searches My words | No |
 
-The routing rules live in [`web/src/route.ts`](web/src/route.ts) and are unit-tested.
+The routing rules live in [`web/src/route.ts`](web/src/route.ts) and are unit-tested. Firebase AI Logic is called in [`web/src/ai.ts`](web/src/ai.ts) (`getGenerativeModel` with `InferenceMode`). The badge text comes from the response's `inferenceSource`.
+
+**iOS** ([`ios/Wordbridge/AIService.swift`](ios/Wordbridge/AIService.swift), Firebase Apple SDK 12.19.3; details in [`ios/README.md`](ios/README.md)):
+
+| Situation | Firebase model | Can reach the cloud? |
+|---|---|---|
+| Cloud help off | `FirebaseAI.SystemLanguageModel.default` (Apple Foundation Models) | No |
+| Cloud help on | `.hybridModel(primary: SystemLanguageModel, secondary: gemini-3.5-flash-lite)` | Only if the device can't answer |
+| **None of these**, with Cloud help on | `geminiModel(gemini-3.5-flash-lite)`, told the rejected words | Yes |
+
+The iOS badge comes from Firebase's `rawResponse.modelVersion`. The prompt, routing and privacy rules are in the tested [`WordbridgeCore`](ios/WordbridgeCore) package, which mirrors the web rules.
 
 ## Privacy design
 
@@ -58,6 +84,7 @@ The routing rules live in [`web/src/route.ts`](web/src/route.ts) and are unit-te
 - **My words never leave the device.** Saved words go only into on-device prompts. Before anything is sent to the cloud, saved words are removed both from the description (replaced with "…") and from the list of rejected guesses. Matching is whole-word, ignores case and punctuation, and covers phrases and regular plurals (`-s`, `-es`). It does not cover irregular plurals such as "knives". See [`web/src/mywords.ts`](web/src/mywords.ts).
 - **No audio is recorded or stored.** Chrome turns speech into text on this computer. Descriptions are kept in memory only for the current search. Only My words and the cloud-help setting are saved, in this browser's `localStorage`.
 - **No accounts, analytics or server of our own.** Cloud requests go from the browser to Firebase AI Logic and are protected by App Check.
+- **One thing does load with Cloud help off:** on the web, Firebase App Check starts Google reCAPTCHA Enterprise when the page opens (bot protection for the cloud path). It carries none of your words. Loading it only after Cloud help is turned on is planned.
 
 ## Requirements
 
@@ -83,6 +110,8 @@ cp .env.example .env.local              # then set VITE_RECAPTCHA_SITE_KEY
 npm run dev                             # http://localhost:5173
 ```
 
+**iOS:** open `ios/Wordbridge.xcodeproj` in Xcode 27.2 and run the **Wordbridge** scheme. You need your own `GoogleService-Info.plist` and an App Check debug token; the steps are in [`ios/README.md`](ios/README.md).
+
 The Firebase project config (public by design) is in `web/src/firebase-config.json`. To use your own project, replace it, enable Firebase AI Logic with the Gemini Developer API, and set up App Check as described below.
 
 ## App Check
@@ -103,7 +132,7 @@ The Firebase SDK also prints the debug token in the browser console during devel
 
 A test (`web/src/build.test.ts`) builds the app with a fake debug token in the environment and fails if that token appears in the bundle.
 
-**Enforcement:** App Check is **enforced** for Firebase AI Logic in the Wordbridge project (Basic enforcement; replay protection off). Checked on 2026-11-29:
+**Enforcement:** App Check is **enforced** for Firebase AI Logic in the Wordbridge project (Basic enforcement; replay protection off). Firebase now enforces it for AI Logic by default; this table shows that our setup passes it. Checked on 2026-11-29:
 
 | Request | Result |
 |---|---|
@@ -117,17 +146,31 @@ The Node script `web/scripts/eval-cloud.ts` sends no App Check token, so it is b
 ## Tests and results
 
 ```bash
-cd web && npm test        # node --test, 40 tests: routing, privacy filters, prompt, parser, speech, App Check build check
+cd web && npm test        # node --test, 43 tests: routing, privacy filters, prompt, parser, speech, eval loop, App Check build check
+cd ios/WordbridgeCore && swift test   # iOS logic: prompts, routing, privacy, safety, My words
 ```
 
-**Benchmark: 40 synthetic typed descriptions** ([`eval/cues-v1.json`](eval/cues-v1.json)), written by the team. A hit means a correct word is in the top five. The same prompt ([`shared/prompt.txt`](shared/prompt.txt)) was used for both paths, on one M4 MacBook Air.
+**Benchmark: 40 synthetic typed descriptions** ([`eval/cues-v1.json`](eval/cues-v1.json)), written by the team. A hit means a correct word is in the top five. Every run uses the same prompt ([`shared/prompt.txt`](shared/prompt.txt)). Each result file is in [`eval/results/`](eval/results).
 
-| Path | Top-5 | Median latency | Source check |
-|---|---|---|---|
-| On this device: Chrome Gemini Nano via Firebase AI Logic (`ONLY_ON_DEVICE`) | **36/40 (90.0%)** | 0.87 s (first call after launch 11–18 s, so the app warms up on open) | `inferenceSource = on_device` for 40/40 |
-| Cloud: `gemini-3.5-flash-lite` via Firebase AI Logic (`ONLY_IN_CLOUD`) | **39/40 (97.5%)** | 1.85 s | `inferenceSource = in_cloud` for 40/40 ([results](eval/results/cloud-2026-11-28.json)) |
+| Platform and path | Top-5 | Median latency | Where it ran (from Firebase) | Results |
+|---|---|---|---|---|
+| **Web, on this device:** Chrome Gemini Nano (`ONLY_ON_DEVICE`) | **36/40 (90.0%)** | 0.86 s | `on_device` 40/40 | [web-device-2026-11-30](eval/results/web-device-2026-11-30.json) |
+| **Web, device then Cloud help on a miss** (the app's own loop, below) | **38/40 (95.0%)** | 0.86 s | `on_device` 37, `in_cloud` 3 | [web-escalate-2026-11-30](eval/results/web-escalate-2026-11-30.json) |
+| Web, cloud only: `gemini-3.5-flash-lite` (`ONLY_IN_CLOUD`) | 39/40 (97.5%) | 1.85 s | `in_cloud` 40/40 | [cloud-2026-11-28](eval/results/cloud-2026-11-28.json) |
+| **iOS Simulator, on this device:** Apple Foundation Models via Firebase | **30/40 (75.0%)** | 0.55 s | `apple-foundation-models…` 40/40 | [ios-sim-device](eval/results/ios-sim-device-2026-11-29.json) |
+| iOS Simulator, hybrid (`.hybridModel`, Cloud help on) | 31/40 (77.5%) | 0.64 s | on-device 40/40 (no fallback needed) | [ios-sim-hybrid](eval/results/ios-sim-hybrid-2026-11-29.json) |
+| iOS Simulator, cloud only | 39/40 (97.5%) | 1.41 s | Gemini 40/40 | [ios-sim-cloud](eval/results/ios-sim-cloud-2026-11-29.json) |
+| **Physical iPad** (10th gen, no Apple Intelligence), cloud | 38/40 (95.0%) | 1.58 s | Gemini 40/40 | [ios-ipad-cloud](eval/results/ios-ipad-cloud-2026-11-29.json) |
 
-An earlier on-device run with the same prompt scored 38/40, so expect a little variation between runs. You can rerun both in the app under **Settings** (the Cloud help button at the top) **→ Run the 40-cue eval**.
+- **Device, then Cloud help on a miss:** the eval screen replays the app's loop.
+  - Each description goes on-device first.
+  - When the right word isn't in the five, it acts as if the person tapped **Not it**: it asks the cloud once, using the same escalation prompt and the words they turned down ([`web/src/eval.ts`](web/src/eval.ts)).
+  - In this run, **37 of 40 were answered without anything leaving the laptop**, and the cloud found 1 of the 3 the device missed.
+  - The two it missed (ids 24 and 26) are descriptions where the person corrects themselves mid-sentence ("you put it in the lock… no, the one on the computer"). The cloud-only runs also miss id 24.
+- **Variation:** on-device results vary a little between runs (web: 36, 37 and 38 of 40 so far).
+- **Safety by design:** nothing is spoken until the person taps a word, so spoken without a tap = 0. On-device guesses cost nothing per lookup.
+- **Rerun them yourself:** in the app, under **Settings** (the Cloud help button at the top) **→ Run the 40-cue eval**. Each run can be downloaded as JSON.
+- **Machines:** web on one M4 MacBook Air (Chrome 158); iOS on Xcode 27.2 Simulators (the Mac's Apple Intelligence) and a physical iPad. **No iPhone was used.**
 
 **What these numbers are not:** the descriptions are synthetic and were typed, not spoken by people with aphasia. This is not clinical accuracy and not a measure of how well Wordbridge helps any real user.
 
@@ -141,14 +184,19 @@ An earlier on-device run with the same prompt scored 38/40, so expect a little v
 - Saved-word filtering doesn't catch irregular plurals ("knives" for "knife").
 - Medicine detection is a keyword list, not a classifier.
 - Not tested with people with aphasia or reviewed by a clinician.
-- The iOS version is not part of this submission.
+- **iOS:**
+  - On-device guesses need a device with Apple Intelligence; others use Cloud help.
+  - Tested in Simulators and on one physical iPad, **not on an iPhone**.
+  - The demo builds use the App Check debug provider; Release builds are set up for App Attest but haven't been run.
+- The web page can't be reloaded while offline yet (no service worker). An already-open page keeps working.
 
 ## Project layout
 
 ```
-web/        the app (Vite + TypeScript, no framework)
-shared/     the prompt used by the app and the benchmark
-eval/       the 40-cue set and the committed cloud run
+web/        the web app (Vite + TypeScript, no framework)
+ios/        the native iPhone/iPad app (SwiftUI) and WordbridgeCore, its tested logic package; see ios/README.md
+shared/     the prompt used by the apps and the benchmark
+eval/       the 40-cue set and every committed run (web and iOS)
 screenshots/
 ```
 

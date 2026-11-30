@@ -57,7 +57,7 @@ With Cloud Help set to **Never**, only the on-device run is available: the other
 
 All cues are synthetic, written by the team, not by people with aphasia. This is not a clinical measure.
 
-## Demo in the Simulator (judging path)
+## Demo in the Simulator
 
 Debug build with the App Check debug token (steps 1–4 above). Results vary between runs; record what actually happens.
 

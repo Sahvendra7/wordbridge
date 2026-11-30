@@ -13,6 +13,8 @@ On both, Gemini in the cloud is used only with your consent, and every answer sa
 
 **In one run per platform, on 40 synthetic descriptions:** the device answered first; on a miss, Cloud help was asked once with the words already turned down. **iOS Simulator: 40/40** (30 on the device, the cloud rescued all 10 misses). **Web (Chrome): 38/40** (37 on the device, the cloud rescued 1 of 3). Details in [Tests and results](#tests-and-results).
 
+**Demo video:** https://youtu.be/jO8QKaBDNxY
+
 | Web: describe | Web: five guesses, on this device | Web: medicine safety note |
 |---|---|---|
 | ![Describe screen](screenshots/describe.jpg) | ![Guesses](screenshots/guesses-on-device.jpg) | ![Medicine warning](screenshots/medicine-warning.jpg) |

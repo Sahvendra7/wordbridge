@@ -32,7 +32,7 @@ export class Listener {
     if (!rec || !("processLocally" in rec)) return this.onError("On-device speech isn't available in this browser");
     Object.assign(rec, { processLocally: true, lang: "en-US", continuous: true, interimResults: true });
     rec.onresult = (e: any) => this.onText(joinResults(e.results), e.results[e.results.length - 1]?.isFinal ?? false);
-    rec.onerror = (e: any) => this.onError(speechErrorMessage(e.error));
+    rec.onerror = (e: any) => { if (this.rec === rec) this.onError(speechErrorMessage(e.error)); }; // after release() the person has moved on
     rec.onend = () => { if (this.rec === rec) { this.rec = undefined; this.onEnd(); } };
     this.rec = rec;
     rec.start();

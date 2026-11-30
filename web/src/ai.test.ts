@@ -33,3 +33,8 @@ test("debug tokens are only honoured on local dev hosts", () => {
   assert.ok(isLocalDevHost("127.0.0.1"));
   assert.ok(!isLocalDevHost("wordbridge-hybrid-cxeg.web.app"));
 });
+test("a 429 retry is dropped when the lookup is no longer wanted", async () => {
+  let calls = 0;
+  await assert.rejects(askCloudWithRetry("p", async () => {}, async () => { calls++; throw new Error("[429] quota"); }, () => false), /canceled/);
+  assert.equal(calls, 1);
+});

@@ -6,9 +6,12 @@ Native, universal SwiftUI app (iOS/iPadOS 27). Same product as the web app: desc
 
 | Cloud Help | What runs | Firebase API |
 |---|---|---|
-| **Off** (default) | Apple Foundation Models on this device only. Nothing is sent anywhere. | `ai.generativeModelSession(model: FirebaseAI.SystemLanguageModel.default)` |
-| **On** | Firebase routes: on device first, Gemini in the cloud if the device can't answer (not eligible, model not ready, refusal, error). | `ai.generativeModelSession(model: .hybridModel(primary: system, secondary: ai.geminiModel(name: "gemini-3.5-flash-lite")))` |
-| **On**, after "None of these" | Gemini only, told which words were already rejected. | `ai.generativeModelSession(model: ai.geminiModel(...))` |
+| **Ask each time** (default) or **Never** | Apple Foundation Models on this device only. Nothing is sent anywhere. | `ai.generativeModelSession(model: FirebaseAI.SystemLanguageModel.default)` |
+| **Always** | Firebase routes: on device first, Gemini in the cloud if the device can't answer (not eligible, model not ready, refusal, error). | `ai.generativeModelSession(model: .hybridModel(primary: system, secondary: ai.geminiModel(name: "gemini-3.5-flash-lite")))` |
+| "None of these": **Always**, or **Ask each time** after the person taps **Send this once** on a sheet showing the exact request | Gemini only, once per word, told which words were rejected and any close guess. | `ai.generativeModelSession(model: ai.geminiModel(...))` |
+| **One is close** (any setting) | Apple Foundation Models only, asked for words near the guess the person marked. | `SystemLanguageModel.default` |
+
+A Cloud Help "on" setting saved by an earlier version becomes **Always**.
 
 The badge on every answer ("On this device" / "Cloud") comes from Firebase's own `response.rawResponse.modelVersion`: `apple-foundation-models-system-language-model` for on-device, the Gemini model name for cloud.
 

@@ -1,34 +1,37 @@
 // Wordbridge web app: describe a word → five guesses (on-device first) → tap to speak → "That's it" / "Not it".
 import "./style.css";
 import tpl from "../../shared/prompt.txt?raw";
-import { fillPrompt, composeCue, type Category } from "./prompt.ts";
-import { guessPlan, nextAfterNotIt } from "./route.ts";
+import { fillPrompt, composeCue, rescueRequest, type Category, type RescueRequest } from "./prompt.ts";
+import { guessPlan, nextAfterNotIt, type CloudMode } from "./route.ts";
 import { isMedicineCue } from "./safety.ts";
 import { MyWords, searchMyWords, withoutMyWords, redactMyWords } from "./mywords.ts";
 import { ask, askCloudWithRetry, guessModel, initFirebase, warmUp, type Guess } from "./ai.ts";
 import { Listener } from "./speech.ts";
 import { modelState, speechState, installSpeech, downloadModel, type ModelState, type SpeechState } from "./availability.ts";
-import { getConsent, setConsent, consentAsked } from "./consent.ts";
+import { getCloudMode, setCloudMode } from "./consent.ts";
 import { appCheckOptions } from "./appcheck.ts";
 import { runEval, summarize, type EvalRow, type EvalPath, type Cue } from "./eval.ts";
 import { icon, type Icon } from "./icons.ts";
 import cueFile from "../../eval/cues-v1.json";
 
 type Shown = Omit<Guess, "source"> & { source: Guess["source"] | "mywords" };
-type Lookup = { parts: string[]; category?: Category; firstLetter?: string; rejected: string[]; notItCount: number };
-type Screen = "home" | "consent" | "describe" | "tiles" | "settings" | "eval";
+/** rescued: this word already had its one cloud rescue. close: a guess the person marked as near the word. */
+type Lookup = { parts: string[]; category?: Category; firstLetter?: string; rejected: string[]; close: string[]; rescued: boolean };
+type Screen = "home" | "send" | "describe" | "tiles" | "settings" | "eval";
 type Tone = "" | "ok" | "warn";
 
 const CATEGORIES: Category[] = ["thing", "person", "place", "food", "action", "feeling", "medicine"];
-const TITLES: Record<Screen, string> = { home: "Wordbridge", consent: "Cloud help", describe: "Describe the word", tiles: "Is it one of these?", settings: "Settings", eval: "Eval" };
+const TITLES: Record<Screen, string> = { home: "Wordbridge", send: "Ask Cloud help", describe: "Describe the word", tiles: "Is it one of these?", settings: "Settings", eval: "Eval" };
 const COPY = {
-  consent: "Send what you said to Google's Gemini to get better guesses? Your saved words are never sent.",
+  cloud: "Cloud help sends what you said to Google's Gemini when the guesses on this device are wrong. Your saved words are never sent.",
   offline: "No connection, so cloud help can't answer. Try describing it another way.",
   busy: "Cloud help is busy. Try again in a minute.",
   medicine: "Check with your doctor or pharmacist",
   empty: "No guesses. Try another way to describe it.",
   again: "Try describing it another way, or pick what kind of word it is.",
-  nothing: "Wordbridge can't guess yet: the on-device model isn't ready and Cloud help is off. Add words to My words, or turn on Cloud help.",
+  nothing: "Wordbridge can't guess yet: the on-device model isn't ready and Cloud help can't be used (it's set to Never, or you're offline). Add words to My words, or change Cloud help in Settings.",
+  declined: "Nothing was sent. Try describing it another way.",
+  close: "Tap the guess that's close to your word.",
 };
 const LOGO = `<svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect x="3" y="8" width="11" height="11" rx="2.5" style="fill:var(--accent)"/><rect x="18" y="8" width="11" height="11" rx="2.5" style="fill:var(--chosen)"/><rect x="1" y="22" width="30" height="3.5" rx="1.75" style="fill:var(--accent)"/></svg>`;
 
@@ -48,15 +51,22 @@ const s = {
   message: "",
   tone: "" as Tone,
   busy: "",
+  pending: null as RescueRequest | null,
+  closing: false,
   evalRows: { device: [] as EvalRow[], cloud: [] as EvalRow[], escalate: [] as EvalRow[] },
   evalRunning: "",
 };
 let listener: Listener | undefined;
 
-function newLookup(): Lookup { return { parts: [], rejected: [], notItCount: 0 }; }
+function newLookup(): Lookup { return { parts: [], rejected: [], close: [], rescued: false }; }
 const esc = (t: string) => t.replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
 const $ = (sel: string) => document.querySelector(sel) as HTMLElement;
 const line = (i: Icon, t: string) => `<p class="route">${icon(i)}<span>${t}</span></p>`;
+const MODES: { v: CloudMode; t: string; d: string }[] = [
+  { v: "ask", t: "Ask each time", d: "Show me what would be sent, and send it only when I tap." },
+  { v: "always", t: "Always", d: "Send without asking when the guesses are wrong or this device can't guess." },
+  { v: "never", t: "Never", d: "Nothing I say leaves this device." },
+];
 const back = (act: string, label: string) => `<button class="quiet back" data-act="${act}">${icon("back")}${label}</button>`;
 
 /** One persistent live region: re-rendered role=status nodes aren't reliably announced. */
@@ -78,13 +88,14 @@ function sourceText(g: Shown): string {
 
 /** Before asking: where this guess will run, from the same guessPlan the guess uses. */
 function routeNote(): string {
-  const consent = getConsent();
-  const plan = guessPlan({ consent, online: navigator.onLine, modelReady: s.model === "ready", hasMyWords: myWords.list().length > 0 });
+  const mode = getCloudMode(), consent = mode !== "never";
+  const plan = guessPlan({ consent: mode === "always", online: navigator.onLine, modelReady: s.model === "ready", hasMyWords: myWords.list().length > 0 });
   if (plan === "mywords-search") {
+    if (mode === "ask" && navigator.onLine) return line("cloud", "This browser can't guess on the device. If your saved words don't have it, you'll see what would be sent to Cloud help, and nothing goes until you tap Send.");
     if (!myWords.list().length) return `<div class="note warn">${icon("alert")}<div class="grow"><span>${COPY.nothing}</span><button data-act="settings">Open settings</button></div></div>`;
     return line("book", consent ? "You're offline, so only your saved words are searched. Nothing you said is sent." : "Only your saved words are searched. Nothing you said leaves this device.");
   }
-  if (plan.mode === "ONLY_ON_DEVICE") return line("device", "Guesses run on this device. Nothing you said is sent.");
+  if (plan.mode === "ONLY_ON_DEVICE") return line("device", mode === "ask" ? "Guesses run on this device. If they're wrong, you can ask Cloud help: you'll see exactly what would be sent first." : "Guesses run on this device. Nothing you said is sent.");
   return s.model === "ready"
     ? line("cloud", "Guesses run on this device first. If it can't answer, Cloud help sends what you said to Google's Gemini.")
     : line("cloud", "Cloud help answers: what you said is sent to Google's Gemini. Your saved words are not.");
@@ -97,14 +108,14 @@ function note(): string {
 }
 
 function readiness(): string {
-  const consent = getConsent();
+  const mode = getCloudMode();
   const n = myWords.list().length;
   const row = (i: Icon, body: string) => `<li>${icon(i)}<div class="body">${body}</div></li>`;
   const model = s.model === "downloading" || s.progress >= 0
     ? `<label class="small"><b>Downloading the on-device model</b><progress max="1" value="${Math.max(s.progress, 0)}"></progress></label>`
     : s.model === "ready" ? `<b>On-device model ready</b><span class="small">${s.ready ? "Guesses run on this device." : "Getting ready…"}</span>`
     : s.model === "download" ? `<b>On-device model needs a one-time download</b><span class="small">Chrome downloads its built-in AI model once. It is large and can take a while.</span><button data-act="get-model">Get the on-device model</button>`
-    : `<b>On-device model not available</b><span class="small">This browser can't run it. ${consent ? "Cloud help answers instead." : "With Cloud help off, only your saved words can be searched."}</span>`;
+    : `<b>On-device model not available</b><span class="small">This browser can't run it. ${mode === "always" ? "Cloud help answers instead." : mode === "ask" ? "You can ask Cloud help for each word." : "With Cloud help set to Never, only your saved words can be searched."}</span>`;
   const speech = s.speech === "ready" ? `<b>Speech input ready</b><span class="small">Talk or type. Speech is recognised on this device.</span>`
     : s.speech === "install" ? `<b>Speech input needs Chrome's speech pack</b><span class="small">Speech stays on this device.</span><button data-act="install-speech">Install speech pack</button>`
     : `<b>Speech input not available</b><span class="small">This browser can't recognise speech on the device. You can type.</span>`;
@@ -114,9 +125,10 @@ function readiness(): string {
       <ul>
         ${navigator.onLine ? "" : row("offline", `<b>You're offline</b><span class="small">Cloud help can't answer until you're back online.</span>`)}
         ${row("device", model)}
-        ${row(consent ? "cloud" : "cloudOff", consent
-          ? `<b>Cloud help on</b><span class="small">When needed, what you said is sent to Google's Gemini. Your saved words never are.</span>`
-          : `<b>Cloud help off</b><span class="small">Nothing you say leaves this device.</span>`)}
+        ${row(mode === "never" ? "cloudOff" : "cloud", mode === "always"
+          ? `<b>Cloud help: always</b><span class="small">When needed, what you said is sent to Google's Gemini. Your saved words never are.</span>`
+          : mode === "ask" ? `<b>Cloud help: ask each time</b><span class="small">If the guesses are wrong, you'll see exactly what would be sent to Google's Gemini. Nothing goes until you tap Send.</span>`
+          : `<b>Cloud help: never</b><span class="small">Nothing you say leaves this device.</span>`)}
         ${row("mic", speech)}
         ${row("book", n ? `<b>My words: ${n} saved</b><span class="small">Kept on this device and never sent.</span>` : `<b>No saved words yet</b><span class="small">Words you pick with “That's it” are saved here, on this device.</span>`)}
       </ul>
@@ -124,8 +136,8 @@ function readiness(): string {
 }
 
 function header(): string {
-  const cloud = getConsent();
-  const state = !navigator.onLine ? `${icon("offline")}Offline` : `${icon(cloud ? "cloud" : "cloudOff")}Cloud help ${cloud ? "on" : "off"}`;
+  const mode = getCloudMode();
+  const state = !navigator.onLine ? `${icon("offline")}Offline` : `${icon(mode === "never" ? "cloudOff" : "cloud")}Cloud help: ${mode === "always" ? "always" : mode === "ask" ? "ask" : "never"}`;
   const tools = s.screen === "settings" || s.screen === "eval" ? (navigator.onLine ? "" : `<span class="route">${icon("offline")}Offline</span>`)
     : `<button class="quiet" data-act="settings"><span class="sr">Settings: </span>${state}${icon("settings", "wide")}</button>`;
   return `<button class="quiet brand" data-act="home">${LOGO}Wordbridge</button><div class="end">${tools}</div>`;
@@ -142,17 +154,32 @@ function render(): void {
       ${note()}
       <button class="primary huge" data-act="find">Find a word</button>
       ${readiness()}`,
-    consent: () => `
+    send: () => {
+      const r = s.pending!;
+      const busy = s.busy ? `disabled aria-busy="true"` : "";
+      return `
       <div class="stack">
-        <h1 tabindex="-1">Use Cloud help?</h1>
-        <p class="lede">${esc(COPY.consent)}</p>
+        <h1 tabindex="-1">Ask Cloud help for this word?</h1>
+        <p class="lede">Cloud help sends this to Google's Gemini once, to get different guesses.</p>
       </div>
-      <div class="compare">
-        <div><b>${icon("cloud")}Sent to Gemini</b><p class="small">What you say or type about the word, the hints you pick, and guesses you turned down.</p></div>
-        <div><b>${icon("shield")}Never sent</b><p class="small">Your saved words (My words).</p></div>
+      ${note()}
+      <section class="payload" aria-labelledby="h-sent">
+        <h2 id="h-sent">${icon("cloud")}What will be sent</h2>
+        <dl>
+          <dt>What you said</dt><dd>“${esc(r.said)}”</dd>
+          ${r.turnedDown.length ? `<dt>Guesses you turned down</dt><dd>${esc(r.turnedDown.join(", "))}</dd>` : ""}
+          ${r.close.length ? `<dt>Close to your word</dt><dd>${esc(r.close.join(", "))}</dd>` : ""}
+        </dl>
+        ${r.hidden ? `<p class="small">A saved word was taken out and is shown as “…”.</p>` : ""}
+        <details><summary>See the full text</summary><pre>${esc(r.prompt)}</pre></details>
+      </section>
+      <p class="route">${icon("shield")}<span>Never sent: your saved words, your voice, and your other lookups.</span></p>
+      <div class="actionbar">
+        <button class="primary" data-act="send-once" ${busy}>${s.busy ? `${icon("loader", "spin")}${esc(s.busy)}` : "Send this once"}</button>
+        <button data-act="send-no" ${busy}>Not now</button>
       </div>
-      <p class="small">Without Cloud help, what you say stays on this device. You can change this any time in Settings.</p>
-      <div class="actionbar"><button class="primary" data-act="consent-yes">Use Cloud help</button><button data-act="consent-no">Not now</button></div>`,
+      <p class="small">Change how Cloud help asks in Settings: Ask each time, Always, or Never.</p>`;
+    },
     describe: () => `
       ${back("home", "Back")}
       <h1 tabindex="-1">Describe the word</h1>
@@ -176,7 +203,8 @@ function render(): void {
     tiles: () => {
       const g = s.shown!;
       const med = isMedicineCue(L.parts.join(" "), L.category);
-      const escalates = nextAfterNotIt({ notItCount: L.notItCount + 1, consent: getConsent(), online: navigator.onLine }) === "escalate";
+      const next = nextAfterNotIt({ rescued: L.rescued, mode: getCloudMode(), online: navigator.onLine });
+      const canClose = s.model === "ready" && g.cands.length > 1;
       return `
       ${back("describe", "Change what I said")}
       <div class="stack">
@@ -185,13 +213,16 @@ function render(): void {
         ${line(g.source === "in_cloud" ? "cloud" : g.source === "mywords" ? "book" : "device", sourceText(g))}
       </div>
       ${med ? `<p class="note warn" role="note">${icon("alert")}<span>${COPY.medicine}</span></p>` : ""}
-      <p class="small">Tap a word to hear it. Then tap “That's it”.</p>
-      <div class="tiles">${g.cands.map((w, i) => `<button class="tile ${s.chosen === w ? "chosen" : ""}" style="--i:${i}" aria-pressed="${s.chosen === w}" data-act="tile" data-v="${esc(w)}"><span>${esc(w)}${med ? `<small>${COPY.medicine}</small>` : ""}</span>${s.chosen === w ? `<span class="tag" aria-hidden="true">${icon("check")}Chosen</span>` : icon("speaker")}</button>`).join("")}</div>
-      ${escalates ? `<p class="small">“Not it” asks Cloud help, which sends what you said to Google's Gemini.</p>` : ""}
+      ${s.closing ? `<p class="note">${icon("alert")}<span>${COPY.close}</span></p>` : `<p class="small">Tap a word to hear it. Then tap “That's it”.</p>`}
+      <div class="tiles">${g.cands.map((w, i) => `<button class="tile ${s.chosen === w ? "chosen" : ""}" style="--i:${i}" aria-pressed="${s.chosen === w}" data-act="tile" data-v="${esc(w)}" ${s.closing ? `aria-label="${esc(w)}: mark as close"` : ""}><span>${esc(w)}${med ? `<small>${COPY.medicine}</small>` : ""}</span>${s.chosen === w ? `<span class="tag" aria-hidden="true">${icon("check")}Chosen</span>` : icon("speaker")}</button>`).join("")}</div>
+      ${s.closing ? "" : next === "escalate" ? `<p class="small">“Not it” asks Cloud help, which sends what you said to Google's Gemini.</p>`
+        : next === "confirm" ? `<p class="small">“Not it” lets you ask Cloud help. You'll see exactly what would be sent first.</p>` : ""}
+      ${s.closing ? `<div class="actionbar"><button data-act="close-cancel">Cancel</button></div>` : `
       <div class="actionbar">
         <button class="primary" data-act="yes" ${s.chosen ? "" : "disabled"}>That's it</button>
         <button data-act="notit" ${s.busy ? `disabled aria-busy="true"` : ""}>${s.busy ? `${icon("loader", "spin")}${esc(s.busy)}` : "Not it"}</button>
-      </div>`;
+      </div>
+      ${canClose ? `<button class="quiet" data-act="close-start" ${s.busy ? "disabled" : ""}>One is close</button>` : ""}`}`;
     },
     settings: () => {
       const words = myWords.list();
@@ -200,8 +231,10 @@ function render(): void {
       <h1 tabindex="-1">Settings</h1>
       <section aria-labelledby="h-cloud">
         <h2 id="h-cloud">Cloud help</h2>
-        <label class="switch"><input type="checkbox" role="switch" data-act="consent-toggle" aria-describedby="d-cloud" ${getConsent() ? "checked" : ""}>Use Cloud help <span class="state" aria-hidden="true">${getConsent() ? "On" : "Off"}</span></label>
-        <p class="small" id="d-cloud">${esc(COPY.consent)} Without it, what you say stays on this device.</p>
+        <p class="small" id="d-cloud">${esc(COPY.cloud)}</p>
+        <fieldset class="choices" aria-describedby="d-cloud"><legend class="sr">Cloud help</legend>
+          ${MODES.map((m) => `<label class="choice"><input type="radio" name="cloud" value="${m.v}" data-act="cloud-mode" data-v="${m.v}" ${getCloudMode() === m.v ? "checked" : ""}><span><b>${m.t}</b><span class="small">${m.d}</span></span></label>`).join("")}
+        </fieldset>
       </section>
       <section aria-labelledby="h-words">
         <h2 id="h-words">My words</h2>
@@ -212,7 +245,7 @@ function render(): void {
       </section>
       <section aria-labelledby="h-about">
         <h2 id="h-about">About</h2>
-        <p class="small">Wordbridge is a word-finding aid for conversation, not therapy. Guesses run on this device first; Cloud help is used only if you turn it on.</p>
+        <p class="small">Wordbridge is a word-finding aid for conversation, not therapy. Guesses run on this device first; Cloud help is used only as you set it here.</p>
         <button data-act="eval">Run the 40-cue eval (for judges)</button>
       </section>`;
     },
@@ -269,23 +302,27 @@ async function guess(): Promise<void> {
   const cue = composeCue({ text, category: L.category, firstLetter: L.firstLetter });
   if (!cue) return go("describe", "Say or type a few words about it first.");
   L.parts.push(cue);
-  const plan = guessPlan({ consent: getConsent(), online: navigator.onLine, modelReady: s.model === "ready", hasMyWords: myWords.list().length > 0 });
+  const plan = guessPlan({ consent: getCloudMode() === "always", online: navigator.onLine, modelReady: s.model === "ready", hasMyWords: myWords.list().length > 0 });
   if (plan === "mywords-search") {
     const cands = searchMyWords(myWords.list(), cue, L.firstLetter);
-    return cands.length ? show({ cands, source: "mywords", ms: 0 }) : go("describe", myWords.list().length ? COPY.empty : COPY.nothing);
+    if (cands.length) return show({ cands, source: "mywords", ms: 0 });
+    if (getCloudMode() === "ask" && navigator.onLine && !L.rescued) {
+      s.pending = rescueRequest(tpl, L.parts, L.rejected, myWords.list(), L.close);
+      return go("send", "This device can't guess it, and your saved words don't have it.");
+    }
+    return go("describe", myWords.list().length ? COPY.empty : COPY.nothing);
   }
   setBusy("Thinking…");
   try {
     // PREFER_ON_DEVICE may fall back to the cloud, so it never carries saved words (guessPlan keeps My words out of its prompt).
     const mine = plan.mode === "PREFER_ON_DEVICE" ? myWords.list() : [];
-    const prompt = fillPrompt(tpl, redactMyWords(cue, mine), { myWords: plan.includeMyWords ? myWords.list() : [], rejected: withoutMyWords(L.rejected, mine) });
+    const prompt = fillPrompt(tpl, redactMyWords(cue, mine), { myWords: plan.includeMyWords ? myWords.list() : [], rejected: withoutMyWords(L.rejected, mine), close: withoutMyWords(L.close, mine) });
     const g = await ask(guessModel(plan.mode), prompt);
-    g.cands = g.cands.filter((c) => !L.rejected.includes(c));
+    g.cands = g.cands.filter((c) => !L.rejected.includes(c) && !L.close.includes(c));
     s.busy = "";
     return g.cands.length ? show(g) : go("describe", COPY.empty);
   } catch {
     s.busy = "";
-    L.notItCount = 0;
     s.shown = null; // nothing was shown, so nothing is rejected
     return notIt(); // a local failure counts as a miss
   }
@@ -293,23 +330,50 @@ async function guess(): Promise<void> {
 
 async function notIt(): Promise<void> {
   const L = s.lookup;
-  L.rejected.push(...(s.shown?.cands ?? []));
-  L.notItCount += 1;
-  const next = nextAfterNotIt({ notItCount: L.notItCount, consent: getConsent(), online: navigator.onLine });
+  L.rejected.push(...(s.shown?.cands ?? []).filter((c) => !L.close.includes(c)));
+  s.closing = false;
+  const next = nextAfterNotIt({ rescued: L.rescued, mode: getCloudMode(), online: navigator.onLine });
   if (next === "offline") return go("describe", COPY.offline, "warn");
   if (next === "describe-again") return go("describe", COPY.again);
+  // The cue history, turned-down and close guesses, with saved words removed (Nano's guesses can echo them).
+  const req = rescueRequest(tpl, L.parts, L.rejected, myWords.list(), L.close);
+  if (next === "confirm") { s.pending = req; return go("send"); }
+  return rescue(req);
+}
+
+/** The one cloud request for this word. In "ask" mode `req` is the object the send screen showed, so what's sent is what was shown. */
+async function rescue(req: RescueRequest): Promise<void> {
+  const L = s.lookup;
   setBusy("Asking…", "Asking Cloud help…");
   try {
-    // Escalation sends the cue history and rejected words only, with saved words removed from both (Nano's guesses can echo them).
-    const mine = myWords.list();
-    const g = await askCloudWithRetry(fillPrompt(tpl, redactMyWords(L.parts.join(" … "), mine), { rejected: withoutMyWords(L.rejected, mine) }));
-    g.cands = g.cands.filter((c) => !L.rejected.includes(c));
-    s.busy = "";
+    const g = await askCloudWithRetry(req.prompt);
+    L.rescued = true;
+    g.cands = g.cands.filter((c) => !L.rejected.includes(c) && !L.close.includes(c));
+    s.busy = ""; s.pending = null;
     return g.cands.length ? show(g) : go("describe", COPY.again);
   } catch (e) {
-    s.busy = "";
+    s.busy = ""; s.pending = null;
     const busy = (e as Error).message === "busy";
     return go("describe", busy ? COPY.busy : navigator.onLine ? COPY.again : COPY.offline, busy || !navigator.onLine ? "warn" : "");
+  }
+}
+
+/** "One is close": ask again on this device only, near the guess they marked. The other guesses count as turned down. */
+async function closeTo(word: string): Promise<void> {
+  const L = s.lookup;
+  s.closing = false;
+  L.close = [word];
+  L.rejected.push(...(s.shown?.cands ?? []).filter((c) => c !== word));
+  setBusy("Thinking…", `Looking for words near ${word}…`);
+  try {
+    const prompt = fillPrompt(tpl, L.parts.join(" … "), { myWords: myWords.list(), rejected: L.rejected, close: L.close });
+    const g = await ask(guessModel("ONLY_ON_DEVICE"), prompt);
+    g.cands = g.cands.filter((c) => !L.rejected.includes(c) && c !== word);
+    s.busy = "";
+    return g.cands.length ? show(g) : go("describe", `No new guesses near “${word}”. Try describing it another way.`);
+  } catch {
+    s.busy = "";
+    return go("describe", `No new guesses near “${word}”. Try describing it another way.`);
   }
 }
 
@@ -336,9 +400,11 @@ document.addEventListener("click", async (ev) => {
   const v = el.dataset.v ?? "";
   const L = s.lookup;
   switch (el.dataset.act) {
-    case "find": s.lookup = newLookup(); s.draft = ""; s.interim = ""; return go(consentAsked() ? "describe" : "consent");
-    case "consent-yes": setConsent(true); return go("describe");
-    case "consent-no": setConsent(false); return go("describe");
+    case "find": s.lookup = newLookup(); s.draft = ""; s.interim = ""; s.closing = false; return go("describe");
+    case "send-once": return s.pending ? rescue(s.pending) : undefined;
+    case "send-no": s.pending = null; return go("describe", COPY.declined);
+    case "close-start": s.closing = true; s.chosen = ""; render(); return announce(COPY.close);
+    case "close-cancel": s.closing = false; return render();
     case "home": listener?.release(); s.listening = false; return go("home");
     case "settings": listener?.release(); s.listening = false; return go("settings");
     case "describe": return go("describe");
@@ -346,7 +412,7 @@ document.addEventListener("click", async (ev) => {
     case "cat": s.draft = ($("#cue") as HTMLTextAreaElement).value; L.category = L.category === v ? undefined : (v as Category); return render();
     case "letter": s.draft = ($("#cue") as HTMLTextAreaElement).value; L.firstLetter = L.firstLetter === v ? undefined : v; return render();
     case "guess": if (s.listening) { listener?.release(); s.listening = false; } return guess();
-    case "tile": s.chosen = v; speak(v); return render();
+    case "tile": if (s.closing) return closeTo(v); s.chosen = v; speak(v); return render();
     case "yes": myWords.add(s.chosen); return go("home", `Saved “${s.chosen}” to My words.`, "ok");
     case "notit": return notIt();
     case "eval": return go("eval");
@@ -386,7 +452,7 @@ document.addEventListener("submit", (ev) => {
 });
 document.addEventListener("change", (ev) => {
   const el = ev.target as HTMLInputElement;
-  if (el.dataset.act === "consent-toggle") { setConsent(el.checked); render(); announce(`Cloud help ${el.checked ? "on" : "off"}.`); }
+  if (el.dataset.act === "cloud-mode") { setCloudMode(el.value as CloudMode); render(); announce(`Cloud help: ${MODES.find((m) => m.v === el.value)?.t}.`); }
 });
 document.addEventListener("keydown", (ev) => {
   // Ctrl/Cmd+Enter in the description asks for guesses, so keyboard users needn't tab past 33 buttons.

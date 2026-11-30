@@ -3,10 +3,14 @@ export type GuessMode = "ONLY_ON_DEVICE" | "PREFER_ON_DEVICE";
 /** Without consent nothing may reach the cloud, so the SDK's own hybrid fallback is only allowed with consent. */
 export const chooseGuessMode = (consent: boolean): GuessMode => (consent ? "PREFER_ON_DEVICE" : "ONLY_ON_DEVICE");
 
-/** notItCount is the count after this tap. Only the first "Not it" escalates. */
-export function nextAfterNotIt(p: { notItCount: number; consent: boolean; online: boolean }): "escalate" | "describe-again" | "offline" {
-  if (p.notItCount !== 1 || !p.consent) return "describe-again";
-  return p.online ? "escalate" : "offline";
+/** Cloud help: never; ask each time, showing what would be sent; or always (no per-request question). */
+export type CloudMode = "never" | "ask" | "always";
+
+/** One cloud rescue per lookup. "ask" shows the exact request first; a later change of mode still works for this word. */
+export function nextAfterNotIt(p: { rescued: boolean; mode: CloudMode; online: boolean }): "escalate" | "confirm" | "describe-again" | "offline" {
+  if (p.rescued || p.mode === "never") return "describe-again";
+  if (!p.online) return "offline";
+  return p.mode === "always" ? "escalate" : "confirm";
 }
 
 export type GuessPlan = { mode: GuessMode; includeMyWords: boolean } | "mywords-search";

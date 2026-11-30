@@ -9,7 +9,7 @@ Built for **#BuildHybridAI 2026** with **Firebase AI Logic hybrid inference**, a
 - **Web (Chrome):** guesses run on your computer with Chrome's built-in **Gemini Nano**.
 - **iPhone and iPad (native SwiftUI):** guesses run on the device with **Apple Foundation Models**.
 
-On both, Gemini in the cloud is used only if you turn on **Cloud help**, and every answer says where it ran.
+On both, Gemini in the cloud is used only with your consent, and every answer says where it ran. By default Cloud help **asks each time**: when the on-device guesses are wrong, you see **exactly the words that would be sent** and tap **Send this once**, or **Not now**.
 
 **In one run per platform, on 40 synthetic descriptions:** the device answered first; on a miss, Cloud help was asked once with the words already turned down. **iOS Simulator: 40/40** (30 on the device, the cloud rescued all 10 misses). **Web (Chrome): 38/40** (37 on the device, the cloud rescued 1 of 3). Details in [Tests and results](#tests-and-results).
 
@@ -19,15 +19,15 @@ On both, Gemini in the cloud is used only if you turn on **Cloud help**, and eve
 |---|---|---|
 | ![Describe screen](screenshots/describe.jpg) | ![Guesses](screenshots/guesses-on-device.jpg) | ![Medicine warning](screenshots/medicine-warning.jpg) |
 
-| iOS: on this device (Apple Foundation Models) | iOS: device missed, "Not it", Cloud help rescues | iPad without Apple Intelligence, Cloud help off: nothing sent, text kept |
+| iOS: on this device (Apple Foundation Models) | iOS: "None of these" shows exactly what would be sent, once | iOS: device missed, Cloud help rescues |
 |---|---|---|
-| ![iOS on-device](screenshots/ios/sim-on-device-firebase.png) | ![iOS cloud rescue](screenshots/ios/sim-on-device-miss-cloud-rescue.png) | ![iPad not eligible](screenshots/ios/ipad-device-consent-off-not-eligible.png) |
+| ![iOS on-device](screenshots/ios/sim-on-device-firebase.png) | ![Ask once sheet](screenshots/ios/sim-ask-once-sheet.png) | ![iOS cloud rescue](screenshots/ios/sim-on-device-miss-cloud-rescue.png) |
 
 ## Live demo
 
 **https://wordbridge-hybrid-cxeg.web.app**. Open it in **desktop Chrome** (see [Requirements](#requirements)).
 
-On a first visit, Chrome may need two one-time downloads, and the home screen offers buttons for both: **Get the on-device model** and **Install speech pack**. On our Mac the speech pack was ready on `localhost` but the live site still showed **Install speech pack**, so expect to click it once per site. Until then you can type. Cloud help stays off unless you turn it on.
+On a first visit, Chrome may need two one-time downloads, and the home screen offers buttons for both: **Get the on-device model** and **Install speech pack**. On our Mac the speech pack was ready on `localhost` but the live site still showed **Install speech pack**, so expect to click it once per site. Until then you can type. Nothing is sent to the cloud until you tap **Send this once** (or set Cloud help to **Always** in Settings).
 
 ## Who it is for
 
@@ -41,7 +41,8 @@ On a first visit, Chrome may need two one-time downloads, and the home screen of
 1. **Describe:** tap **Tap and talk** and speak, or type. Speech is recognised on this computer by Chrome (`processLocally`), with no server fallback. The transcript stays editable. You can also pick what kind of word it is (thing, person, place…) and its first letter.
 2. **Find:** Gemini Nano on this computer returns five candidates. A badge shows where the answer came from ("On this device · 1.2 s" or "Cloud · 2.3 s"), using the SDK's `inferenceSource`.
 3. **Confirm:** tap a word and Wordbridge says "I mean: *word*" out loud. Nothing is spoken until you tap. **That's it** saves the word to **My words**, a personal list kept on this device.
-4. **Not it:** without cloud help, you're asked to describe it another way. With cloud help on and a connection, the first **Not it** asks Gemini in the cloud once, with your descriptions and the words you rejected.
+4. **Not it → Ask once:** Wordbridge shows **exactly what would be sent** to Gemini: what you said, the guesses you turned down, and any close guess. Saved words are taken out and shown as "…". **Send this once** makes one cloud request for this word. **Not now** sends nothing and keeps your description. Cloud help can be set to **Ask each time** (default), **Always** (no question), or **Never**.
+5. **One is close:** if a guess is near your word (say "couch" when you mean "sofa"), tap **One is close**, then that guess. Wordbridge asks again **on this device only**, for other whole words with a similar meaning or sound. Nothing is sent.
 
 If a description mentions medicine, every guess shows "Check with your doctor or pharmacist".
 
@@ -52,9 +53,13 @@ flowchart LR
   D[Describe: speech on device, or type] --> L[On-device model via Firebase AI Logic<br/>web: Gemini Nano · iOS: Apple Foundation Models]
   L --> T[Five suggestions + where it ran]
   T -->|tap| S[Say it out loud, then That's it]
-  T -->|Not it| C{Cloud help on<br/>and online?}
-  C -->|no| A[Describe it another way<br/>nothing sent]
-  C -->|yes, once| G[Gemini via Firebase AI Logic<br/>App Check, My words removed]
+  T -->|One is close| L
+  T -->|Not it| C{Cloud help}
+  C -->|Never, or offline| A[Describe it another way<br/>nothing sent]
+  C -->|Ask each time| P[Show exactly what would be sent<br/>Send this once / Not now]
+  P -->|Not now| A
+  P -->|Send this once| G
+  C -->|Always| G[Gemini via Firebase AI Logic, once per word<br/>App Check, My words removed]
   G --> T
 ```
 
@@ -63,7 +68,8 @@ On iOS the **Not it** button is labelled **None of these**.
 ### Why this needs hybrid
 
 - **Small models miss sometimes.** An assistive tool can't just be wrong. Wordbridge shows **five** candidates, **never speaks until the person taps one**, and on **Not it** asks the larger Gemini model once, only if they allowed it.
-- This is the app's own logic. The Firebase SDK's `PREFER_ON_DEVICE` falls back to the cloud only when no local model is *available*, not when the local answer is *wrong*.
+- This is the app's own logic. The Firebase SDK's `PREFER_ON_DEVICE` falls back to the cloud only when no local model is *available*, not when the local answer is *wrong*, and it doesn't ask. Wordbridge routes on the **person's rejection**, and by default asks for **one request at a time**, showing the exact text. A unit test checks that the text shown is the text sent ([`web/src/prompt.test.ts`](web/src/prompt.test.ts), [`CoreTests.swift`](ios/WordbridgeCore/Tests/WordbridgeCoreTests/CoreTests.swift)).
+- **A near miss stays on the device.** **One is close** turns a near guess into a better on-device question, so some words are found without any cloud call.
 - **Not every device has a local model.** On the tested iPad (no Apple Intelligence) and in browsers without Nano, Cloud help is how the person gets guesses at all.
 - **Conversations happen offline.** With no signal, the on-device path keeps working, and the app says plainly that cloud help can't answer.
 
@@ -72,7 +78,7 @@ On iOS the **Not it** button is labelled **None of these**.
 - **Privacy:** what someone struggles to say is personal (names, medicines, places). On-device guesses never leave the computer.
 - **Works offline:** a conversation doesn't wait for Wi-Fi. With Wi-Fi off, the device path keeps working and **Not it** says cloud help can't answer.
 - **Speed:** a median of 0.86 s (web) and 0.55 s (iOS Simulator) on device in our benchmark. Short waits matter when someone is mid-sentence.
-- **Cloud only when it adds something:** the larger model is asked only after the person rejects the on-device guesses, and only with their consent.
+- **Cloud only when it adds something:** the larger model is asked only after the person rejects the on-device guesses, and only with their consent: per request by default, or standing if they choose **Always**.
 
 ### Firebase AI Logic hybrid routing
 
@@ -80,12 +86,15 @@ The app uses the Firebase JS SDK (`firebase/ai`, 13.4.0) with three inference mo
 
 | Situation | Mode | Can reach the cloud? |
 |---|---|---|
-| Cloud help off | `ONLY_ON_DEVICE` | No |
-| Cloud help on, no saved words | `PREFER_ON_DEVICE` | Only if the on-device model can't answer |
-| Cloud help on, saved words exist (they personalise the prompt) | `ONLY_ON_DEVICE` | No |
-| **Not it** with cloud help on and online | `ONLY_IN_CLOUD`, once per word search | Yes (`gemini-3.5-flash-lite`) |
-| No on-device model, cloud help on and online | `PREFER_ON_DEVICE` (saved words removed first) | Yes |
-| No on-device model, cloud help off or offline | No AI: searches My words | No |
+| Cloud help **Ask each time** (default) or **Never** | `ONLY_ON_DEVICE` | No |
+| Cloud help **Always**, no saved words | `PREFER_ON_DEVICE` | Only if the on-device model can't answer |
+| Cloud help **Always**, saved words exist (they personalise the prompt) | `ONLY_ON_DEVICE` | No |
+| **One is close** | `ONLY_ON_DEVICE` | No |
+| **Not it**, Ask each time, online | Shows the request; `ONLY_IN_CLOUD` only after **Send this once** | Yes, once per word |
+| **Not it**, Always, online | `ONLY_IN_CLOUD`, once per word | Yes (`gemini-3.5-flash-lite`) |
+| No on-device model, Always, online | `PREFER_ON_DEVICE` (saved words removed first) | Yes |
+| No on-device model, Ask each time, online | My words first; if nothing, shows the request; `ONLY_IN_CLOUD` after **Send this once** | Yes, once per word |
+| No on-device model, Never or offline | No AI: searches My words | No |
 
 The routing rules live in [`web/src/route.ts`](web/src/route.ts) and are unit-tested. Firebase AI Logic is called in [`web/src/ai.ts`](web/src/ai.ts) (`getGenerativeModel` with `InferenceMode`). The badge text comes from the response's `inferenceSource`.
 
@@ -93,17 +102,17 @@ The routing rules live in [`web/src/route.ts`](web/src/route.ts) and are unit-te
 
 | Situation | Firebase model | Can reach the cloud? |
 |---|---|---|
-| Cloud help off | `FirebaseAI.SystemLanguageModel.default` (Apple Foundation Models) | No |
-| Cloud help on | `.hybridModel(primary: SystemLanguageModel, secondary: gemini-3.5-flash-lite)` | Only if the device can't answer |
-| **None of these**, with Cloud help on | `geminiModel(gemini-3.5-flash-lite)`, told the rejected words | Yes |
+| Cloud help Ask each time (default) or Never; **One is close** | `FirebaseAI.SystemLanguageModel.default` (Apple Foundation Models) | No |
+| Cloud help Always | `.hybridModel(primary: SystemLanguageModel, secondary: gemini-3.5-flash-lite)` | Only if the device can't answer |
+| **None of these**: Always, or Ask each time after **Send this once** | `geminiModel(gemini-3.5-flash-lite)`, told the rejected and close words | Yes, once per word |
 
 The iOS badge comes from Firebase's `rawResponse.modelVersion`. The prompt, routing and privacy rules are in the tested [`WordbridgeCore`](ios/WordbridgeCore) package, which mirrors the web rules.
 
 ## Privacy design
 
-- **Cloud help is off until you turn it on.** You're asked once ("Send what you said to Google's Gemini…?"), and you can change it any time in Settings.
+- **Nothing goes to the cloud without consent, and by default you see exactly what goes.** Cloud help asks each time: the sheet shows the words that would be sent, and **Send this once** covers that one request. You can choose **Always** or **Never** in Settings. A stored "Cloud help on" from an earlier version becomes **Always**, so nothing changes silently for that person.
 - **My words never leave the device.** Saved words go only into on-device prompts. Before anything is sent to the cloud, saved words are removed both from the description (replaced with "…") and from the list of rejected guesses. Matching is whole-word, ignores case and punctuation, and covers phrases and regular plurals (`-s`, `-es`). It does not cover irregular plurals such as "knives". See [`web/src/mywords.ts`](web/src/mywords.ts).
-- **No audio is recorded or stored.** Chrome turns speech into text on this computer. Descriptions are kept in memory only for the current search. Only My words and the cloud-help setting are saved, in this browser's `localStorage`.
+- **No audio is recorded or stored.** Chrome turns speech into text on this computer. Descriptions are kept in memory only for the current search. Only My words and the Cloud help setting are saved, in this browser's `localStorage`.
 - **No accounts, analytics or server of our own.** Cloud requests go from the app to Firebase AI Logic (Gemini Developer API) and are protected by App Check. If Firebase AI monitoring is enabled for the project, cloud requests may also be kept in the project's Cloud Logging.
 - **One thing does load with Cloud help off:** on the web, Firebase App Check starts Google reCAPTCHA Enterprise when the page opens (bot protection for the cloud path). It carries none of your words (checked on the live site on 2026-11-30: with Cloud help off, the only other hosts contacted were `www.google.com/recaptcha` and `www.gstatic.com/recaptcha`, and no AI request was made). Google receives the usual signals reCAPTCHA collects. Loading it only after Cloud help is turned on is planned.
 

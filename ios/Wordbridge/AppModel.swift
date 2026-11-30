@@ -22,7 +22,9 @@ import WordbridgeCore
     private let defaults = UserDefaults.standard
 
     // Settings, stored on this device only.
-    var consent: Bool { didSet { defaults.set(consent, forKey: "wordbridge.cloudConsent") } }
+    var cloudMode: CloudMode { didSet { defaults.set(cloudMode.rawValue, forKey: "wordbridge.cloudMode") } }
+    /// Standing consent: only "Always" lets a call reach the cloud without a per-request Send.
+    var consent: Bool { cloudMode == .always }
     private(set) var words: [String] = []
 
     // The current lookup. Kept in memory only, and cleared when the lookup ends.
@@ -35,14 +37,19 @@ import WordbridgeCore
     private(set) var ms = 0
     private(set) var modelVersion = ""
     private(set) var rejected: [String] = []
-    private(set) var notItCount = 0
+    /// This word already had its one cloud rescue.
+    private(set) var rescued = false
+    /// A guess the person marked as near the word ("One is close").
+    private(set) var close: [String] = []
+    var closing = false
+    /// The exact request the send sheet shows; Send passes this same value.
+    var pendingRescue: RescueRequest?
     private var cueParts: [String] = []
     /// After an on-device miss with consent on, the describe screen offers the cloud escalation directly.
     private(set) var canAskCloud = false
-    var showConsent = false
 
     init() {
-        consent = defaults.bool(forKey: "wordbridge.cloudConsent")
+        cloudMode = .stored(defaults.string(forKey: "wordbridge.cloudMode"), oldConsent: defaults.bool(forKey: "wordbridge.cloudConsent"))
         words = store.list()
         #if DEBUG
         // Test hook: `-wbCue "text"` prefills the description (Simulator and device test runs only).
@@ -86,25 +93,59 @@ import WordbridgeCore
             candidates = searchMyWords(words, cue: c, firstLetter: letter)
             source = candidates.isEmpty ? nil : .myWords
             phase = .localUnavailable
+            // Nothing on this device can answer: offer the one rescue, showing exactly what would be sent.
+            if candidates.isEmpty, cloudMode == .ask, ai.online, !rescued { pendingRescue = currentRescue }
         case .deviceOnly:
-            await run(guessPrompt(c, plan: plan, myWords: words, rejected: rejected), route: .deviceOnly, label: "Thinking on this device…")
+            await run(guessPrompt(c, plan: plan, myWords: words, rejected: rejected, close: close), route: .deviceOnly, label: "Thinking on this device…")
         case .hybrid:
             // Firebase routes this: on device first, Gemini if the device can't answer. Never holds My words.
-            await run(guessPrompt(c, plan: plan, myWords: words, rejected: rejected), route: .hybrid, label: "Thinking…")
+            await run(guessPrompt(c, plan: plan, myWords: words, rejected: rejected, close: close), route: .hybrid, label: "Thinking…")
         }
     }
 
-    /// "Not it": the first press asks the cloud (with consent), the second offers another way to describe it.
+    /// Every description so far, turned-down and close guesses, with My words removed: what a rescue would send.
+    var currentRescue: RescueRequest { rescueRequest(parts: cueParts, myWords: words, rejected: rejected, close: close) }
+
+    /// "None of these": "Always" asks the cloud now, "Ask each time" shows the exact request first, "Never" asks to describe again.
     func notIt() async {
-        rejected += candidates
-        notItCount += 1
-        switch nextAfterNotIt(notItCount: notItCount, consent: consent, online: ai.online) {
-        case .escalate:
-            // My words never reach the cloud: they are redacted from the description and dropped from the rejected list.
-            await run(escalationPrompt(parts: cueParts, myWords: words, rejected: rejected), route: .cloudOnly, label: "Asking Cloud Help…")
+        rejected += candidates.filter { !rejected.contains($0) && !close.contains($0) }
+        closing = false
+        switch nextAfterNotIt(rescued: rescued, mode: cloudMode, online: ai.online) {
+        case .escalate: await rescue(currentRescue)
+        case .confirm: pendingRescue = currentRescue
         case .describeAgain: phase = .describeAgain; candidates = []
         case .offline: phase = .message("No connection. Try describing it another way."); candidates = []
         }
+    }
+
+    /// Ask Cloud Help when nothing on this device could answer (no local model, or an on-device refusal).
+    func askOnce() async {
+        if cloudMode == .always { await rescue(currentRescue) } else { pendingRescue = currentRescue }
+    }
+
+    /// The one cloud request for this word. From the sheet, `r` is the value it showed, so what's sent is what was shown.
+    func rescue(_ r: RescueRequest) async {
+        pendingRescue = nil
+        await run(r.prompt, route: .cloudOnly, label: "Asking Cloud Help…")
+    }
+
+    func declineRescue() {
+        pendingRescue = nil
+        canAskCloud = false
+        candidates = []
+        phase = .message("Nothing was sent. Try describing it another way.")
+    }
+
+    /// Shown when "One is close" can run: it asks again on this device only.
+    var canClose: Bool { phase == .results && ai.deviceReady && candidates.count > 1 }
+
+    /// "One is close": ask again on this device only, near the guess they marked. The other guesses count as turned down.
+    func closeTo(_ word: String) async {
+        closing = false
+        close = [word]
+        rejected += candidates.filter { $0 != word && !rejected.contains($0) }
+        await run(fillPrompt(cueParts.joined(separator: " … "), myWords: words, rejected: rejected, close: close),
+                  route: .deviceOnly, label: "Looking near “\(word)”…")
     }
 
     private func run(_ prompt: String, route: AIService.Route, label: String) async {
@@ -117,7 +158,8 @@ import WordbridgeCore
         switch await ai.ask(prompt, route: route) {
         case .success(let a):
             // Saved words may show on device; anything the person already turned down doesn't come back.
-            candidates = a.candidates.filter { !rejected.contains($0) }
+            candidates = a.candidates.filter { !rejected.contains($0) && !close.contains($0) }
+            if route == .cloudOnly { rescued = true }
             source = a.source; ms = a.ms; modelVersion = a.modelVersion
             phase = candidates.isEmpty ? .message("No guesses this time. Try describing it another way.") : .results
         case .failure(let f):
@@ -128,7 +170,7 @@ import WordbridgeCore
             case .appCheck: phase = .message("Cloud Help couldn't confirm this app is genuine. Your words weren't used.")
             case .refused, .other:
                 // An on-device refusal or error counts as a miss: Not it can still ask the cloud (with consent).
-                canAskCloud = consent && notItCount == 0 && route == .deviceOnly
+                canAskCloud = cloudMode != .never && !rescued && route == .deviceOnly
                 phase = .message(canAskCloud ? "No guesses on this device." : "No guesses this time. Try describing it another way.")
             }
         }
@@ -149,19 +191,9 @@ import WordbridgeCore
     func clearWords() { store.clear(); words = store.list() }
 
     func reset() {
-        text = ""; category = nil; letter = nil; candidates = []; source = nil; rejected = []; notItCount = 0
-        cueParts = []; ms = 0; modelVersion = ""; canAskCloud = false; phase = .describe
+        text = ""; category = nil; letter = nil; candidates = []; source = nil; rejected = []; rescued = false; close = []
+        closing = false; pendingRescue = nil; cueParts = []; ms = 0; modelVersion = ""; canAskCloud = false; phase = .describe
     }
 
     func backToDescribe() { phase = .describe }
-
-    func acceptConsent(_ yes: Bool) async {
-        consent = yes
-        showConsent = false
-        // Retry the same description once the person says yes; their input was kept.
-        if yes, phase == .localUnavailable || { if case .message = phase { return true }; return false }() {
-            if !cueParts.isEmpty { cueParts.removeLast() }
-            await find()
-        }
-    }
 }

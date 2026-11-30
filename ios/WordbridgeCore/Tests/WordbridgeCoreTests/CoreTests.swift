@@ -39,10 +39,39 @@ final class CoreTests: XCTestCase {
         XCTAssertEqual(guessPlan(consent: true, online: false, modelReady: false, hasMyWords: false), .localUnavailable)
     }
     func testNotIt() {
-        XCTAssertEqual(nextAfterNotIt(notItCount: 1, consent: true, online: true), .escalate)
-        XCTAssertEqual(nextAfterNotIt(notItCount: 1, consent: false, online: true), .describeAgain)
-        XCTAssertEqual(nextAfterNotIt(notItCount: 1, consent: true, online: false), .offline)
-        XCTAssertEqual(nextAfterNotIt(notItCount: 2, consent: true, online: true), .describeAgain)
+        XCTAssertEqual(nextAfterNotIt(rescued: false, mode: .always, online: true), .escalate)
+        XCTAssertEqual(nextAfterNotIt(rescued: false, mode: .ask, online: true), .confirm)
+        XCTAssertEqual(nextAfterNotIt(rescued: false, mode: .never, online: true), .describeAgain)
+        XCTAssertEqual(nextAfterNotIt(rescued: false, mode: .ask, online: false), .offline)
+        XCTAssertEqual(nextAfterNotIt(rescued: false, mode: .never, online: false), .describeAgain)
+        // One rescue per word, whatever the mode; a mode change mid-lookup still works (no first-tap-only rule).
+        XCTAssertEqual(nextAfterNotIt(rescued: true, mode: .always, online: true), .describeAgain)
+        XCTAssertEqual(nextAfterNotIt(rescued: true, mode: .ask, online: true), .describeAgain)
+    }
+    func testCloudModeMigration() {
+        XCTAssertEqual(CloudMode.stored(nil, oldConsent: true), .always)
+        XCTAssertEqual(CloudMode.stored(nil, oldConsent: false), .ask)
+        XCTAssertEqual(CloudMode.stored("never", oldConsent: true), .never)
+    }
+    func testRescueRequestShowsWhatIsSent() {
+        let r = rescueRequest(parts: ["sweet stuff for tea", "white, in a bowl"], myWords: [], rejected: ["coffee", "milk"])
+        XCTAssertEqual(r.prompt, escalationPrompt(parts: ["sweet stuff for tea", "white, in a bowl"], myWords: [], rejected: ["coffee", "milk"]))
+        XCTAssertEqual(r.said, "sweet stuff for tea … white, in a bowl")
+        XCTAssertEqual(r.turnedDown, ["coffee", "milk"])
+        XCTAssertFalse(r.hidden)
+        XCTAssertTrue(r.prompt.contains(r.said) && r.turnedDown.allSatisfy(r.prompt.contains))
+    }
+    func testRescueRequestHidesMyWords() {
+        let r = rescueRequest(parts: ["my daughter Meera's house"], myWords: ["Meera"], rejected: ["meera", "home"])
+        XCTAssertNil(r.prompt.range(of: "meera", options: .caseInsensitive))
+        XCTAssertEqual(r.turnedDown, ["home"])
+        XCTAssertTrue(r.hidden)
+    }
+    func testCloseLine() {
+        XCTAssertTrue(fillPrompt("x", close: ["coffee"]).hasSuffix("\nTheir word is close to \"coffee\" but is not it: suggest other whole words with a similar meaning or sound (not parts of it)."))
+        let r = rescueRequest(parts: ["x"], myWords: [], rejected: ["a"], close: ["coffee"])
+        XCTAssertEqual(r.close, ["coffee"])
+        XCTAssertTrue(r.prompt.contains("close to \"coffee\" but is not it"))
     }
     func testSource() {
         XCTAssertEqual(source(modelVersion: "apple-foundation-models-system-language-model"), .onDevice)

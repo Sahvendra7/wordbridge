@@ -107,7 +107,7 @@ struct RootView: View {
             .navigationDestination(isPresented: $evalOnLaunch) { EvalView() }
         }
         .tint(Color.accentColor)
-        .sheet(isPresented: $m.showConsent) { ConsentSheet() }
+        .sheet(item: $m.pendingRescue) { RescueSheet(request: $0) }
     }
 }
 
@@ -128,12 +128,11 @@ struct DescribeView: View {
 
             switch m.phase {
             case .describeAgain:
-                Banner(text: m.consent ? "Try describing it another way. A category or first letter can help." :
-                    "Try describing it another way. A category or first letter can help. For more guesses, you can turn on Cloud Help in Settings.")
+                Banner(text: m.cloudMode != .never ? "Try describing it another way. A category or first letter can help." :
+                    "Try describing it another way. A category or first letter can help. For more guesses, you can change Cloud Help in Settings.")
             case .message(let s):
                 Banner(text: s)
                 if m.canAskCloud { BigButton(title: "Ask Cloud Help", systemImage: "cloud", prominent: false) { Task { await m.notIt() } } }
-                else if !m.consent { BigButton(title: "Use Cloud Help", systemImage: "cloud", prominent: false) { m.showConsent = true } }
             default: EmptyView()
             }
 
@@ -185,7 +184,7 @@ struct StatusCard: View {
         VStack(alignment: .leading, spacing: 8) {
             Label(m.localStatus, systemImage: m.ai.deviceReady && m.ai.deviceResponding != false ? "checkmark.circle" : "exclamationmark.circle")
             NavigationLink { SettingsView() } label: {
-                Label(m.consent ? "Cloud Help: on" : "Cloud Help: off", systemImage: m.consent ? "cloud" : "icloud.slash")
+                Label("Cloud Help: \(m.cloudMode.title.lowercased())", systemImage: m.cloudMode == .never ? "icloud.slash" : "cloud")
             }
             if !m.ai.online { Label("Offline", systemImage: "wifi.slash") }
         }
@@ -311,7 +310,9 @@ struct ResultsView: View {
         Column {
             if m.phase == .localUnavailable {
                 Banner(text: "On-device AI isn't available on this device, so nothing was sent anywhere. Your description is kept.", systemImage: "iphone.slash")
-                BigButton(title: "Use Cloud Help", systemImage: "cloud") { m.showConsent = true }
+                if m.cloudMode != .never, m.ai.online, !m.rescued {
+                    BigButton(title: "Ask Cloud Help", systemImage: "cloud") { Task { await m.askOnce() } }
+                }
                 if m.candidates.isEmpty { Text("No matches in My words.").font(.title3).foregroundStyle(.secondary) }
                 else { Text("From My words").font(.title2.weight(.semibold)) }
             } else {
@@ -323,7 +324,7 @@ struct ResultsView: View {
 
             LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 14), count: size == .regular ? 2 : 1), spacing: 14) {
                 ForEach(Array(m.candidates.enumerated()), id: \.element) { i, w in
-                    Button { chosen = w } label: {
+                    Button { if m.closing { Task { await m.closeTo(w) } } else { chosen = w } } label: {
                         HStack {
                             Text(w).font(.title.weight(.semibold)).multilineTextAlignment(.leading)
                             Spacer()
@@ -337,13 +338,21 @@ struct ResultsView: View {
                     .overlay(RoundedRectangle(cornerRadius: 18).strokeBorder(Color.line, lineWidth: 2))
                     .transition(.opacity.combined(with: .move(edge: .bottom)))
                     .accessibilityLabel("Guess \(i + 1) of \(m.candidates.count): \(w)")
-                    .accessibilityHint("Opens it so you can check and say it")
+                    .accessibilityHint(m.closing ? "Marks it as close, then looks for words near it on this device" : "Opens it so you can check and say it")
                 }
             }
 
-            if m.phase == .results {
+            if m.closing {
+                Banner(text: "Tap the guess that's close to your word.", systemImage: "hand.point.up")
+                BigButton(title: "Cancel", systemImage: "xmark", prominent: false) { m.closing = false }
+            } else if m.phase == .results {
                 BigButton(title: "None of these", systemImage: "xmark", prominent: false) { Task { await m.notIt() } }
-                    .accessibilityHint(m.consent && m.notItCount == 0 ? "Asks Cloud Help for different guesses" : "Lets you describe it another way")
+                    .accessibilityHint(m.rescued || m.cloudMode == .never ? "Lets you describe it another way"
+                        : m.cloudMode == .always ? "Asks Cloud Help for different guesses" : "Lets you ask Cloud Help. You'll see what would be sent first")
+                if m.canClose {
+                    BigButton(title: "One is close", systemImage: "scope", prominent: false) { m.closing = true }
+                        .accessibilityHint("Then tap the guess that's near your word")
+                }
             }
             Button("Change the description") { m.backToDescribe() }.font(.title3).frame(minHeight: 44)
             Button("Start over") { m.reset() }.font(.body).foregroundStyle(.secondary).frame(minHeight: 44)
@@ -387,22 +396,63 @@ struct ConfirmView: View {
     }
 }
 
-// MARK: Consent
+// MARK: Ask Cloud Help once
 
-struct ConsentSheet: View {
-    @Environment(AppModel.self) private var m
-    var body: some View {
-        VStack(alignment: .leading, spacing: 20) {
-            Label("Cloud Help", systemImage: "cloud").font(.largeTitle.weight(.bold))
-            Text("Send what you said to Google's Gemini to get better guesses? Your saved words are never sent.").font(.title2)
-                .fixedSize(horizontal: false, vertical: true)
-            Text("Sound is never sent: only the text. You can turn this off any time in Settings.").font(.body).foregroundStyle(.secondary)
-                .fixedSize(horizontal: false, vertical: true)
-            Spacer(minLength: 0)
-            BigButton(title: "Yes, use Cloud Help") { Task { await m.acceptConsent(true) } }
-            BigButton(title: "Not now", prominent: false) { Task { await m.acceptConsent(false) } }
+extension CloudMode {
+    var title: String { switch self { case .ask: "Ask each time"; case .always: "Always"; case .never: "Never" } }
+    var detail: String {
+        switch self {
+        case .ask: "Show me what would be sent, and send it only when I tap."
+        case .always: "Send without asking when the guesses are wrong or this device can't guess."
+        case .never: "Nothing I say leaves this device."
         }
-        .padding(24).presentationDetents([.large]).background(Color.paper)
+    }
+}
+
+/// Shows the exact request before anything leaves the device. Send passes this same `request`.
+struct RescueSheet: View {
+    @Environment(AppModel.self) private var m
+    let request: RescueRequest
+    @State private var full = false
+
+    var body: some View {
+        ScrollView {
+            VStack(alignment: .leading, spacing: 18) {
+                Label("Ask Cloud Help for this word?", systemImage: "cloud").font(.title.weight(.bold))
+                    .accessibilityAddTraits(.isHeader)
+                Text("Cloud Help sends this to Google's Gemini once, to get different guesses.").font(.title3)
+                    .fixedSize(horizontal: false, vertical: true)
+                VStack(alignment: .leading, spacing: 10) {
+                    Text("What will be sent").font(.headline)
+                    field("What you said", "“\(request.said)”")
+                    if !request.turnedDown.isEmpty { field("Guesses you turned down", request.turnedDown.joined(separator: ", ")) }
+                    if !request.close.isEmpty { field("Close to your word", request.close.joined(separator: ", ")) }
+                    if request.hidden { Text("A saved word was taken out and is shown as “…”.").font(.subheadline).foregroundStyle(.secondary) }
+                    DisclosureGroup("See the full text", isExpanded: $full) {
+                        Text(request.prompt).font(.footnote.monospaced()).textSelection(.enabled).padding(.top, 6)
+                    }
+                    .frame(minHeight: 44)
+                }
+                .padding(16).frame(maxWidth: .infinity, alignment: .leading)
+                .overlay(RoundedRectangle(cornerRadius: 16).strokeBorder(Color.accentColor, lineWidth: 2))
+                Label("Never sent: your saved words, your voice, and your other lookups.", systemImage: "checkmark.shield")
+                    .font(.subheadline).foregroundStyle(.secondary)
+                BigButton(title: "Send this once", systemImage: "paperplane") { Task { await m.rescue(request) } }
+                BigButton(title: "Not now", prominent: false) { m.declineRescue() }
+                Text("Change how Cloud Help asks in Settings: Ask each time, Always, or Never.").font(.footnote).foregroundStyle(.secondary)
+            }
+            .padding(24)
+        }
+        .presentationDetents([.large]).background(Color.paper)
+        .interactiveDismissDisabled() // a choice, not a swipe: both buttons say what happens next
+    }
+
+    private func field(_ label: String, _ value: String) -> some View {
+        VStack(alignment: .leading, spacing: 2) {
+            Text(label).font(.subheadline).foregroundStyle(.secondary)
+            Text(value).font(.title3).fixedSize(horizontal: false, vertical: true)
+        }
+        .accessibilityElement(children: .combine)
     }
 }
 
@@ -453,13 +503,23 @@ struct SettingsView: View {
         @Bindable var m = m
         Form {
             Section {
-                Toggle(isOn: $m.consent) { Label("Cloud Help", systemImage: "cloud").font(.title3) }.frame(minHeight: 52)
-            } footer: {
-                Text("Send what you said to Google's Gemini to get better guesses? Your saved words are never sent. Sound is never sent: only the text.")
+                Picker(selection: $m.cloudMode) {
+                    ForEach(CloudMode.allCases, id: \.self) { mode in
+                        VStack(alignment: .leading, spacing: 2) {
+                            Text(mode.title).font(.title3)
+                            Text(mode.detail).font(.footnote).foregroundStyle(.secondary)
+                        }
+                        .frame(minHeight: 52, alignment: .leading)
+                        .tag(mode)
+                    }
+                } label: { Text("Cloud Help") }
+                .pickerStyle(.inline).labelsHidden()
+            } header: { Text("Cloud Help") } footer: {
+                Text("Cloud Help sends what you said to Google's Gemini when the guesses on this device are wrong. Your saved words are never sent. Sound is never sent: only the text.")
             }
             Section("On this device") {
                 Label(m.localStatus, systemImage: m.ai.deviceReady ? "checkmark.circle" : "exclamationmark.circle")
-                Text("Guesses are made on this device first. With Cloud Help on, Wordbridge can ask the cloud when this device can't answer, or when you tap “None of these”.")
+                Text("Guesses are made on this device first. Cloud Help can be asked when this device can't answer, or when you tap “None of these”, as you set it above.")
                     .font(.footnote).foregroundStyle(.secondary)
             }
             Section("About") {

@@ -12,10 +12,11 @@ Rules: everyday words only; no numbering, no explanations; do not answer with a 
 
 public enum Category: String, CaseIterable, Sendable { case thing, person, place, food, action, feeling, medicine }
 
-public func fillPrompt(_ cue: String, myWords: [String] = [], rejected: [String] = []) -> String {
+public func fillPrompt(_ cue: String, myWords: [String] = [], rejected: [String] = [], close: [String] = []) -> String {
     var p = promptTemplate.replacingOccurrences(of: "{cue}", with: cue)
     if !myWords.isEmpty { p += "\nWords this person often needs: \(myWords.joined(separator: ", "))." }
     if !rejected.isEmpty { p += "\nThey already rejected: \(rejected.joined(separator: ", ")). Do not suggest these again." }
+    if !close.isEmpty { p += "\nTheir word is close to \"\(close.joined(separator: "\", \""))\" but is not it: suggest other whole words with a similar meaning or sound (not parts of it)." }
     return p
 }
 
@@ -66,12 +67,22 @@ public func guessPlan(consent: Bool, online: Bool, modelReady: Bool, hasMyWords:
     return consent && online ? .hybrid : .localUnavailable
 }
 
-public enum AfterNotIt: Equatable, Sendable { case escalate, describeAgain, offline }
+/// Cloud Help: never; ask each time, showing what would be sent; or always (no per-request question).
+public enum CloudMode: String, CaseIterable, Sendable {
+    case ask, always, never
+    /// "ask" by default. An earlier "Cloud Help on" (the old Bool setting) becomes "always", so nothing changes for that person.
+    public static func stored(_ raw: String?, oldConsent: Bool) -> CloudMode {
+        raw.flatMap(CloudMode.init(rawValue:)) ?? (oldConsent ? .always : .ask)
+    }
+}
 
-/// notItCount is the count after this tap. Only the first "Not it" escalates.
-public func nextAfterNotIt(notItCount: Int, consent: Bool, online: Bool) -> AfterNotIt {
-    guard notItCount == 1, consent else { return .describeAgain }
-    return online ? .escalate : .offline
+public enum AfterNotIt: Equatable, Sendable { case escalate, confirm, describeAgain, offline }
+
+/// One cloud rescue per word. "ask" shows the exact request first; a mode change mid-lookup still works for this word.
+public func nextAfterNotIt(rescued: Bool, mode: CloudMode, online: Bool) -> AfterNotIt {
+    if rescued || mode == .never { return .describeAgain }
+    guard online else { return .offline }
+    return mode == .always ? .escalate : .confirm
 }
 
 public enum Source: String, Sendable { case onDevice = "On this device", cloud = "Cloud", myWords = "From My words" }
@@ -146,16 +157,33 @@ public func redactMyWords(_ text: String, _ mine: [String]) -> String {
 
 /// The first guess. Only a device-only plan may carry My words; a cloud-capable (hybrid) prompt has saved words
 /// redacted from the description and dropped from the rejected list.
-public func guessPrompt(_ cue: String, plan: GuessPlan, myWords: [String], rejected: [String]) -> String {
+public func guessPrompt(_ cue: String, plan: GuessPlan, myWords: [String], rejected: [String], close: [String] = []) -> String {
     switch plan {
-    case .deviceOnly(let include): return fillPrompt(cue, myWords: include ? myWords : [], rejected: rejected)
-    case .hybrid, .localUnavailable: return fillPrompt(redactMyWords(cue, myWords), rejected: withoutMyWords(rejected, myWords))
+    case .deviceOnly(let include): return fillPrompt(cue, myWords: include ? myWords : [], rejected: rejected, close: close)
+    case .hybrid, .localUnavailable:
+        return fillPrompt(redactMyWords(cue, myWords), rejected: withoutMyWords(rejected, myWords), close: withoutMyWords(close, myWords))
     }
 }
 
 /// "Not it" escalation to the cloud: every description from this lookup, with My words removed everywhere.
 public func escalationPrompt(parts: [String], myWords: [String], rejected: [String]) -> String {
-    fillPrompt(redactMyWords(parts.joined(separator: " … "), myWords), rejected: withoutMyWords(rejected, myWords))
+    rescueRequest(parts: parts, myWords: myWords, rejected: rejected).prompt
+}
+
+/// The one cloud rescue for a word. The send sheet shows `said`, `turnedDown` and `close`; Send passes this same `prompt`.
+public struct RescueRequest: Equatable, Identifiable, Sendable {
+    public let prompt: String, said: String, turnedDown: [String], close: [String]
+    /// True when a saved word was taken out of what is sent.
+    public let hidden: Bool
+    public var id: String { prompt }
+}
+
+public func rescueRequest(parts: [String], myWords: [String], rejected: [String], close: [String] = []) -> RescueRequest {
+    let raw = parts.joined(separator: " … ")
+    let said = redactMyWords(raw, myWords)
+    let turnedDown = withoutMyWords(rejected, myWords), nearBy = withoutMyWords(close, myWords)
+    return RescueRequest(prompt: fillPrompt(said, rejected: turnedDown, close: nearBy), said: said, turnedDown: turnedDown, close: nearBy,
+                         hidden: said != raw || turnedDown.count != rejected.count || nearBy.count != close.count)
 }
 
 // MARK: Speech

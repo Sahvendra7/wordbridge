@@ -1,7 +1,12 @@
-const KEY = "wordbridge.cloudConsent", ASKED = "wordbridge.consentAsked";
-const get = (k: string) => { try { return localStorage.getItem(k); } catch { return null; } };
-const set = (k: string, v: string) => { try { localStorage.setItem(k, v); } catch { /* private mode: consent stays off */ } };
+import type { CloudMode } from "./route.ts";
 
-export const getConsent = (): boolean => get(KEY) === "true";
-export const setConsent = (v: boolean): void => { set(KEY, String(v)); set(ASKED, "true"); };
-export const consentAsked = (): boolean => get(ASKED) === "true";
+const MODE = "wordbridge.cloudMode", OLD = "wordbridge.cloudConsent";
+const get = (k: string) => { try { return localStorage.getItem(k); } catch { return null; } };
+
+/** "ask" by default. An earlier "Cloud help on" choice becomes "always", so nothing changes for that person. */
+export function getCloudMode(): CloudMode {
+  const m = get(MODE);
+  if (m === "never" || m === "ask" || m === "always") return m;
+  return get(OLD) === "true" ? "always" : "ask";
+}
+export const setCloudMode = (m: CloudMode): void => { try { localStorage.setItem(MODE, m); } catch { /* private mode: stays "ask" */ } };

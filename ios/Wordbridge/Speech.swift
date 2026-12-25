@@ -3,7 +3,7 @@ import AVFoundation
 import Speech
 import WordbridgeCore
 
-/// On-device speech to text with SpeechAnalyzer + SpeechTranscriber (en-US). Audio never leaves the device and
+/// On-device speech to text with SpeechAnalyzer + SpeechTranscriber. Audio never leaves the device and
 /// is never stored; only the recognizer sees it. Not SFSpeechRecognizer: on the test iPad it needs Dictation on.
 @MainActor @Observable final class Listener {
     enum State: Equatable { case checking, ready, listening, finishing, unavailable(String), denied, noSound }
@@ -11,7 +11,9 @@ import WordbridgeCore
     /// Live text while listening; the caller copies it into the editable transcript.
     private(set) var text = ""
 
-    private let locale = Locale(identifier: "en-US")
+    /// The language it listens for. Call `check()` after a change.
+    var language = LanguagePref.en
+    private var locale: Locale { Locale(identifier: language.tag) }
     private let engine = AVAudioEngine()
     private var analyzer: SpeechAnalyzer?
     private var input: AsyncStream<AnalyzerInput>.Continuation?
@@ -22,8 +24,9 @@ import WordbridgeCore
 
     func check() async {
         let installed = await SpeechTranscriber.installedLocales.map { $0.identifier(.bcp47) }
+        if state == .listening || state == .finishing { return }
         if !installed.contains(locale.identifier(.bcp47)) {
-            state = .unavailable("Speech input isn't installed on this device. You can type instead.")
+            state = .unavailable("Speech input isn't installed on this device\(language == .en ? "" : " for the language you chose"). You can type instead.")
             return
         }
         switch AVAudioApplication.shared.recordPermission {
@@ -115,19 +118,19 @@ import WordbridgeCore
 /// Text to speech. Only ever called from an explicit tap on "Speak".
 @MainActor final class Speaker: NSObject, AVSpeechSynthesizerDelegate {
     private let synth = AVSpeechSynthesizer()
-    private(set) var lastSpoken: String?
+    var language = LanguagePref.en
+    var hasLanguage: Bool { AVSpeechSynthesisVoice(language: language.tag) != nil }
     var onFinish: () -> Void = {}
 
     override init() { super.init(); synth.delegate = self }
 
-    func speak(_ phrase: String) {
+    func speak(_ phrase: String, slowly: Bool = false) {
         try? AVAudioSession.sharedInstance().setCategory(.playback, mode: .spokenAudio)
         try? AVAudioSession.sharedInstance().setActive(true)
         synth.stopSpeaking(at: .immediate)
         let u = AVSpeechUtterance(string: phrase)
-        u.rate = AVSpeechUtteranceDefaultSpeechRate * 0.9
-        u.voice = AVSpeechSynthesisVoice(language: "en-US")
-        lastSpoken = phrase
+        u.rate = AVSpeechUtteranceDefaultSpeechRate * (slowly ? 0.6 : 0.9)
+        u.voice = AVSpeechSynthesisVoice(language: language.tag)
         synth.speak(u)
     }
 

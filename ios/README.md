@@ -17,6 +17,8 @@ The badge on every answer ("On this device" / "Cloud") comes from Firebase's own
 
 **My words** stay on the device. A prompt that contains them always runs device-only. Saved words are also removed from any text that can reach the cloud: from the description, and from the list of rejected guesses. See `guessPrompt` and `escalationPrompt` in `WordbridgeCore`, which are tested.
 
+Saved words, their descriptions, practice and Emergency ID live in one file, `Application Support/private.json`, which is left out of iCloud and computer backups. Data saved by an earlier version moves there on first launch.
+
 Sound is never sent anywhere. Speech input uses `SpeechAnalyzer` + `SpeechTranscriber`, which run on the device. Nothing is spoken until the person taps **Say it out loud**.
 
 ### Why Firebase SDK 12.19.3, not 13.x
@@ -49,9 +51,20 @@ Tests for the pure logic (prompt, parser, routing, privacy, safety, My words):
 cd ios/WordbridgeCore && swift test
 ```
 
+## Before the App Store
+
+Ready in the project: privacy manifest, export-compliance answer, app category, privacy policy and report links in Settings, App Attest in Release, no test code in Release.
+
+Only the account owner can do these:
+
+1. Join the paid Apple Developer Program and turn on App Attest for `dev.wordbridge.app`.
+2. Register App Attest for the app in Firebase App Check, then test Cloud Help on a real device.
+3. Deploy the website so https://wordbridge-hybrid-cxeg.web.app/privacy.html exists, and enter that address in App Store Connect.
+4. Fill in App Privacy, age rating and screenshots, then run a TestFlight build on an iPhone.
+
 ## Benchmark
 
-Settings → Benchmark runs the published 40-cue set (`eval/cues-v1.json`, bundled) through the app's own Firebase client and App Check, on-device, in the cloud, hybrid, or **device then Cloud Help on a miss** (the app's own None-of-these loop). For automated runs, launch with `-wbEval deviceOnly|cloudOnly|hybrid|escalate`. Each run writes `Documents/eval-<route>-<time>.json`.
+Settings → Benchmark (Debug builds only) runs the published 40-cue set (`eval/cues-v1.json`, bundled) through the app's own Firebase client and App Check, on-device, in the cloud, hybrid, or **device then Cloud Help on a miss** (the app's own None-of-these loop). For automated runs, launch with `-wbEval deviceOnly|cloudOnly|hybrid|escalate`. Each run writes `Documents/eval-<route>-<time>.json`.
 
 With Cloud Help set to **Never**, only the on-device run is available: the other buttons are disabled, and `-wbEval cloudOnly|hybrid|escalate` does nothing (`benchmarkAllowed` in `WordbridgeCore`, tested).
 
@@ -76,6 +89,7 @@ Debug build with the App Check debug token (steps 1–4 above). Results vary bet
 |---|---|
 | Simulator, Debug, App Check debug provider | Flows above checked in the iPhone Simulator. iPad Simulator: layout checked in landscape and dark mode |
 | Physical iPad (10th gen, no Apple Intelligence), Debug, debug provider | Installs and runs. With no on-device model, Find opens the send sheet and nothing is sent before consent |
+| Messages, sentences, practice, clues, pictures and pain check, Talk with me, communication card, therapist summary, backups, My words, Emergency ID | Checked in the iPhone Simulator (on device, plus a few live Cloud Help requests), in light, dark and large text. Home and guesses also checked at iPad width. Share sheet and VoiceOver not checked |
 | Release code path | Compiles unsigned. It selects only `AppAttestProvider`, with no debug provider or debug log lines |
 | Signed Release, App Attest at runtime, archive, TestFlight | **Not verified.** The team is a free Personal Team, whose profile doesn't include App Attest. Distribution needs a paid Apple Developer Program team |
 
@@ -85,7 +99,7 @@ Debug build with the App Check debug token (steps 1–4 above). Results vary bet
 ios/
   WordbridgeCore/   pure logic + XCTest (mirrors web/src/*.ts)
   Wordbridge/       app: WordbridgeApp (Firebase + App Check), AIService (Firebase AI Logic),
-                    AppModel (lookup flow), Speech (SpeechAnalyzer, TTS), Views, EvalView
+                    AppModel (lookup and message flow, saved words), Tools (messages, practice), Aids (pictures, talk, card, backups), Speech (SpeechAnalyzer, TTS), Views, EvalView
 ```
 
 Debug builds also accept `-wbCue "text"`, which prefills the description, and print `WBROUTE` lines (the route and the Firebase `modelVersion`) for test evidence. They also print `WBPROMPT` lines, the prompt text of cloud-capable calls; Release builds never print it.

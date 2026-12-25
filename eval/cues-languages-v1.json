@@ -1,0 +1,826 @@
+{
+ "about": "40 synthetic English cues (cues-v1.json) machine-translated by Adaption Expand on 2026-12-24. Its result page shows 100 of the 240 rows; these are the translated ones among them. Not written or checked by native speakers, and not from people with aphasia.",
+ "left_out": [
+  [
+   "es",
+   "periódico",
+   "the translated cue already says the answer"
+  ],
+  [
+   "zh-Hans",
+   "牙膏",
+   "the translated cue already says the answer"
+  ],
+  [
+   "hi",
+   "रोटी",
+   "the translated cue already says the answer"
+  ],
+  [
+   "zh-Hans",
+   "报纸",
+   "the translated cue already says the answer"
+  ],
+  [
+   "ja",
+   "孤独",
+   "the cue was not translated"
+  ]
+ ],
+ "cues": [
+  {
+   "id": 5,
+   "lang": "hi",
+   "cue": "सफ़ेद गोलियाँ... सिरदर्द और बुखार के लिए",
+   "accept": [
+    "गोली",
+    "गोलियां",
+    "गोलियाँ",
+    "टैबलेट",
+    "पैरासिटामोल",
+    "क्रोसिन",
+    "दवा",
+    "दवाई",
+    "एस्पिरिन",
+    "डोलो",
+    "पेरासिटामोल"
+   ]
+  },
+  {
+   "id": 15,
+   "lang": "es",
+   "cue": "el ave grande... en bodas, no, el ave que baila, plumas azules",
+   "accept": [
+    "pavo real",
+    "pavorreal"
+   ]
+  },
+  {
+   "id": 12,
+   "lang": "hi",
+   "cue": "आप इससे लिखते हैं... यह कलम नहीं है, आप इसे मिटा सकते हैं",
+   "accept": [
+    "पेंसिल"
+   ]
+  },
+  {
+   "id": 21,
+   "lang": "ar",
+   "cue": "إنه يقيك من المطر، وتفتحه فوق رأسك",
+   "accept": [
+    "مظلة",
+    "شمسية"
+   ]
+  },
+  {
+   "id": 6,
+   "lang": "zh",
+   "cue": "三个轮子……黄色和绿色，出租车，你坐它去市场",
+   "accept": [
+    "自动人力车",
+    "三轮车",
+    "嘟嘟车",
+    "突突车",
+    "三轮",
+    "电动三轮车"
+   ]
+  },
+  {
+   "id": 10,
+   "lang": "ja",
+   "cue": "テレビ用のもの、ボタンがあって、チャンネルを変えるもの",
+   "accept": [
+    "リモコン"
+   ]
+  },
+  {
+   "id": 9,
+   "lang": "ja",
+   "cue": "腕の真ん中で曲がる部分",
+   "accept": [
+    "肘",
+    "ひじ",
+    "ヒジ"
+   ]
+  },
+  {
+   "id": 24,
+   "lang": "es",
+   "cue": "lo pones en la cerradura... no, la del ordenador, escribes",
+   "accept": [
+    "teclado"
+   ]
+  },
+  {
+   "id": 4,
+   "lang": "hi",
+   "cue": "मेरी बेटी का पति",
+   "accept": [
+    "दामाद",
+    "जमाई"
+   ]
+  },
+  {
+   "id": 27,
+   "lang": "hi",
+   "cue": "हरा... गर्म... करी में, छोटा, जिससे खांसी आती है",
+   "accept": [
+    "मिर्च",
+    "मिर्ची",
+    "हरी मिर्च"
+   ]
+  },
+  {
+   "id": 11,
+   "lang": "es",
+   "cue": "mide la fiebre, bajo la lengua",
+   "accept": [
+    "termómetro"
+   ]
+  },
+  {
+   "id": 2,
+   "lang": "es",
+   "cue": "el lugar... al que vas cuando estás enfermo, médicos, camas",
+   "accept": [
+    "hospital",
+    "clínica"
+   ]
+  },
+  {
+   "id": 39,
+   "lang": "zh",
+   "cue": "猫……不，不是猫，是那个会叫的",
+   "accept": [
+    "狗",
+    "小狗"
+   ]
+  },
+  {
+   "id": 40,
+   "lang": "es",
+   "cue": "el reloj... quiero decir, el que te despierta, suena",
+   "accept": [
+    "alarma",
+    "despertador",
+    "reloj despertador"
+   ]
+  },
+  {
+   "id": 25,
+   "lang": "hi",
+   "cue": "गर्म पेय... चाय नहीं, भूरा, कड़वा, सुबह में",
+   "accept": [
+    "कॉफ़ी",
+    "कॉफी"
+   ]
+  },
+  {
+   "id": 28,
+   "lang": "es",
+   "cue": "la cosa redonda del coche, de goma, se desinfla",
+   "accept": [
+    "neumático",
+    "llanta",
+    "rueda",
+    "goma",
+    "cubierta"
+   ]
+  },
+  {
+   "id": 29,
+   "lang": "ja",
+   "cue": "私の…私の…老人、父の父",
+   "accept": [
+    "祖父",
+    "おじいさん",
+    "おじいちゃん",
+    "じいちゃん",
+    "お祖父"
+   ]
+  },
+  {
+   "id": 36,
+   "lang": "ja",
+   "cue": "あなたは夜、目を閉じて、ベッドの中でそれをする",
+   "accept": [
+    "睡眠",
+    "寝る",
+    "眠る",
+    "ねる",
+    "ねむる",
+    "眠り",
+    "寝"
+   ]
+  },
+  {
+   "id": 18,
+   "lang": "hi",
+   "cue": "बैंक की दीवार पर लगा वह उपकरण जिससे आप कार्ड का उपयोग करके नकद निकाल सकते हैं",
+   "accept": [
+    "एटीएम",
+    "ATM"
+   ]
+  },
+  {
+   "id": 24,
+   "lang": "ja",
+   "cue": "それを鍵穴に入れます…いいえ、コンピューターにある方です、入力します",
+   "accept": [
+    "キーボード"
+   ]
+  },
+  {
+   "id": 32,
+   "lang": "ar",
+   "cue": "طبيب... إبرة... ذراع... حماية... ألم بسيط",
+   "accept": [
+    "حقن",
+    "حقنة",
+    "إبرة",
+    "تطعيم",
+    "لقاح"
+   ]
+  },
+  {
+   "id": 17,
+   "lang": "hi",
+   "cue": "दवाओं की दुकान",
+   "accept": [
+    "फार्मेसी",
+    "मेडिकल",
+    "मेडिकल स्टोर",
+    "केमिस्ट",
+    "दवाखाना",
+    "दवाखाने",
+    "फार्मसी",
+    "फार्मेसी"
+   ]
+  },
+  {
+   "id": 15,
+   "lang": "ja",
+   "cue": "あの大きな鳥…結婚式にいる鳥ではなく、踊る鳥のことです。青い羽をしています。",
+   "accept": [
+    "クジャク",
+    "孔雀",
+    "くじゃく"
+   ]
+  },
+  {
+   "id": 19,
+   "lang": "ar",
+   "cue": "إنه يضيء الغرفة، تقوم بتركيبه في السقف، زجاج",
+   "accept": [
+    "مصباح",
+    "لمبة",
+    "مصباح كهربائي",
+    "ضوء"
+   ]
+  },
+  {
+   "id": 33,
+   "lang": "ar",
+   "cue": "سماء... ضجيج... دوي... بعد الوميض",
+   "accept": [
+    "رعد",
+    "برق",
+    "عاصفة",
+    "عاصفة رعدية"
+   ]
+  },
+  {
+   "id": 6,
+   "lang": "es",
+   "cue": "tres ruedas... amarillo y verde, taxi, lo llevas al mercado",
+   "accept": [
+    "autorickshaw",
+    "rickshaw",
+    "tuk-tuk",
+    "tuktuk",
+    "tuk tuk",
+    "mototaxi",
+    "auto-rickshaw",
+    "auto rickshaw"
+   ]
+  },
+  {
+   "id": 13,
+   "lang": "ar",
+   "cue": "الشيء المستدير... خبز مسطح، تُعده على الطawa",
+   "accept": [
+    "رغيف خبز",
+    "خبز",
+    "رغيف",
+    "شباتي",
+    "روتي",
+    "تشاباتي",
+    "جباتي",
+    "شاباتي",
+    "باراتا"
+   ]
+  },
+  {
+   "id": 20,
+   "lang": "ja",
+   "cue": "それでお湯を沸かして紅茶を入れます、電気式、注ぎ口があります",
+   "accept": [
+    "電気ケトル",
+    "ケトル",
+    "やかん",
+    "ポット"
+   ]
+  },
+  {
+   "id": 20,
+   "lang": "es",
+   "cue": "hierves agua para té en él, eléctrico, tiene un pico vertedor",
+   "accept": [
+    "tetera",
+    "tetera eléctrica",
+    "hervidor",
+    "pava",
+    "pava eléctrica"
+   ]
+  },
+  {
+   "id": 20,
+   "lang": "hi",
+   "cue": "आप इसमें चाय के लिए पानी उबालते हैं, बिजली से चलने वाला, इसमें एक नोक होती है",
+   "accept": [
+    "केतली",
+    "इलेक्ट्रिक केतली",
+    "केटल"
+   ]
+  },
+  {
+   "id": 39,
+   "lang": "ar",
+   "cue": "القطّة... لا، ليس القطّة، الذي ينبح",
+   "accept": [
+    "كلب",
+    "جرو"
+   ]
+  },
+  {
+   "id": 37,
+   "lang": "es",
+   "cue": "la sensación... cuando estás solo, los extrañas, están lejos",
+   "accept": [
+    "solitario",
+    "soledad",
+    "solo",
+    "sola",
+    "nostalgia",
+    "añoranza",
+    "tristeza",
+    "triste",
+    "extrañar"
+   ]
+  },
+  {
+   "id": 33,
+   "lang": "zh",
+   "cue": "天空……巨响……闪电之后的轰鸣",
+   "accept": [
+    "雷声",
+    "打雷",
+    "雷",
+    "闪电",
+    "暴风雨"
+   ]
+  },
+  {
+   "id": 22,
+   "lang": "ar",
+   "cue": "الشيء... الموجود على الحائط، يُريك... وجهك",
+   "accept": [
+    "مرآة",
+    "مراية"
+   ]
+  },
+  {
+   "id": 40,
+   "lang": "zh",
+   "cue": "那个钟……我是说，那个叫醒你的钟，它响了",
+   "accept": [
+    "闹钟"
+   ]
+  },
+  {
+   "id": 35,
+   "lang": "hi",
+   "cue": "कपड़े... पानी और साबुन... उन्हें साफ करें",
+   "accept": [
+    "धोएं",
+    "धोना",
+    "धुलाई",
+    "कपड़े धोना",
+    "धोओ",
+    "धो",
+    "लॉन्ड्री",
+    "वॉशिंग मशीन"
+   ]
+  },
+  {
+   "id": 18,
+   "lang": "es",
+   "cue": "la cosa en la pared del banco, obtienes efectivo con una tarjeta",
+   "accept": [
+    "cajero automático",
+    "cajero"
+   ]
+  },
+  {
+   "id": 33,
+   "lang": "hi",
+   "cue": "आसमान... जोरदार... धमाका... चमक के बाद",
+   "accept": [
+    "गड़गड़ाहट",
+    "बिजली",
+    "गरज",
+    "बादल गरजना",
+    "बादलों की गड़गड़ाहट",
+    "तूफान",
+    "गर्जना",
+    "गरजना"
+   ]
+  },
+  {
+   "id": 13,
+   "lang": "ja",
+   "cue": "丸いもの…平たいパン、タワで作るやつ",
+   "accept": [
+    "ロティ",
+    "チャパティ",
+    "ナン",
+    "フラットブレッド"
+   ]
+  },
+  {
+   "id": 15,
+   "lang": "hi",
+   "cue": "वह बड़ा पक्षी... शादियों में, नहीं, वह पक्षी जो नाचता है, नीले पंख",
+   "accept": [
+    "मोर"
+   ]
+  },
+  {
+   "id": 22,
+   "lang": "es",
+   "cue": "la cosa... en la pared, te muestra... tu rostro",
+   "accept": [
+    "espejo"
+   ]
+  },
+  {
+   "id": 35,
+   "lang": "es",
+   "cue": "la ropa... agua y jabón... hacerlas limpias",
+   "accept": [
+    "lavar",
+    "lavado",
+    "lavadora",
+    "colada",
+    "lavar la ropa"
+   ]
+  },
+  {
+   "id": 21,
+   "lang": "zh",
+   "cue": "它能挡雨，你把它撑在头顶上方",
+   "accept": [
+    "雨伞",
+    "伞"
+   ]
+  },
+  {
+   "id": 6,
+   "lang": "hi",
+   "cue": "तीन पहिए... पीले और हरे रंग के, टैक्सी, आप इसे बाज़ार ले जाते हैं",
+   "accept": [
+    "ऑटो-रिक्शा",
+    "ऑटो",
+    "ऑटो रिक्शा",
+    "रिक्शा",
+    "ऑटोरिक्शा"
+   ]
+  },
+  {
+   "id": 30,
+   "lang": "es",
+   "cue": "eh... agua... caliente... cuerpo... mañana",
+   "accept": [
+    "baño",
+    "ducha",
+    "bañarse",
+    "ducharse",
+    "bañera"
+   ]
+  },
+  {
+   "id": 23,
+   "lang": "es",
+   "cue": "es un animal... no... vuela de noche, cuelga boca abajo",
+   "accept": [
+    "murciélago"
+   ]
+  },
+  {
+   "id": 26,
+   "lang": "zh",
+   "cue": "那个……手里的那个东西，你用它来打电话给别人",
+   "accept": [
+    "手机",
+    "电话"
+   ]
+  },
+  {
+   "id": 38,
+   "lang": "ar",
+   "cue": "المال الذي تدفعه... كل شهر... مقابل المنزل، للمالك",
+   "accept": [
+    "إيجار",
+    "أجار",
+    "أجرة"
+   ]
+  },
+  {
+   "id": 36,
+   "lang": "hi",
+   "cue": "आप इसे रात में, आँखें बंद करके, बिस्तर में करते हैं",
+   "accept": [
+    "नींद",
+    "सोना",
+    "सो",
+    "आराम"
+   ]
+  },
+  {
+   "id": 10,
+   "lang": "hi",
+   "cue": "टीवी के लिए वह चीज़, बटन, आप चैनल बदलते हैं",
+   "accept": [
+    "रिमोट",
+    "रिमोट कंट्रोल"
+   ]
+  },
+  {
+   "id": 32,
+   "lang": "hi",
+   "cue": "डॉक्टर... सुई... बांह... सुरक्षा... छोटा दर्द",
+   "accept": [
+    "इंजेक्शन",
+    "सुई",
+    "टीका",
+    "वैक्सीन",
+    "टीकाकरण"
+   ]
+  },
+  {
+   "id": 11,
+   "lang": "ja",
+   "cue": "それは舌の下で体温を測定します",
+   "accept": [
+    "体温計"
+   ]
+  },
+  {
+   "id": 7,
+   "lang": "ja",
+   "cue": "それで歯を磨くんだ…いや、ペーストの方、チューブの方",
+   "accept": [
+    "歯磨き粉",
+    "歯みがき粉",
+    "はみがき粉",
+    "歯磨き",
+    "ハミガキ"
+   ]
+  },
+  {
+   "id": 4,
+   "lang": "ja",
+   "cue": "娘の夫",
+   "accept": [
+    "義理の息子",
+    "婿",
+    "むこ",
+    "義息",
+    "娘婿"
+   ]
+  },
+  {
+   "id": 19,
+   "lang": "ja",
+   "cue": "それは部屋を明るく照らし、天井にねじ込み、ガラス製です",
+   "accept": [
+    "電球",
+    "照明",
+    "ランプ"
+   ]
+  },
+  {
+   "id": 12,
+   "lang": "es",
+   "cue": "escribes con ello... no es un bolígrafo, puedes borrarlo",
+   "accept": [
+    "lápiz"
+   ]
+  },
+  {
+   "id": 16,
+   "lang": "zh",
+   "cue": "你走路时用的东西，帮助你站立，木头做的",
+   "accept": [
+    "拐杖",
+    "手杖",
+    "拐棍"
+   ]
+  },
+  {
+   "id": 2,
+   "lang": "zh",
+   "cue": "那个地方……你生病时去的地方，有医生，有病床",
+   "accept": [
+    "医院",
+    "诊所"
+   ]
+  },
+  {
+   "id": 29,
+   "lang": "es",
+   "cue": "mi... mi... el anciano, el padre de mi padre",
+   "accept": [
+    "abuelo"
+   ]
+  },
+  {
+   "id": 16,
+   "lang": "ar",
+   "cue": "الشيء الذي تمشي به، يساعدك على الوقوف، خشب",
+   "accept": [
+    "عصا مشي",
+    "عصا",
+    "عكاز",
+    "عكازة",
+    "عصاية"
+   ]
+  },
+  {
+   "id": 35,
+   "lang": "ja",
+   "cue": "服…水と石鹸…それらをきれいにする",
+   "accept": [
+    "洗う",
+    "洗濯",
+    "せんたく"
+   ]
+  },
+  {
+   "id": 24,
+   "lang": "ar",
+   "cue": "أنت تضعه في القفل... لا، ذلك الموجود على الكمبيوتر، أنت تكتب",
+   "accept": [
+    "لوحة المفاتيح",
+    "لوحة مفاتيح",
+    "كيبورد"
+   ]
+  },
+  {
+   "id": 3,
+   "lang": "es",
+   "cue": "la cosa que silba... cocina arroz y lentejas rápido, presión",
+   "accept": [
+    "olla a presión",
+    "olla exprés",
+    "olla express",
+    "olla rápida"
+   ]
+  },
+  {
+   "id": 15,
+   "lang": "ar",
+   "cue": "الطائر الكبير... في الأعراس، لا، الطائر الذي يرقص، ريش أزرق",
+   "accept": [
+    "طاووس"
+   ]
+  },
+  {
+   "id": 26,
+   "lang": "ar",
+   "cue": "الـ... الـ شيء الموجود في اليد، الذي تتصل بالناس من خلاله",
+   "accept": [
+    "هاتف",
+    "جوال",
+    "موبايل",
+    "محمول",
+    "تليفون",
+    "تلفون"
+   ]
+  },
+  {
+   "id": 8,
+   "lang": "es",
+   "cue": "el hombre que arregla tuberías, fuga de agua",
+   "accept": [
+    "fontanero",
+    "plomero",
+    "gasfitero",
+    "gásfiter"
+   ]
+  },
+  {
+   "id": 10,
+   "lang": "ar",
+   "cue": "الشيء الخاص بالتلفاز، به أزرار، تقوم بتغيير القناة",
+   "accept": [
+    "جهاز التحكم عن بُعد",
+    "ريموت",
+    "ريموت كنترول",
+    "جهاز التحكم",
+    "جهاز تحكم",
+    "جهاز التحكم عن بعد"
+   ]
+  },
+  {
+   "id": 5,
+   "lang": "ar",
+   "cue": "الأقراص البيضاء... للصداع والحمى",
+   "accept": [
+    "قرص",
+    "أقراص",
+    "بنادول",
+    "باراسيتامول",
+    "أسبرين",
+    "مسكن",
+    "حبوب",
+    "حبة",
+    "دواء"
+   ]
+  },
+  {
+   "id": 16,
+   "lang": "hi",
+   "cue": "वह चीज़ जिससे आप चलते हैं, खड़े होने में मदद करती है, लकड़ी की बनी होती है",
+   "accept": [
+    "चलने की छड़ी",
+    "छड़ी",
+    "लाठी",
+    "बैसाखी",
+    "डंडा"
+   ]
+  },
+  {
+   "id": 10,
+   "lang": "es",
+   "cue": "la cosa para el televisor, botones, cambias el canal",
+   "accept": [
+    "control remoto",
+    "mando",
+    "mando a distancia",
+    "control"
+   ]
+  },
+  {
+   "id": 4,
+   "lang": "ar",
+   "cue": "زوج ابنتي",
+   "accept": [
+    "صهر",
+    "نسيب",
+    "زوج ابنتي",
+    "زوج البنت",
+    "زوج الابنة"
+   ]
+  },
+  {
+   "id": 25,
+   "lang": "es",
+   "cue": "la bebida caliente... no té, marrón, amarga, por la mañana",
+   "accept": [
+    "café"
+   ]
+  },
+  {
+   "id": 22,
+   "lang": "hi",
+   "cue": "वह चीज़... दीवार पर, वह आपको दिखाती है... आपका चेहरा",
+   "accept": [
+    "दर्पण",
+    "आईना",
+    "शीशा",
+    "आइना"
+   ]
+  },
+  {
+   "id": 17,
+   "lang": "es",
+   "cue": "la tienda de medicamentos",
+   "accept": [
+    "farmacia",
+    "botica",
+    "droguería"
+   ]
+  }
+ ]
+}

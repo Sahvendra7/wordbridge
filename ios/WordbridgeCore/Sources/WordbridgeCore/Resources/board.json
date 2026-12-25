@@ -1,0 +1,44 @@
+[
+  {"id":"core","label":"Core needs","icon":"grid","tiles":[
+    {"id":"water","icon":"drop","label":"Water","spoken":"I would like some water, please.","cue":"water"},
+    {"id":"bathroom","icon":"bathroom","label":"Bathroom","spoken":"I need to use the bathroom.","cue":"bathroom"},
+    {"id":"pain","icon":"pain","urgent":true,"label":"I'm in pain","spoken":"I am in pain right now.","cue":"pain"},
+    {"id":"help","icon":"alert","urgent":true,"label":"Need help","spoken":"Please help me.","cue":"help"},
+    {"id":"wait","icon":"hand","label":"Wait a moment","spoken":"Please wait a moment, I am thinking.","cue":"wait"},
+    {"id":"family","icon":"phone","urgent":true,"label":"Call family","spoken":"Please call my family or emergency contact.","cue":"call family"},
+    {"id":"tired","icon":"moon","label":"Tired","spoken":"I am tired and need to rest.","cue":"tired"},
+    {"id":"understand","icon":"helpCircle","label":"Say again slowly","spoken":"Please say that again more slowly.","cue":"repeat slowly"}
+  ]},
+  {"id":"hospital","label":"Doctor and clinic","icon":"hospital","tiles":[
+    {"id":"doctor","icon":"stethoscope","label":"See doctor","spoken":"I need to speak with the doctor.","cue":"doctor"},
+    {"id":"dizzy","icon":"dizzy","urgent":true,"label":"Dizzy","spoken":"I feel dizzy or lightheaded.","cue":"dizzy"},
+    {"id":"breathe","icon":"wind","urgent":true,"label":"Hard to breathe","spoken":"It is hard for me to breathe.","cue":"breathing"},
+    {"id":"cold-hot","icon":"thermometer","label":"Too hot / cold","spoken":"I feel too hot or too cold.","cue":"temperature"},
+    {"id":"write-it","icon":"pencil","label":"Write it down","spoken":"Please write that down for me in short points.","cue":"write down"},
+    {"id":"report","icon":"fileText","label":"Test results","spoken":"I have a question about my test results.","cue":"test results"}
+  ]},
+  {"id":"pharmacy","label":"Pharmacy","icon":"pill","tiles":[
+    {"id":"refill","icon":"pill","label":"Medicine refill","spoken":"I need to pick up or refill my prescription.","cue":"prescription refill"},
+    {"id":"how-take","icon":"clock","label":"When to take?","spoken":"Can you write down when and how to take this medicine?","cue":"dosage schedule"},
+    {"id":"side-effect","icon":"alert","urgent":true,"label":"Side effect","spoken":"I think this medicine is giving me a side effect.","cue":"side effect"},
+    {"id":"allergy","icon":"ban","urgent":true,"label":"Allergy check","spoken":"Please check my allergies before giving me this medicine.","cue":"allergy"},
+    {"id":"cost","icon":"price","label":"How much?","spoken":"How much does this cost?","cue":"price"},
+    {"id":"receipt","icon":"receipt","label":"Receipt","spoken":"May I have a printed receipt, please?","cue":"receipt"}
+  ]},
+  {"id":"home","label":"Home and food","icon":"home","tiles":[
+    {"id":"hungry","icon":"utensils","label":"Hungry","spoken":"I am hungry.","cue":"food"},
+    {"id":"tea-coffee","icon":"coffee","label":"Tea / Coffee","spoken":"I would like tea or coffee, please.","cue":"tea coffee"},
+    {"id":"glasses","icon":"glasses","label":"My glasses","spoken":"Could you pass me my glasses?","cue":"glasses"},
+    {"id":"phone","icon":"smartphone","label":"My phone","spoken":"Could you pass me my phone or charger?","cue":"phone"},
+    {"id":"tv-quiet","icon":"volumeOff","label":"Too loud","spoken":"It is a little too loud in here. Could we lower the sound?","cue":"quiet"},
+    {"id":"outside","icon":"sun","label":"Go outside","spoken":"I would like to go outside for a bit.","cue":"walk outside"}
+  ]},
+  {"id":"out","label":"Out and about","icon":"mapPin","tiles":[
+    {"id":"pay","icon":"pay","label":"Ready to pay","spoken":"I am ready to pay, please.","cue":"pay"},
+    {"id":"directions","icon":"mapPin","label":"Where is…","spoken":"Can you point me in the right direction?","cue":"directions"},
+    {"id":"ride","icon":"car","label":"Need a ride","spoken":"I need help getting a taxi or ride home.","cue":"ride home"},
+    {"id":"menu","icon":"menu","label":"Point to menu","spoken":"I have aphasia. I will point to what I want.","cue":"order"},
+    {"id":"thanks","icon":"heart","label":"Thank you","spoken":"Thank you for your patience.","cue":"thank you"},
+    {"id":"excuse","icon":"hand","label":"Excuse me","spoken":"Excuse me, could you help me for a moment?","cue":"excuse me"}
+  ]}
+]

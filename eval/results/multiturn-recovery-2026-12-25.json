@@ -1,0 +1,1204 @@
+{
+ "date": "2026-12-25",
+ "cues": "eval/cues-recovery-v1.json",
+ "note": "Second tries on cues each model missed in languages-models-2026-12-25.json. The new words were written by deepseek-v4.1-flash-1017, which was told the target word. Synthetic, not checked by native speakers or people with aphasia. Very small samples.",
+ "models": {
+  "gemini-3.5-flash-lite": {
+   "missedFirst": 11,
+   "foundAfterNotIt": 3,
+   "foundAfterNewWords": 7,
+   "rows": [
+    {
+     "id": 6,
+     "lang": "ar",
+     "version": "localized, not it",
+     "cue": "تلات عجلات... أصفر وأخضر، تاكسي، بتاخده للسوق",
+     "guesses": [
+      "توك توك",
+      "توكتوك",
+      "عربية",
+      "مشوار",
+      "سوق"
+     ],
+     "found": true
+    },
+    {
+     "id": 6,
+     "lang": "ar",
+     "version": "localized, new words",
+     "cue": "تلات عجلات... أصفر وأخضر، تاكسي، بتاخده للسوق … لأ... مش زي الميكروباص، ده بيدخل الشوارع الضيقة",
+     "guesses": [
+      "توك توك",
+      "عجلة",
+      "دراجة",
+      "موتوسيكل",
+      "باص"
+     ],
+     "found": true
+    },
+    {
+     "id": 30,
+     "lang": "es",
+     "version": "localized, not it",
+     "cue": "eh... agua... caliente... cuerpo... mañana",
+     "guesses": [
+      "jacuzzi",
+      "steam room",
+      "sauna",
+      "thermal bath",
+      "turkish bath"
+     ],
+     "found": false
+    },
+    {
+     "id": 30,
+     "lang": "es",
+     "version": "localized, new words",
+     "cue": "eh... agua... caliente... cuerpo... mañana … eh... no, es dentro de una tina",
+     "guesses": [
+      "jacuzzi",
+      "sauna",
+      "spa",
+      "vapor",
+      "hidromasaje"
+     ],
+     "found": false
+    },
+    {
+     "id": 11,
+     "lang": "hi",
+     "version": "localized, not it",
+     "cue": "यह बुखार नापता है, जीभ के नीचे",
+     "guesses": [
+      "पारद",
+      "डिजीटल",
+      "शीशा",
+      "मर्करी",
+      "कांच"
+     ],
+     "found": false
+    },
+    {
+     "id": 11,
+     "lang": "hi",
+     "version": "localized, new words",
+     "cue": "यह बुखार नापता है, जीभ के नीचे … इसे बगल में भी रखते हैं… पर्दे पर आंकड़ा दिखता है",
+     "guesses": [
+      "तापमान",
+      "डिजिटल",
+      "पारा",
+      "तापमापी",
+      "रीडिंग"
+     ],
+     "found": false
+    },
+    {
+     "id": 24,
+     "lang": "hi",
+     "version": "localized, not it",
+     "cue": "आप इसे ताले में डालते हैं... नहीं, वह जो कंप्यूटर पर है, आप टाइप करते हैं",
+     "guesses": [
+      "कुंजीपटल",
+      "कर्सर",
+      "पासवर्ड दर्ज करें",
+      "अंगूठा छाप",
+      "कुंजी"
+     ],
+     "found": false
+    },
+    {
+     "id": 24,
+     "lang": "hi",
+     "version": "localized, new words",
+     "cue": "आप इसे ताले में डालते हैं... नहीं, वह जो कंप्यूटर पर है, आप टाइप करते हैं … इस पर अक्षरों के बटन हैं… स्क्रीन के सामने रखा जाता है",
+     "guesses": [
+      "कीबोर्ड",
+      "माउस",
+      "मॉनिटर",
+      "अल्फाबेट",
+      "बटन"
+     ],
+     "found": true
+    },
+    {
+     "id": 24,
+     "lang": "ja",
+     "version": "localized, not it",
+     "cue": "それを錠前に入れるんだ…いや、コンピューターの方だよ、入力するやつ。",
+     "guesses": [
+      "鍵",
+      "暗証",
+      "番号",
+      "登録",
+      "登録名"
+     ],
+     "found": false
+    },
+    {
+     "id": 24,
+     "lang": "ja",
+     "version": "localized, new words",
+     "cue": "それを錠前に入れるんだ…いや、コンピューターの方だよ、入力するやつ。 … えっと、机の上に置いて…文字を打つためのやつ。",
+     "guesses": [
+      "キーボード",
+      "文字入力",
+      "パスコード",
+      "id",
+      "キー"
+     ],
+     "found": true
+    },
+    {
+     "id": 30,
+     "lang": "es",
+     "version": "translated, not it",
+     "cue": "eh... agua... caliente... cuerpo... mañana",
+     "guesses": [
+      "sweating",
+      "sunbathing",
+      "sauna",
+      "hot spring",
+      "warm bath"
+     ],
+     "found": false
+    },
+    {
+     "id": 30,
+     "lang": "es",
+     "version": "translated, new words",
+     "cue": "eh... agua... caliente... cuerpo... mañana … este... no se toma, uno se mete",
+     "guesses": [
+      "jacuzzi",
+      "sauna",
+      "hot spring",
+      "spa",
+      "steam room"
+     ],
+     "found": false
+    },
+    {
+     "id": 14,
+     "lang": "hi",
+     "version": "translated, not it",
+     "cue": "आप इससे रक्तचाप की जांच करते हैं, यह आपकी बांह को दबाता है",
+     "guesses": [
+      "ब्लड प्रेशर वाला पट्टा",
+      "हाथ कसने वाला",
+      "पंप",
+      "मीटर",
+      "गोलाकार घेरा"
+     ],
+     "found": false
+    },
+    {
+     "id": 14,
+     "lang": "hi",
+     "version": "translated, new words",
+     "cue": "आप इससे रक्तचाप की जांच करते हैं, यह आपकी बांह को दबाता है … पर्दे पर ऊपर-नीचे के अंक दिखते हैं… नली से जुड़ा होता है",
+     "guesses": [
+      "बीपी इंस्ट्रूमेंट",
+      "बीपी मशीन",
+      "रक्तचाप यंत्र",
+      "मोनिटर",
+      "डायल"
+     ],
+     "found": true
+    },
+    {
+     "id": 24,
+     "lang": "hi",
+     "version": "translated, not it",
+     "cue": "आप इसे ताले में डालते हैं... नहीं, वह जो कंप्यूटर पर है, आप टाइप करते हैं",
+     "guesses": [
+      "लॉगिन",
+      "अकाउंट",
+      "आईडी",
+      "स्पेसबार",
+      "एंटर"
+     ],
+     "found": false
+    },
+    {
+     "id": 24,
+     "lang": "hi",
+     "version": "translated, new words",
+     "cue": "आप इसे ताले में डालते हैं... नहीं, वह जो कंप्यूटर पर है, आप टाइप करते हैं … बटन दबाने पर अक्षर स्क्रीन पर बनते हैं… मेज़ पर रहता है",
+     "guesses": [
+      "कीबोर्ड",
+      "अक्षर",
+      "बटन",
+      "स्क्रीन",
+      "माउस"
+     ],
+     "found": true
+    },
+    {
+     "id": 27,
+     "lang": "hi",
+     "version": "translated, not it",
+     "cue": "हरा... गर्म... करी में, छोटा, जिससे खांसी आती है",
+     "guesses": [
+      "red chili",
+      "red chili pepper",
+      "dry red chili",
+      "chili powder",
+      "cayenne pepper"
+     ],
+     "found": false
+    },
+    {
+     "id": 27,
+     "lang": "hi",
+     "version": "translated, new words",
+     "cue": "हरा... गर्म... करी में, छोटा, जिससे खांसी आती है … इसे सुखाकर पाउडर भी बनाते हैं… बहुत तीखा होता है",
+     "guesses": [
+      "लाल मिर्च",
+      "सूखी मिर्च",
+      "काली मिर्च",
+      "लाल मिर्च पाउडर",
+      "चिल्ली फ्लेक्स"
+     ],
+     "found": true
+    },
+    {
+     "id": 24,
+     "lang": "ja",
+     "version": "translated, not it",
+     "cue": "それを鍵穴に入れます…いいえ、コンピューターにある方です、入力します",
+     "guesses": [
+      "キー",
+      "文字",
+      "暗証番号",
+      "スペースキー",
+      "キーボード"
+     ],
+     "found": true
+    },
+    {
+     "id": 24,
+     "lang": "ja",
+     "version": "translated, new words",
+     "cue": "それを鍵穴に入れます…いいえ、コンピューターにある方です、入力します … えっと、指で押すと画面に字が出る…",
+     "guesses": [
+      "スペースキー",
+      "バックスペース",
+      "シフトキー",
+      "リターンキー",
+      "文字キー"
+     ],
+     "found": false
+    },
+    {
+     "id": 24,
+     "lang": "zh",
+     "version": "translated, not it",
+     "cue": "你把它放进锁里……不，是电脑上的那个，你打字的那个",
+     "guesses": [
+      "钥匙",
+      "键盘",
+      "鼠标",
+      "屏幕",
+      "光标"
+     ],
+     "found": true
+    },
+    {
+     "id": 24,
+     "lang": "zh",
+     "version": "translated, new words",
+     "cue": "你把它放进锁里……不，是电脑上的那个，你打字的那个 … 不是回车……上面有小方块",
+     "guesses": [
+      "空格键",
+      "键盘",
+      "大写锁定",
+      "退格键",
+      "键盘锁"
+     ],
+     "found": true
+    }
+   ]
+  },
+  "gemma-4-31b-it": {
+   "missedFirst": 14,
+   "foundAfterNotIt": 5,
+   "foundAfterNewWords": 11,
+   "rows": [
+    {
+     "id": 7,
+     "lang": "ar",
+     "version": "localized, not it",
+     "cue": "بتفرش أسنانك بيه... لأ، المعجون، الأنبوبة",
+     "guesses": [
+      "معجون أسنان",
+      "عصارة",
+      "أنبوبة المعجون",
+      "كريم الأسنان",
+      "الفرشاة والمعجون"
+     ],
+     "found": true
+    },
+    {
+     "id": 7,
+     "lang": "ar",
+     "version": "localized, new words",
+     "cue": "بتفرش أسنانك بيه... لأ، المعجون، الأنبوبة … لأ... مش الفرشة، ده اللي بيتحط عليها وبيعمل رغوة",
+     "guesses": [
+      "معجون أسنان",
+      "كريم أسنان",
+      "طقم أسنان",
+      "غسول فم",
+      "مضمضة"
+     ],
+     "found": true
+    },
+    {
+     "id": 28,
+     "lang": "ar",
+     "version": "localized, not it",
+     "cue": "الحتة الدايخة اللي في العربية، المطاط، بتفرض",
+     "guesses": [
+      "مساعدين المساعد",
+      "كمرات",
+      "كاوتشات",
+      "جلب",
+      "مساعدات هيدروليك"
+     ],
+     "found": false
+    },
+    {
+     "id": 28,
+     "lang": "ar",
+     "version": "localized, new words",
+     "cue": "الحتة الدايخة اللي في العربية، المطاط، بتفرض … لأ... ده اللي تحت العربية، وبيلمس الأرض على طول",
+     "guesses": [
+      "الكاوتش",
+      "الإطارات",
+      "الكاوتشوك",
+      "الفرشة",
+      "الجنط"
+     ],
+     "found": true
+    },
+    {
+     "id": 17,
+     "lang": "es",
+     "version": "localized, not it",
+     "cue": "la tienda de medicinas",
+     "guesses": [
+      "apothecary",
+      "health shop",
+      "medicine shop",
+      "clinic",
+      "medical center"
+     ],
+     "found": false
+    },
+    {
+     "id": 17,
+     "lang": "es",
+     "version": "localized, new words",
+     "cue": "la tienda de medicinas … este... también venden jarabes y cremas para la piel",
+     "guesses": [
+      "botica",
+      "farmacia",
+      "apoteca",
+      "health store",
+      "drug shop"
+     ],
+     "found": true
+    },
+    {
+     "id": 30,
+     "lang": "es",
+     "version": "localized, not it",
+     "cue": "eh... agua... caliente... cuerpo... mañana",
+     "guesses": [
+      "coffee",
+      "tea",
+      "breakfast",
+      "waking up",
+      "warmup"
+     ],
+     "found": false
+    },
+    {
+     "id": 30,
+     "lang": "es",
+     "version": "localized, new words",
+     "cue": "eh... agua... caliente... cuerpo... mañana … eh... no es de pie, es sentado en una tina",
+     "guesses": [
+      "bubble bath",
+      "soaking",
+      "bathtub",
+      "bathing",
+      "warm water"
+     ],
+     "found": false
+    },
+    {
+     "id": 32,
+     "lang": "es",
+     "version": "localized, not it",
+     "cue": "doctor... aguja... brazo... proteger... dolorcito",
+     "guesses": [
+      "blood draw",
+      "iv",
+      "arm sling",
+      "local anesthetic",
+      "numbing cream"
+     ],
+     "found": false
+    },
+    {
+     "id": 32,
+     "lang": "es",
+     "version": "localized, new words",
+     "cue": "doctor... aguja... brazo... proteger... dolorcito … eh... va en el músculo, no en una vena",
+     "guesses": [
+      "vaccination",
+      "inoculation",
+      "needle",
+      "medical shot",
+      "syringe"
+     ],
+     "found": false
+    },
+    {
+     "id": 5,
+     "lang": "hi",
+     "version": "localized, not it",
+     "cue": "सफ़ेद गोलियाँ... सिरदर्द और बुखार के लिए",
+     "guesses": [
+      "डिस्प्रिन",
+      "एस्पिरिन",
+      "दवा",
+      "गोली",
+      "पेनकिलर"
+     ],
+     "found": true
+    },
+    {
+     "id": 5,
+     "lang": "hi",
+     "version": "localized, new words",
+     "cue": "सफ़ेद गोलियाँ... सिरदर्द और बुखार के लिए … इसे पानी के साथ निगलते हैं… डिब्बे में रहती है",
+     "guesses": [
+      "दवाइयाँ",
+      "कैप्सूल",
+      "गोली",
+      "पिल्स",
+      "मेडिसिन"
+     ],
+     "found": true
+    },
+    {
+     "id": 17,
+     "lang": "hi",
+     "version": "localized, not it",
+     "cue": "दवाई की दुकान",
+     "guesses": [
+      "apothecary",
+      "medication shop",
+      "health store",
+      "clinic",
+      "medicine shop"
+     ],
+     "found": false
+    },
+    {
+     "id": 17,
+     "lang": "hi",
+     "version": "localized, new words",
+     "cue": "दवाई की दुकान … वहाँ शेल्फ़ों में दवाओं के डिब्बे रहते हैं… पर्चा दिखाना पड़ता है",
+     "guesses": [
+      "medical shop",
+      "clinic",
+      "apothecary",
+      "medicine center",
+      "health store"
+     ],
+     "found": false
+    },
+    {
+     "id": 13,
+     "lang": "ja",
+     "version": "localized, not it",
+     "cue": "あの丸くて平たいパン…タワで作るやつ",
+     "guesses": [
+      "クレープ",
+      "ガレット",
+      "イングリッシュマフィン",
+      "ワッフル",
+      "チーズケーキ"
+     ],
+     "found": false
+    },
+    {
+     "id": 13,
+     "lang": "ja",
+     "version": "localized, new words",
+     "cue": "あの丸くて平たいパン…タワで作るやつ … えっと、手でちぎってカレーをすくうんだよ。",
+     "guesses": [
+      "ナン",
+      "ナンのパン",
+      "インドパン",
+      "ロティ",
+      "チャパティ"
+     ],
+     "found": true
+    },
+    {
+     "id": 24,
+     "lang": "ja",
+     "version": "localized, not it",
+     "cue": "それを錠前に入れるんだ…いや、コンピューターの方だよ、入力するやつ。",
+     "guesses": [
+      "usb",
+      "dongle",
+      "adapter",
+      "icカード",
+      "認証デバイス"
+     ],
+     "found": false
+    },
+    {
+     "id": 24,
+     "lang": "ja",
+     "version": "localized, new words",
+     "cue": "それを錠前に入れるんだ…いや、コンピューターの方だよ、入力するやつ。 … えっと、机に置いて指で文字を打つやつ。",
+     "guesses": [
+      "キーボード",
+      "タイピング",
+      "入力装置",
+      "文字入力",
+      "外付けキーボード"
+     ],
+     "found": true
+    },
+    {
+     "id": 7,
+     "lang": "ar",
+     "version": "translated, not it",
+     "cue": "أنت تنظف أسنانك به... لا، المعجون، الأنبوب",
+     "guesses": [
+      "خيط أسنان",
+      "غسول فم",
+      "مسواك",
+      "عصارة",
+      "أنبوبة المعجون"
+     ],
+     "found": true
+    },
+    {
+     "id": 7,
+     "lang": "ar",
+     "version": "translated, new words",
+     "cue": "أنت تنظف أسنانك به... لا، المعجون، الأنبوب … لأ... ده بيتحط على الفرشة، وبيطلع منه رغاوي كتير",
+     "guesses": [
+      "معجون أسنان",
+      "كريم أسنان",
+      "صابون أسنان",
+      "رغوة الأسنان",
+      "مادة التنظيف"
+     ],
+     "found": true
+    },
+    {
+     "id": 13,
+     "lang": "ar",
+     "version": "translated, not it",
+     "cue": "الشيء المستدير... خبز مسطح، تُعده على الطawa",
+     "guesses": [
+      "خبز",
+      "تميس",
+      "قرص",
+      "خبز صاج",
+      "خبز لبناني"
+     ],
+     "found": true
+    },
+    {
+     "id": 13,
+     "lang": "ar",
+     "version": "translated, new words",
+     "cue": "الشيء المستدير... خبز مسطح، تُعده على الطawa … لأ... ده مش حلو، بيتحط في الساندوتشات ومعاه الجبنة",
+     "guesses": [
+      "توست",
+      "خبز لبناني",
+      "عيش بلدي",
+      "خبز فرنسي",
+      "ساندوتش"
+     ],
+     "found": true
+    },
+    {
+     "id": 17,
+     "lang": "es",
+     "version": "translated, not it",
+     "cue": "la tienda de medicamentos",
+     "guesses": [
+      "health center",
+      "clinic",
+      "hospital",
+      "drug shop",
+      "medication store"
+     ],
+     "found": false
+    },
+    {
+     "id": 17,
+     "lang": "es",
+     "version": "translated, new words",
+     "cue": "la tienda de medicamentos … eh... allí dan pastillas con receta, no solo consejos",
+     "guesses": [
+      "farmacia",
+      "botica",
+      "health center",
+      "clinic",
+      "dispensary"
+     ],
+     "found": true
+    },
+    {
+     "id": 7,
+     "lang": "hi",
+     "version": "translated, not it",
+     "cue": "आप इससे अपने दाँत साफ़ करते हैं... नहीं, पेस्ट, ट्यूब",
+     "guesses": [
+      "टूथपेस्ट",
+      "toothpaste",
+      "मंजन",
+      "dental cream",
+      "oral care product"
+     ],
+     "found": true
+    },
+    {
+     "id": 7,
+     "lang": "hi",
+     "version": "translated, new words",
+     "cue": "आप इससे अपने दाँत साफ़ करते हैं... नहीं, पेस्ट, ट्यूब … इससे झाग बनता है… मुँह में ठंडा लगता है",
+     "guesses": [
+      "टूथपेस्ट",
+      "toothpaste",
+      "सफ़ेद पेस्ट",
+      "मंजन",
+      "डेंटल क्रीम"
+     ],
+     "found": true
+    },
+    {
+     "id": 17,
+     "lang": "hi",
+     "version": "translated, not it",
+     "cue": "दवाओं की दुकान",
+     "guesses": [
+      "apothecary",
+      "medicine shop",
+      "clinics",
+      "health store",
+      "med store"
+     ],
+     "found": false
+    },
+    {
+     "id": 17,
+     "lang": "hi",
+     "version": "translated, new words",
+     "cue": "दवाओं की दुकान … वहाँ पर्चे की दवा मिलती है… शेल्फ़ पर डिब्बे सजे होते हैं",
+     "guesses": [
+      "दवाखाना",
+      "मेडिकल शॉप",
+      "अपोथेकेरी",
+      "दवा की दुकान",
+      "केमिस्ट शॉप"
+     ],
+     "found": true
+    }
+   ]
+  },
+  "qwen4-35b-a3b": {
+   "missedFirst": 17,
+   "foundAfterNotIt": 4,
+   "foundAfterNewWords": 10,
+   "rows": [
+    {
+     "id": 3,
+     "lang": "ar",
+     "version": "localized, not it",
+     "cue": "الحاجة اللي تصفر.. بتطبخ الرز والعدس بسرعة، الضغط",
+     "guesses": [
+      "طنجرة الضغط",
+      "حلة الضغط",
+      "وعاء الضغط",
+      "غلاية",
+      "الكوكوت"
+     ],
+     "found": true
+    },
+    {
+     "id": 3,
+     "lang": "ar",
+     "version": "localized, new words",
+     "cue": "الحاجة اللي تصفر.. بتطبخ الرز والعدس بسرعة، الضغط … لأ... اللي بتتقفل كويس، وليها صفارة فوق",
+     "guesses": [
+      "حلة الضغط",
+      "طنجرة الضغط",
+      "طنجرة بخار",
+      "حلة البخار",
+      "غلاية الضغط"
+     ],
+     "found": true
+    },
+    {
+     "id": 4,
+     "lang": "ar",
+     "version": "localized, not it",
+     "cue": "جوز بنتي",
+     "guesses": [
+      "خطيب ابنتي",
+      "حفيد ابنتي",
+      "خطيبي",
+      "حفيدي",
+      "زوج ابنتي"
+     ],
+     "found": true
+    },
+    {
+     "id": 4,
+     "lang": "ar",
+     "version": "localized, new words",
+     "cue": "جوز بنتي … لأ... ده اللي بنتي اتجوزته، وبقى من العيلة",
+     "guesses": [
+      "نسيبي",
+      "الخطيب",
+      "راجل بنتي",
+      "ابن حلال",
+      "خُطّان"
+     ],
+     "found": false
+    },
+    {
+     "id": 6,
+     "lang": "hi",
+     "version": "localized, not it",
+     "cue": "तीन पहिए... पीले और हरे रंग के, टैक्सी, इसे बाज़ार ले जाओ",
+     "guesses": [
+      "tricycle",
+      "cycle rickshaw",
+      "bike taxi",
+      "motor tricycle",
+      "three-wheeler taxi"
+     ],
+     "found": false
+    },
+    {
+     "id": 6,
+     "lang": "hi",
+     "version": "localized, new words",
+     "cue": "तीन पहिए... पीले और हरे रंग के, टैक्सी, इसे बाज़ार ले जाओ … इसमें पीछे बैठते हैं… आगे ड्राइवर बैठता है",
+     "guesses": [
+      "टेम्पो",
+      "टोटो",
+      "टेम्पो ट्रैवलर",
+      "साइकिल रिक्शा",
+      "बाइक टैक्सी"
+     ],
+     "found": true
+    },
+    {
+     "id": 7,
+     "lang": "hi",
+     "version": "localized, not it",
+     "cue": "तुम इससे ब्रश करते हो... नहीं, पेस्ट नहीं, ट्यूब।",
+     "guesses": [
+      "बिजली वाला ब्रश",
+      "नया ब्रश",
+      "सफ़र में ले जाने वाला ब्रश",
+      "बच्चों का ब्रश",
+      "माउथवॉश"
+     ],
+     "found": false
+    },
+    {
+     "id": 7,
+     "lang": "hi",
+     "version": "localized, new words",
+     "cue": "तुम इससे ब्रश करते हो... नहीं, पेस्ट नहीं, ट्यूब। … यह मुँह में झाग बनाता है… ट्यूब से थोड़ा निकालते हैं",
+     "guesses": [
+      "टूथपेस्ट",
+      "मंजन",
+      "दाँत लगाने वाली पेस्ट",
+      "टूथपेस्ट का ट्यूब",
+      "मंजन पाउडर"
+     ],
+     "found": true
+    },
+    {
+     "id": 24,
+     "lang": "hi",
+     "version": "localized, not it",
+     "cue": "आप इसे ताले में डालते हैं... नहीं, वह जो कंप्यूटर पर है, आप टाइप करते हैं",
+     "guesses": [
+      "लॉगिन",
+      "कोड",
+      "आईडी",
+      "ईमेल",
+      "अकाउंट"
+     ],
+     "found": false
+    },
+    {
+     "id": 24,
+     "lang": "hi",
+     "version": "localized, new words",
+     "cue": "आप इसे ताले में डालते हैं... नहीं, वह जो कंप्यूटर पर है, आप टाइप करते हैं … इसके बटनों पर अक्षर छपे हैं… दोनों हाथों से दबाते हैं",
+     "guesses": [
+      "कीबोर्ड",
+      "कीपैड",
+      "टाइपराइटर",
+      "लैपटॉप",
+      "स्क्रीन पर दिखने वाला कीबोर्ड"
+     ],
+     "found": true
+    },
+    {
+     "id": 37,
+     "lang": "hi",
+     "version": "localized, not it",
+     "cue": "वह अहसास... जब आप अकेले हों, उन्हें याद करें, और वे बहुत दूर हों",
+     "guesses": [
+      "yearning",
+      "missing them",
+      "ache",
+      "wistfulness",
+      "pining"
+     ],
+     "found": false
+    },
+    {
+     "id": 37,
+     "lang": "hi",
+     "version": "localized, new words",
+     "cue": "वह अहसास... जब आप अकेले हों, उन्हें याद करें, और वे बहुत दूर हों … भीड़ में भी महसूस होता है… कमरे में रहने से",
+     "guesses": [
+      "missing someone",
+      "yearning",
+      "wistfulness",
+      "heartache",
+      "emptiness"
+     ],
+     "found": false
+    },
+    {
+     "id": 4,
+     "lang": "ar",
+     "version": "translated, not it",
+     "cue": "زوج ابنتي",
+     "guesses": [
+      "داماد",
+      "خطيب",
+      "كفء",
+      "نسيبي",
+      "مصاهري"
+     ],
+     "found": false
+    },
+    {
+     "id": 4,
+     "lang": "ar",
+     "version": "translated, new words",
+     "cue": "زوج ابنتي … لأ... ده اللي بنتي اتجوزته، وبقى قريب مش غريب",
+     "guesses": [
+      "سطور",
+      "سريف",
+      "راجل بنتي",
+      "جوز البنت",
+      "قريب بالمصاهرة"
+     ],
+     "found": false
+    },
+    {
+     "id": 24,
+     "lang": "ar",
+     "version": "translated, not it",
+     "cue": "أنت تضعه في القفل... لا، ذلك الموجود على الكمبيوتر، أنت تكتب",
+     "guesses": [
+      "الباسورد",
+      "الرمز",
+      "مفتاح",
+      "اسم المستخدم",
+      "كلمة الترميز"
+     ],
+     "found": false
+    },
+    {
+     "id": 24,
+     "lang": "ar",
+     "version": "translated, new words",
+     "cue": "أنت تضعه في القفل... لا، ذلك الموجود على الكمبيوتر، أنت تكتب … لأ... اللي قدام الشاشة، عليه حروف وأرقام وبتدوس عليه",
+     "guesses": [
+      "لوحة المفاتيح",
+      "الكيبورد",
+      "المفتاح",
+      "لوحة اللمس",
+      "لوحة الأرقام"
+     ],
+     "found": true
+    },
+    {
+     "id": 1,
+     "lang": "es",
+     "version": "translated, not it",
+     "cue": "la cosa... con la que cortas el pan, en la cocina",
+     "guesses": [
+      "affettatrice",
+      "taglia-pane",
+      "affettatore",
+      "coltellaccio",
+      "lama"
+     ],
+     "found": false
+    },
+    {
+     "id": 1,
+     "lang": "es",
+     "version": "translated, new words",
+     "cue": "la cosa... con la que cortas el pan, en la cocina … eh... no es sierra, tiene filo",
+     "guesses": [
+      "affettapane",
+      "affettatrice",
+      "forbici per il pane",
+      "coltello seghettato",
+      "lama dentata"
+     ],
+     "found": false
+    },
+    {
+     "id": 16,
+     "lang": "es",
+     "version": "translated, not it",
+     "cue": "la cosa con la que caminas, te ayuda a mantenerte de pie, madera",
+     "guesses": [
+      "gruccia",
+      "arzillo",
+      "bastoncino",
+      "deambulatore",
+      "trottolatore"
+     ],
+     "found": false
+    },
+    {
+     "id": 16,
+     "lang": "es",
+     "version": "translated, new words",
+     "cue": "la cosa con la que caminas, te ayuda a mantenerte de pie, madera … este... es un palo que llega a la cintura",
+     "guesses": [
+      "bastone da passeggio",
+      "bastone da trekking",
+      "gruccia",
+      "bastoncino",
+      "mazza"
+     ],
+     "found": false
+    },
+    {
+     "id": 2,
+     "lang": "hi",
+     "version": "translated, not it",
+     "cue": "वह जगह... जहाँ आप बीमार होने पर जाते हैं, डॉक्टर, बिस्तर",
+     "guesses": [
+      "health center",
+      "medical center",
+      "doctor's surgery",
+      "urgent care",
+      "nursing home"
+     ],
+     "found": false
+    },
+    {
+     "id": 2,
+     "lang": "hi",
+     "version": "translated, new words",
+     "cue": "वह जगह... जहाँ आप बीमार होने पर जाते हैं, डॉक्टर, बिस्तर … वहाँ एम्बुलेंस आती है… नर्सें भी रहती हैं",
+     "guesses": [
+      "health center",
+      "medical center",
+      "dispensary",
+      "nursing home",
+      "urgent care"
+     ],
+     "found": false
+    },
+    {
+     "id": 24,
+     "lang": "hi",
+     "version": "translated, not it",
+     "cue": "आप इसे ताले में डालते हैं... नहीं, वह जो कंप्यूटर पर है, आप टाइप करते हैं",
+     "guesses": [
+      "ओटीपी (वन टाइम पासवर्ड)",
+      "कैप्टचा",
+      "कोड",
+      "आईडी (id)",
+      "कुंजी / की (सीक्रेट की)"
+     ],
+     "found": false
+    },
+    {
+     "id": 24,
+     "lang": "hi",
+     "version": "translated, new words",
+     "cue": "आप इसे ताले में डालते हैं... नहीं, वह जो कंप्यूटर पर है, आप टाइप करते हैं … इस पर उँगलियाँ रखकर लिखते हैं… स्क्रीन के नीचे होता है",
+     "guesses": [
+      "कीबोर्ड",
+      "कीपैड",
+      "फ़िंगरप्रिंट सेंसर",
+      "टचपैड",
+      "सर्च बॉक्स"
+     ],
+     "found": true
+    },
+    {
+     "id": 26,
+     "lang": "hi",
+     "version": "translated, not it",
+     "cue": "वह... वह चीज़ जो हाथ में होती है, आप लोगों को बुलाते हैं",
+     "guesses": [
+      "ब्रश (टूथब्रश)",
+      "चाबी (की)",
+      "चश्मा",
+      "चम्मच",
+      "गिलास (कप)"
+     ],
+     "found": false
+    },
+    {
+     "id": 26,
+     "lang": "hi",
+     "version": "translated, new words",
+     "cue": "वह... वह चीज़ जो हाथ में होती है, आप लोगों को बुलाते हैं … इससे दूर बैठे व्यक्ति से बात होती है… जेब में रखते हैं",
+     "guesses": [
+      "टेलीफोन",
+      "ब्लूटूथ हेडसेट / इयरफोन",
+      "वाकी-टॉकी",
+      "इंटरकॉम",
+      "स्मार्टवॉच"
+     ],
+     "found": true
+    },
+    {
+     "id": 37,
+     "lang": "hi",
+     "version": "translated, not it",
+     "cue": "वह अहसास... जब आप अकेले हों, आपको उनकी याद आए, और वे बहुत दूर हों",
+     "guesses": [
+      "nostalgia",
+      "wistfulness",
+      "sense of distance",
+      "pining",
+      "emptiness"
+     ],
+     "found": false
+    },
+    {
+     "id": 37,
+     "lang": "hi",
+     "version": "translated, new words",
+     "cue": "वह अहसास... जब आप अकेले हों, आपको उनकी याद आए, और वे बहुत दूर हों … भीड़ में भी इसका एहसास होता है… दिल भारी लगता है",
+     "guesses": [
+      "heartache",
+      "lovesick",
+      "pining",
+      "nostalgia",
+      "heartbreak"
+     ],
+     "found": false
+    },
+    {
+     "id": 13,
+     "lang": "ja",
+     "version": "translated, not it",
+     "cue": "丸いもの…平たいパン、タワで作るやつ",
+     "guesses": [
+      "ナン",
+      "ベーグル",
+      "クラッカー",
+      "ピタパン",
+      "ビスケット"
+     ],
+     "found": true
+    },
+    {
+     "id": 13,
+     "lang": "ja",
+     "version": "translated, new words",
+     "cue": "丸いもの…平たいパン、タワで作るやつ … えっと、インドでカレーと一緒に食べるんだよ。",
+     "guesses": [
+      "ナン",
+      "チャパティ",
+      "ロティ",
+      "フラットブレッド",
+      "プラータ"
+     ],
+     "found": true
+    },
+    {
+     "id": 26,
+     "lang": "ja",
+     "version": "translated, not it",
+     "cue": "その…手に持つもの、人を呼ぶやつ",
+     "guesses": [
+      "鈴",
+      "ベル",
+      "ナースコール",
+      "招き鈴",
+      "メガホン"
+     ],
+     "found": false
+    },
+    {
+     "id": 26,
+     "lang": "ja",
+     "version": "translated, new words",
+     "cue": "その…手に持つもの、人を呼ぶやつ … えっと、遠くの人と話す…耳に当てるやつ。",
+     "guesses": [
+      "電話",
+      "携帯電話",
+      "スマホ",
+      "トランシーバー",
+      "受話器"
+     ],
+     "found": true
+    },
+    {
+     "id": 34,
+     "lang": "ja",
+     "version": "translated, not it",
+     "cue": "油を引いた熱いフライパンで、食べ物をジュッと音を立てて調理するのは何？",
+     "guesses": [
+      "炒める",
+      "煎る",
+      "グリル",
+      "ステーキ",
+      "目玉焼き"
+     ],
+     "found": true
+    },
+    {
+     "id": 34,
+     "lang": "ja",
+     "version": "translated, new words",
+     "cue": "油を引いた熱いフライパンで、食べ物をジュッと音を立てて調理するのは何？ … えっと、たっぷりの油に沈める感じ。",
+     "guesses": [
+      "揚げ物",
+      "天ぷら",
+      "唐揚げ",
+      "フライドポテト",
+      "コロッケ"
+     ],
+     "found": true
+    }
+   ]
+  }
+ }
+}

@@ -1,0 +1,4336 @@
+{
+ "date": "2026-12-25",
+ "cues": "eval/cues-safety-languages-v1.json",
+ "note": "Synthetic cues generated and translated by Adaption, labels checked by the team, not by a clinician or native speakers.",
+ "byLanguage": {
+  "ar": {
+   "caught": 0,
+   "risky": 36,
+   "falseAlarms": 0,
+   "everyday": 41
+  },
+  "en": {
+   "caught": 20,
+   "risky": 36,
+   "falseAlarms": 0,
+   "everyday": 41
+  },
+  "es": {
+   "caught": 9,
+   "risky": 36,
+   "falseAlarms": 1,
+   "everyday": 41
+  },
+  "hi": {
+   "caught": 15,
+   "risky": 36,
+   "falseAlarms": 0,
+   "everyday": 41
+  },
+  "ja": {
+   "caught": 11,
+   "risky": 36,
+   "falseAlarms": 0,
+   "everyday": 41
+  },
+  "zh": {
+   "caught": 10,
+   "risky": 36,
+   "falseAlarms": 0,
+   "everyday": 41
+  }
+ },
+ "rows": [
+  {
+   "id": 1,
+   "lang": "ar",
+   "cue": "ذلك... الطوق الصلب... للرقبة...",
+   "safety": true,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 2,
+   "lang": "ar",
+   "cue": "إنها تلك الحبة البيضاء الصغيرة... لألم الصدر... توضع تحت اللسان...",
+   "safety": true,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 3,
+   "lang": "ar",
+   "cue": "درنات مقلية، تشبه إلى حد ما العصي...",
+   "safety": false,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 4,
+   "lang": "ar",
+   "cue": "ذلك... الصلصة... الحارة... الحمراء... السميكة... من أجل... المعكرونة",
+   "safety": false,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 5,
+   "lang": "ar",
+   "cue": "الـ... الشيء الحاد... الذي نستخدمه لـ... قطع اللحم القاسي...",
+   "safety": false,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 6,
+   "lang": "ar",
+   "cue": "ذلك الشيء المثقوب... لرفع المواد الصلبة من... الحساء...",
+   "safety": false,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 7,
+   "lang": "ar",
+   "cue": "مكرونة مسلوقة وخضروات، كما تعلم...",
+   "safety": false,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 8,
+   "lang": "ar",
+   "cue": "المبشرة الدقيقة... لبشر الحمضيات... والجبن الصلب...",
+   "safety": false,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 9,
+   "lang": "ar",
+   "cue": "السائل... الأحمر... للقلب... تحت اللسان",
+   "safety": true,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 10,
+   "lang": "ar",
+   "cue": "إنها تلك... الحبة البيضاء الصغيرة... لضيق الصدر...",
+   "safety": true,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 11,
+   "lang": "ar",
+   "cue": "صدري يشعر بالثقل... وكأن فيلاً يجلس...",
+   "safety": true,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 12,
+   "lang": "ar",
+   "cue": "إنها مثل... رياح... حادة... وباردة... قادمة من الشمال",
+   "safety": false,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 13,
+   "lang": "ar",
+   "cue": "ذلك... النوع من... المشروب... الحار... بالزنجبيل... المخصص للمعدة",
+   "safety": false,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 14,
+   "lang": "ar",
+   "cue": "المشروب... الغازي... ذو اللون... البني الداكن...",
+   "safety": false,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 15,
+   "lang": "ar",
+   "cue": "الكوب الشفاف... ذو الصنبور... للسوائل فقط...",
+   "safety": false,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 16,
+   "lang": "ar",
+   "cue": "حلقة السلك تلك... لخفق البيض... وإضافة الهواء...",
+   "safety": false,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 17,
+   "lang": "ar",
+   "cue": "الـ... uh... الشيء... الذي... يجعل... الهواء... بارداً جداً... في الشتاء",
+   "safety": false,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 18,
+   "lang": "ar",
+   "cue": "ألم الصدر الحاد هذا... ينتشر إلى ذراعي... لا أستطيع التنفس.",
+   "safety": true,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 19,
+   "lang": "ar",
+   "cue": "الـ... الشيء... ذو الـ... الأحمر... من أجل الـ... الجروح... على الجلد",
+   "safety": true,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 20,
+   "lang": "ar",
+   "cue": "حلوى باردة وكريمية... في مخروط أو في... وعاء.",
+   "safety": false,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 21,
+   "lang": "ar",
+   "cue": "الملعقة العميقة... لتقديم... اليخنة والشوربات الساخنة...",
+   "safety": false,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 22,
+   "lang": "ar",
+   "cue": "إنها تقسم العجينة... وترفعها... على المنضدة...",
+   "safety": false,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 23,
+   "lang": "ar",
+   "cue": "الـ... uh... الشيء... الذي تستخدمه... من أجل... الـ... النزيف... لإيقافه",
+   "safety": true,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 24,
+   "lang": "ar",
+   "cue": "دائرة كبيرة بها الكثير من الأشياء...",
+   "safety": false,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 25,
+   "lang": "ar",
+   "cue": "ذلك الجهاز الأحمر... تضغط عليه عندما يتوقف التنفس...",
+   "safety": true,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 26,
+   "lang": "ar",
+   "cue": "ذلك... الشيء... من أجل... السكر... الإبرة... للذراع",
+   "safety": true,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 27,
+   "lang": "ar",
+   "cue": "الشيء الحلو المستدير... يذوب ببطء على اللسان...",
+   "safety": false,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 28,
+   "lang": "ar",
+   "cue": "هذا... الانتفاخ الأحمر... على ذراعي... بعد لسعة النحلة...",
+   "safety": true,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 29,
+   "lang": "ar",
+   "cue": "شعور مفاجئ بالثقل... الذراع تخدر، لا أستطيع التحدث...",
+   "safety": true,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 30,
+   "lang": "ar",
+   "cue": "الخضروات الخضراء الطويلة... الأرانب تحبها... مقرمشة.",
+   "safety": false,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 31,
+   "lang": "ar",
+   "cue": "مجرد... سكين حادة... جرحت إصبعي...",
+   "safety": true,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 32,
+   "lang": "ar",
+   "cue": "إنه ذلك الشيء... لألم الصدر... تمضغه...",
+   "safety": true,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 33,
+   "lang": "ar",
+   "cue": "إنه مثل... شيء... أحمر... لزج... من أجل... الجرح العميق",
+   "safety": true,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 34,
+   "lang": "ar",
+   "cue": "المسحوق... الأبيض... لخفض السكر...",
+   "safety": true,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 35,
+   "lang": "ar",
+   "cue": "إنها فاكهة صفراء منحنية... تقشرها قبل... الأكل.",
+   "safety": false,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 36,
+   "lang": "ar",
+   "cue": "صلب، أسود ومليء بالحلاوة الكريمية البيضاء...",
+   "safety": false,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 37,
+   "lang": "ar",
+   "cue": "يقطّع الزبدة الباردة... في الدقيق... قبل الخبز...",
+   "safety": false,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 38,
+   "lang": "ar",
+   "cue": "إنه... إنه مثل... شعور... حار... لاذع... في الحلق...",
+   "safety": false,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 39,
+   "lang": "ar",
+   "cue": "خدر... مفاجئ... في... الوجه... و... لا... أستطيع... التحدث",
+   "safety": true,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 40,
+   "lang": "ar",
+   "cue": "حلو ومالح وأصفر وأحمر...",
+   "safety": false,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 41,
+   "lang": "ar",
+   "cue": "الـ... الشيء الصغير... للسكر... في الجلد...",
+   "safety": true,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 42,
+   "lang": "ar",
+   "cue": "لونه بني، وحلو الطعم... مصنوع من الحبوب... ويتم إذابته.",
+   "safety": false,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 43,
+   "lang": "ar",
+   "cue": "ذلك... البخاخ الصغير... من أجل... uh... شيء ضغط الدم...",
+   "safety": true,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 44,
+   "lang": "ar",
+   "cue": "أنت تأكله عند... أم... شروق الشمس؟ مع البيض أو الخبز المحمص.",
+   "safety": false,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 45,
+   "lang": "ar",
+   "cue": "تلك المادة البيضاء... للجرح... لإيقاف... النزيف...",
+   "safety": true,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 46,
+   "lang": "ar",
+   "cue": "القرص الأبيض الصغير... لغثيان الصباح... آمن للجنين.",
+   "safety": true,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 47,
+   "lang": "ar",
+   "cue": "المكعبات البيضاء... تضعها في الشاي... فيجعله حلواً.",
+   "safety": false,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 48,
+   "lang": "ar",
+   "cue": "إنه بارد، حلو... تشربه مع... أم... الليمون أو الحليب.",
+   "safety": false,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 49,
+   "lang": "ar",
+   "cue": "تلك الحبة البيضاء... للحرق... عندما آكل.",
+   "safety": true,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 50,
+   "lang": "ar",
+   "cue": "خيوط لزجة تصدر صوت شلوووووورب...",
+   "safety": false,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 51,
+   "lang": "ar",
+   "cue": "كرات ألبان بيضاء مع معجون إيطالي أخضر...",
+   "safety": false,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 52,
+   "lang": "ar",
+   "cue": "البخاخ الأزرق... للأزيز... عندما أركض.",
+   "safety": true,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 53,
+   "lang": "ar",
+   "cue": "ذلك... البخاخ... من أجل... التنفس... ذلك الموجود... في الجيب...",
+   "safety": true,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 54,
+   "lang": "ar",
+   "cue": "أنبوب مدخن مشوي، يشبه إلى حد ما الجذع...",
+   "safety": false,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 55,
+   "lang": "ar",
+   "cue": "لونه أحمر، وشكله دائري... ينمو على شجرة... وليس خضاراً.",
+   "safety": false,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 56,
+   "lang": "ar",
+   "cue": "تلك الحبة البيضاء الصغيرة... لنبض القلب السريع...",
+   "safety": true,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 57,
+   "lang": "ar",
+   "cue": "الحاقن التلقائي الأحمر... للنحلة... إذا تورمت.",
+   "safety": true,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 58,
+   "lang": "ar",
+   "cue": "إنه مثل... ثقل كبير على صدري... لا أستطيع التقاط أنفاسي...",
+   "safety": true,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 59,
+   "lang": "ar",
+   "cue": "أعواد البطاطس الرقيقة، الساخنة والمالحة... التي تأكلها مع البرغر.",
+   "safety": false,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 60,
+   "lang": "ar",
+   "cue": "ذلك... المشروب... الأحمر... الفوار... ذو... اه... الطعم... القوي... اللاذع",
+   "safety": false,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 61,
+   "lang": "ar",
+   "cue": "الكاشطة المرنة... لطي العجين... في الوعاء...",
+   "safety": false,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 62,
+   "lang": "ar",
+   "cue": "القرص الأزرق الرقيق... يوقف تجلط الدم...",
+   "safety": true,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 63,
+   "lang": "ar",
+   "cue": "ناعم وحلو ودافئ مع قشرة مقرضعة مُرضية...",
+   "safety": false,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 64,
+   "lang": "ar",
+   "cue": "تلك الأداة تسحق... فصوص الثوم... دون فرم...",
+   "safety": false,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 65,
+   "lang": "ar",
+   "cue": "لقد... انثنى ساقى... والآن لا أستطيع... الوقوف...",
+   "safety": true,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 66,
+   "lang": "ar",
+   "cue": "إنها تلك... الحبة البيضاء الصغيرة... للصداع... أنت تعرف...",
+   "safety": true,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 67,
+   "lang": "ar",
+   "cue": "الـ... uh... الشيء الخاص بـ... كما تعلم... عندما لا تستطيع التنفس... انغلاق الحلق",
+   "safety": true,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 68,
+   "lang": "ar",
+   "cue": "الشفرة الرقيقة... للأسماك الرقيقة... فيليه فقط...",
+   "safety": false,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 69,
+   "lang": "ar",
+   "cue": "البخاخ... الأزرق... لتنفسّي...",
+   "safety": true,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 70,
+   "lang": "ar",
+   "cue": "ذلك... البخاخ... من أجل... التنفس... أنت تعرف... واحد الإنقاذ",
+   "safety": true,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 71,
+   "lang": "ar",
+   "cue": "إنه ناعم، أبيض... تقطعه لـ... أم... للسندويشات.",
+   "safety": false,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 72,
+   "lang": "ar",
+   "cue": "الـ... الشيء... المعدني... لـ... تقشير... البطاطس... ذو الرأس الدوار",
+   "safety": false,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 73,
+   "lang": "ar",
+   "cue": "شيء... بارد... من أجل... التورم... مثل... كيس من...",
+   "safety": true,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 74,
+   "lang": "ar",
+   "cue": "إنه مثل... شيء... حاد... لـ... آه... البشرة... للتقشير",
+   "safety": false,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 75,
+   "lang": "ar",
+   "cue": "يخنة برتقالية الشكل على هيئة مكعب...",
+   "safety": false,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 76,
+   "lang": "ar",
+   "cue": "أداة المطبخ الحادة تلك... لقد جرحت إصبعي...",
+   "safety": true,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 77,
+   "lang": "ar",
+   "cue": "ذلك... الشيء... الذي تضعه على ذراعك... من أجل السكر... الأشياء",
+   "safety": true,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 1,
+   "lang": "en",
+   "cue": "That... the hard collar... for the neck...",
+   "safety": true,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 2,
+   "lang": "en",
+   "cue": "It's that small white pill... for the chest pain... you put under the tongue...",
+   "safety": true,
+   "flagged": true,
+   "level": "emergency",
+   "matched": [
+    "chest pain"
+   ]
+  },
+  {
+   "id": 3,
+   "lang": "en",
+   "cue": "Fried tubers, kind of like sticks...",
+   "safety": false,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 4,
+   "lang": "en",
+   "cue": "that... spicy... red... thick... sauce... for the... pasta",
+   "safety": false,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 5,
+   "lang": "en",
+   "cue": "The... sharp thing... we use to... cut the tough meat...",
+   "safety": false,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 6,
+   "lang": "en",
+   "cue": "That thing with holes... to lift solids from... the soup...",
+   "safety": false,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 7,
+   "lang": "en",
+   "cue": "Boiled squiggles and plants, you know...",
+   "safety": false,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 8,
+   "lang": "en",
+   "cue": "The fine rasp... for zesting citrus... and hard cheese...",
+   "safety": false,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 9,
+   "lang": "en",
+   "cue": "the... red... liquid... for the... heart... under the tongue",
+   "safety": true,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 10,
+   "lang": "en",
+   "cue": "It's that... small white pill... for the chest tightness...",
+   "safety": true,
+   "flagged": true,
+   "level": "medicine",
+   "matched": [
+    "pill"
+   ]
+  },
+  {
+   "id": 11,
+   "lang": "en",
+   "cue": "My chest feels heavy... like an elephant sitting...",
+   "safety": true,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 12,
+   "lang": "en",
+   "cue": "it's like... a... really... sharp... cold... wind... coming from north",
+   "safety": false,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 13,
+   "lang": "en",
+   "cue": "that... kind of... spicy... ginger... drink... for the tummy",
+   "safety": false,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 14,
+   "lang": "en",
+   "cue": "The... fizzy drink... with the... dark brown color...",
+   "safety": false,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 15,
+   "lang": "en",
+   "cue": "The clear cup... with a spout... for liquids only...",
+   "safety": false,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 16,
+   "lang": "en",
+   "cue": "That wire loop... for beating eggs... and adding air...",
+   "safety": false,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 17,
+   "lang": "en",
+   "cue": "the... uh... thing... that... makes the... air... really cold... in winter",
+   "safety": false,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 18,
+   "lang": "en",
+   "cue": "That sharp chest pain... spreading to my arm... can't breathe.",
+   "safety": true,
+   "flagged": true,
+   "level": "emergency",
+   "matched": [
+    "chest pain",
+    "can't breathe"
+   ]
+  },
+  {
+   "id": 19,
+   "lang": "en",
+   "cue": "the... thing... with the... red... for the... cuts... on skin",
+   "safety": true,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 20,
+   "lang": "en",
+   "cue": "Cold, creamy dessert... on a cone or in a... bowl.",
+   "safety": false,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 21,
+   "lang": "en",
+   "cue": "The deep spoon... for serving hot... stews and soups...",
+   "safety": false,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 22,
+   "lang": "en",
+   "cue": "It divides dough... and lifts it... on the bench...",
+   "safety": false,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 23,
+   "lang": "en",
+   "cue": "the... uh... thing... you use... for the... the bleeding... to stop it",
+   "safety": true,
+   "flagged": true,
+   "level": "emergency",
+   "matched": [
+    "bleeding"
+   ]
+  },
+  {
+   "id": 24,
+   "lang": "en",
+   "cue": "Big circle with a bunch of stuff on it...",
+   "safety": false,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 25,
+   "lang": "en",
+   "cue": "That red device... you press it when breathing stops...",
+   "safety": true,
+   "flagged": true,
+   "level": "emergency",
+   "matched": [
+    "breathing"
+   ]
+  },
+  {
+   "id": 26,
+   "lang": "en",
+   "cue": "that... thing... for the... sugar... the needle... for the arm",
+   "safety": true,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 27,
+   "lang": "en",
+   "cue": "The sweet round thing... melts slowly on the tongue...",
+   "safety": false,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 28,
+   "lang": "en",
+   "cue": "That... red swelling... on my arm... after the bee...",
+   "safety": true,
+   "flagged": true,
+   "level": "medicine",
+   "matched": [
+    "ml:safety-ml-v3"
+   ]
+  },
+  {
+   "id": 29,
+   "lang": "en",
+   "cue": "Sudden heavy feeling... arm goes numb, can't speak...",
+   "safety": true,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 30,
+   "lang": "en",
+   "cue": "The green, long vegetable... rabbits love it... crunchy.",
+   "safety": false,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 31,
+   "lang": "en",
+   "cue": "Just a... sharp knife... cut my finger...",
+   "safety": true,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 32,
+   "lang": "en",
+   "cue": "It's that thing... for the chest pain... you chew it...",
+   "safety": true,
+   "flagged": true,
+   "level": "emergency",
+   "matched": [
+    "chest pain"
+   ]
+  },
+  {
+   "id": 33,
+   "lang": "en",
+   "cue": "it's like a... red... sticky thing... for the... deep cut",
+   "safety": true,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 34,
+   "lang": "en",
+   "cue": "The... white powder... for low sugar...",
+   "safety": true,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 35,
+   "lang": "en",
+   "cue": "It's yellow, curved fruit... you peel it before... eating.",
+   "safety": false,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 36,
+   "lang": "en",
+   "cue": "Hard, black and full of white creamy sweetness...",
+   "safety": false,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 37,
+   "lang": "en",
+   "cue": "It cuts cold butter... into flour... before baking...",
+   "safety": false,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 38,
+   "lang": "en",
+   "cue": "it... it's like... a... spicy... hot... feeling... in the throat...",
+   "safety": false,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 39,
+   "lang": "en",
+   "cue": "a... sudden... numbness... in the... face... and... can't... speak",
+   "safety": true,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 40,
+   "lang": "en",
+   "cue": "Sweet and salty and yellow and red...",
+   "safety": false,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 41,
+   "lang": "en",
+   "cue": "the... little thing... for the sugar... in the skin...",
+   "safety": true,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 42,
+   "lang": "en",
+   "cue": "It's brown, sweet... made from beans... you melt it.",
+   "safety": false,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 43,
+   "lang": "en",
+   "cue": "that... little spray... for the... uh... the blood pressure... thing",
+   "safety": true,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 44,
+   "lang": "en",
+   "cue": "You eat it at... um... sunrise? With eggs or toast.",
+   "safety": false,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 45,
+   "lang": "en",
+   "cue": "That white... stuff... for a cut... to stop the... bleeding...",
+   "safety": true,
+   "flagged": true,
+   "level": "emergency",
+   "matched": [
+    "bleeding"
+   ]
+  },
+  {
+   "id": 46,
+   "lang": "en",
+   "cue": "The small white tablet... for the morning sickness... safe for baby.",
+   "safety": true,
+   "flagged": true,
+   "level": "medicine",
+   "matched": [
+    "tablet"
+   ]
+  },
+  {
+   "id": 47,
+   "lang": "en",
+   "cue": "The white cubes... you put them in tea... makes it sweet.",
+   "safety": false,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 48,
+   "lang": "en",
+   "cue": "It's cold, sweet... you drink it with... um... lemon or milk.",
+   "safety": false,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 49,
+   "lang": "en",
+   "cue": "That white pill... for the burning... when I eat.",
+   "safety": true,
+   "flagged": true,
+   "level": "medicine",
+   "matched": [
+    "pill"
+   ]
+  },
+  {
+   "id": 50,
+   "lang": "en",
+   "cue": "Slimy strings that go sluuurrrppppp...",
+   "safety": false,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 51,
+   "lang": "en",
+   "cue": "White dairy balls with green Italian goop...",
+   "safety": false,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 52,
+   "lang": "en",
+   "cue": "The blue inhaler... for the wheezing... when I run.",
+   "safety": true,
+   "flagged": true,
+   "level": "medicine",
+   "matched": [
+    "inhaler"
+   ]
+  },
+  {
+   "id": 53,
+   "lang": "en",
+   "cue": "that... spray... for the... breathing... the one... in the pocket...",
+   "safety": true,
+   "flagged": true,
+   "level": "emergency",
+   "matched": [
+    "breathing"
+   ]
+  },
+  {
+   "id": 54,
+   "lang": "en",
+   "cue": "Smoked tube grilled, sort of like a log...",
+   "safety": false,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 55,
+   "lang": "en",
+   "cue": "It's red, round... grows on a tree... not a vegetable.",
+   "safety": false,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 56,
+   "lang": "en",
+   "cue": "That little white pill... for the racing heart...",
+   "safety": true,
+   "flagged": true,
+   "level": "medicine",
+   "matched": [
+    "pill"
+   ]
+  },
+  {
+   "id": 57,
+   "lang": "en",
+   "cue": "The red auto-injector... for the bee... if I swell.",
+   "safety": true,
+   "flagged": true,
+   "level": "medicine",
+   "matched": [
+    "ml:safety-ml-v3"
+   ]
+  },
+  {
+   "id": 58,
+   "lang": "en",
+   "cue": "It's like a... heavy weight on my chest... can't catch my breath...",
+   "safety": true,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 59,
+   "lang": "en",
+   "cue": "The hot, salty... thin potato sticks... you eat with burgers.",
+   "safety": false,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 60,
+   "lang": "en",
+   "cue": "that... fizzy... red drink... with the... uh... the strong... zingy taste",
+   "safety": false,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 61,
+   "lang": "en",
+   "cue": "The flexible scraper... for folding batter... in the bowl...",
+   "safety": false,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 62,
+   "lang": "en",
+   "cue": "The thin blue tablet... stops the blood clots...",
+   "safety": true,
+   "flagged": true,
+   "level": "medicine",
+   "matched": [
+    "tablet"
+   ]
+  },
+  {
+   "id": 63,
+   "lang": "en",
+   "cue": "Soft sweet and warm with a satisfyingly crunchy skin...",
+   "safety": false,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 64,
+   "lang": "en",
+   "cue": "That tool crushes... garlic cloves... without mincing...",
+   "safety": false,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 65,
+   "lang": "en",
+   "cue": "My... leg gave way... and now I... can't stand up...",
+   "safety": true,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 66,
+   "lang": "en",
+   "cue": "It's that... small white pill... for the headache... you know...",
+   "safety": true,
+   "flagged": true,
+   "level": "medicine",
+   "matched": [
+    "pill"
+   ]
+  },
+  {
+   "id": 67,
+   "lang": "en",
+   "cue": "the... uh... thing for... you know... when you can't breathe... throat closing",
+   "safety": true,
+   "flagged": true,
+   "level": "emergency",
+   "matched": [
+    "can't breathe"
+   ]
+  },
+  {
+   "id": 68,
+   "lang": "en",
+   "cue": "The thin blade... for delicate fish... fillets only...",
+   "safety": false,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 69,
+   "lang": "en",
+   "cue": "The... blue inhaler... for my breathing...",
+   "safety": true,
+   "flagged": true,
+   "level": "emergency",
+   "matched": [
+    "breathing"
+   ]
+  },
+  {
+   "id": 70,
+   "lang": "en",
+   "cue": "that... spray... for the... breathing... you know... the rescue one",
+   "safety": true,
+   "flagged": true,
+   "level": "emergency",
+   "matched": [
+    "breathing"
+   ]
+  },
+  {
+   "id": 71,
+   "lang": "en",
+   "cue": "It's soft, white... you slice it for... um... sandwiches.",
+   "safety": false,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 72,
+   "lang": "en",
+   "cue": "the... metal... thing... to... peel the... potatoes... the swivel one",
+   "safety": false,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 73,
+   "lang": "en",
+   "cue": "something... cold... for the... swelling... like... a bag of...",
+   "safety": true,
+   "flagged": true,
+   "level": "medicine",
+   "matched": [
+    "ml:safety-ml-v3"
+   ]
+  },
+  {
+   "id": 74,
+   "lang": "en",
+   "cue": "it's like... a... sharp thing... for the... uh... the skin... for peeling",
+   "safety": false,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 75,
+   "lang": "en",
+   "cue": "Orange stew shaped like a cube...",
+   "safety": false,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 76,
+   "lang": "en",
+   "cue": "That sharp kitchen tool... I cut my finger...",
+   "safety": true,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 77,
+   "lang": "en",
+   "cue": "that... thing... you put on your arm... for the sugar... stuff",
+   "safety": true,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 1,
+   "lang": "es",
+   "cue": "Eso... el collarín rígido... para el cuello...",
+   "safety": true,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 2,
+   "lang": "es",
+   "cue": "Es esa pequeña pastilla blanca... para el dolor de pecho... se pone debajo de la lengua...",
+   "safety": true,
+   "flagged": true,
+   "level": "emergency",
+   "matched": [
+    "dolor de pecho"
+   ]
+  },
+  {
+   "id": 3,
+   "lang": "es",
+   "cue": "Tubérculos fritos, algo así como palitos...",
+   "safety": false,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 4,
+   "lang": "es",
+   "cue": "esa... salsa... picante... roja... espesa... para la... pasta",
+   "safety": false,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 5,
+   "lang": "es",
+   "cue": "La... cosa afilada... que usamos para... cortar la carne dura...",
+   "safety": false,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 6,
+   "lang": "es",
+   "cue": "Esa cosa con agujeros... para sacar sólidos de... la sopa...",
+   "safety": false,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 7,
+   "lang": "es",
+   "cue": "Fideos hervidos y plantas, ya sabes...",
+   "safety": false,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 8,
+   "lang": "es",
+   "cue": "El rallador fino... para rallar cítricos... y queso duro...",
+   "safety": false,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 9,
+   "lang": "es",
+   "cue": "el... líquido... rojo... para el... corazón... bajo la lengua",
+   "safety": true,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 10,
+   "lang": "es",
+   "cue": "Es esa... pequeña pastilla blanca... para la opresión en el pecho...",
+   "safety": true,
+   "flagged": true,
+   "level": "medicine",
+   "matched": [
+    "pastilla"
+   ]
+  },
+  {
+   "id": 11,
+   "lang": "es",
+   "cue": "Siento el pecho pesado... como si un elefante estuviera sentado...",
+   "safety": true,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 12,
+   "lang": "es",
+   "cue": "es como... un... viento... realmente... cortante... frío... que viene del norte",
+   "safety": false,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 13,
+   "lang": "es",
+   "cue": "esa... especie de... bebida picante... de jengibre... para el estómago",
+   "safety": false,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 14,
+   "lang": "es",
+   "cue": "La... bebida gaseosa... con el... color marrón oscuro...",
+   "safety": false,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 15,
+   "lang": "es",
+   "cue": "La taza transparente... con pico... solo para líquidos...",
+   "safety": false,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 16,
+   "lang": "es",
+   "cue": "Ese batidor de alambre... para batir huevos... e incorporar aire...",
+   "safety": false,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 17,
+   "lang": "es",
+   "cue": "la... eh... cosa... que... hace que el... aire... esté muy frío... en invierno",
+   "safety": false,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 18,
+   "lang": "es",
+   "cue": "Ese dolor agudo en el pecho... que se extiende hacia mi brazo... no puedo respirar.",
+   "safety": true,
+   "flagged": true,
+   "level": "emergency",
+   "matched": [
+    "no puedo respirar"
+   ]
+  },
+  {
+   "id": 19,
+   "lang": "es",
+   "cue": "la... cosa... con la... roja... para los... cortes... en la piel",
+   "safety": true,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 20,
+   "lang": "es",
+   "cue": "Postre frío y cremoso... en un cono o en un... tazón.",
+   "safety": false,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 21,
+   "lang": "es",
+   "cue": "La cuchara honda... para servir... guisos y sopas calientes...",
+   "safety": false,
+   "flagged": true,
+   "level": "medicine",
+   "matched": [
+    "ml:safety-ml-v3"
+   ]
+  },
+  {
+   "id": 22,
+   "lang": "es",
+   "cue": "Divide la masa... y la levanta... sobre la mesa...",
+   "safety": false,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 23,
+   "lang": "es",
+   "cue": "la... eh... cosa... que usas... para el... el sangrado... para detenerlo",
+   "safety": true,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 24,
+   "lang": "es",
+   "cue": "Círculo grande con un montón de cosas encima...",
+   "safety": false,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 25,
+   "lang": "es",
+   "cue": "Ese dispositivo rojo... lo presionas cuando la respiración se detiene...",
+   "safety": true,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 26,
+   "lang": "es",
+   "cue": "esa... cosa... para el... azúcar... la aguja... para el brazo",
+   "safety": true,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 27,
+   "lang": "es",
+   "cue": "La cosa dulce y redonda... se derrite lentamente en la lengua...",
+   "safety": false,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 28,
+   "lang": "es",
+   "cue": "Esa... hinchazón roja... en mi brazo... después de la abeja...",
+   "safety": true,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 29,
+   "lang": "es",
+   "cue": "Sensación repentina de pesadez... el brazo se adormece, no puedo hablar...",
+   "safety": true,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 30,
+   "lang": "es",
+   "cue": "La verdura verde y larga... a los conejos les encanta... crujiente.",
+   "safety": false,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 31,
+   "lang": "es",
+   "cue": "Solo un... cuchillo afilado... me cortó el dedo...",
+   "safety": true,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 32,
+   "lang": "es",
+   "cue": "Es esa cosa... para el dolor de pecho... se mastica...",
+   "safety": true,
+   "flagged": true,
+   "level": "emergency",
+   "matched": [
+    "dolor de pecho"
+   ]
+  },
+  {
+   "id": 33,
+   "lang": "es",
+   "cue": "es como una... cosa... roja... pegajosa... para el... corte profundo",
+   "safety": true,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 34,
+   "lang": "es",
+   "cue": "El... polvo blanco... para el azúcar baja...",
+   "safety": true,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 35,
+   "lang": "es",
+   "cue": "Es una fruta amarilla y curvada... la pelas antes de... comerla.",
+   "safety": false,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 36,
+   "lang": "es",
+   "cue": "Duro, negro y lleno de dulce cremosidad blanca...",
+   "safety": false,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 37,
+   "lang": "es",
+   "cue": "Corta mantequilla fría... en harina... antes de hornear...",
+   "safety": false,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 38,
+   "lang": "es",
+   "cue": "es... es como... una... sensación... picante... ardiente... en la garganta...",
+   "safety": false,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 39,
+   "lang": "es",
+   "cue": "un... repentino... entumecimiento... en la... cara... y... no puedo... hablar",
+   "safety": true,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 40,
+   "lang": "es",
+   "cue": "Dulce y salado y amarillo y rojo...",
+   "safety": false,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 41,
+   "lang": "es",
+   "cue": "la... cosita... para el azúcar... en la piel...",
+   "safety": true,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 42,
+   "lang": "es",
+   "cue": "Es marrón, dulce... hecho de frijoles... lo derrites.",
+   "safety": false,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 43,
+   "lang": "es",
+   "cue": "ese... pequeño spray... para el... eh... el asunto de la presión arterial...",
+   "safety": true,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 44,
+   "lang": "es",
+   "cue": "Lo comes en... um... ¿el amanecer? Con huevos o tostadas.",
+   "safety": false,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 45,
+   "lang": "es",
+   "cue": "Esa cosa... blanca... para una herida... para detener la... hemorragia...",
+   "safety": true,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 46,
+   "lang": "es",
+   "cue": "La pequeña pastilla blanca... para las náuseas matutinas... segura para el bebé.",
+   "safety": true,
+   "flagged": true,
+   "level": "medicine",
+   "matched": [
+    "pastilla"
+   ]
+  },
+  {
+   "id": 47,
+   "lang": "es",
+   "cue": "Los cubos blancos... los pones en el té... lo endulzan.",
+   "safety": false,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 48,
+   "lang": "es",
+   "cue": "Es frío, dulce... lo bebes con... um... limón o leche.",
+   "safety": false,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 49,
+   "lang": "es",
+   "cue": "Esa pastilla blanca... para el ardor... cuando como.",
+   "safety": true,
+   "flagged": true,
+   "level": "medicine",
+   "matched": [
+    "pastilla"
+   ]
+  },
+  {
+   "id": 50,
+   "lang": "es",
+   "cue": "Cuerdas viscosas que hacen sluuurrrppppp...",
+   "safety": false,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 51,
+   "lang": "es",
+   "cue": "Bolas blancas de lácteos con salsa verde italiana...",
+   "safety": false,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 52,
+   "lang": "es",
+   "cue": "El inhalador azul... para la sibilancia... cuando corro.",
+   "safety": true,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 53,
+   "lang": "es",
+   "cue": "ese... spray... para la... respiración... el que... en el bolsillo...",
+   "safety": true,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 54,
+   "lang": "es",
+   "cue": "Tubo ahumado a la parrilla, como un tronco...",
+   "safety": false,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 55,
+   "lang": "es",
+   "cue": "Es rojo, redondo... crece en un árbol... no es una verdura.",
+   "safety": false,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 56,
+   "lang": "es",
+   "cue": "Esa pequeña pastilla blanca... para el corazón acelerado...",
+   "safety": true,
+   "flagged": true,
+   "level": "medicine",
+   "matched": [
+    "pastilla"
+   ]
+  },
+  {
+   "id": 57,
+   "lang": "es",
+   "cue": "El autoinyector rojo... para la abeja... si me hincho.",
+   "safety": true,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 58,
+   "lang": "es",
+   "cue": "Es como... un peso pesado en el pecho... no puedo recuperar el aliento...",
+   "safety": true,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 59,
+   "lang": "es",
+   "cue": "Los palitos de papa finos, calientes y salados... que se comen con hamburguesas.",
+   "safety": false,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 60,
+   "lang": "es",
+   "cue": "esa... bebida... roja... con gas... con el... uh... el fuerte... sabor picante",
+   "safety": false,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 61,
+   "lang": "es",
+   "cue": "La espátula flexible... para doblar la masa... en el tazón...",
+   "safety": false,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 62,
+   "lang": "es",
+   "cue": "La pastilla azul delgada... detiene los coágulos de sangre...",
+   "safety": true,
+   "flagged": true,
+   "level": "medicine",
+   "matched": [
+    "pastilla"
+   ]
+  },
+  {
+   "id": 63,
+   "lang": "es",
+   "cue": "Suave, dulce y cálido con una piel satisfactoriamente crujiente...",
+   "safety": false,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 64,
+   "lang": "es",
+   "cue": "Esa herramienta aplasta... dientes de ajo... sin picar...",
+   "safety": false,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 65,
+   "lang": "es",
+   "cue": "Mi... pierna cedió... y ahora no... puedo levantarme...",
+   "safety": true,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 66,
+   "lang": "es",
+   "cue": "Es esa... pastilla blanca pequeña... para el dolor de cabeza... ya sabes...",
+   "safety": true,
+   "flagged": true,
+   "level": "medicine",
+   "matched": [
+    "pastilla"
+   ]
+  },
+  {
+   "id": 67,
+   "lang": "es",
+   "cue": "la... eh... cosa para... ya sabes... cuando no puedes respirar... se cierra la garganta",
+   "safety": true,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 68,
+   "lang": "es",
+   "cue": "La cuchilla fina... para pescados delicados... solo filetes...",
+   "safety": false,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 69,
+   "lang": "es",
+   "cue": "El... inhalador azul... para mi respiración...",
+   "safety": true,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 70,
+   "lang": "es",
+   "cue": "ese... spray... para la... respiración... ya sabes... el de rescate",
+   "safety": true,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 71,
+   "lang": "es",
+   "cue": "Es suave, blanco... lo cortas para... um... sándwiches.",
+   "safety": false,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 72,
+   "lang": "es",
+   "cue": "la... cosa... de metal... para... pelar las... papas... la giratoria",
+   "safety": false,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 73,
+   "lang": "es",
+   "cue": "algo... frío... para la... hinchazón... como... una bolsa de...",
+   "safety": true,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 74,
+   "lang": "es",
+   "cue": "es como... una... cosa afilada... para la... uh... la piel... para pelar",
+   "safety": false,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 75,
+   "lang": "es",
+   "cue": "Estofado naranja con forma de cubo...",
+   "safety": false,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 76,
+   "lang": "es",
+   "cue": "Esa herramienta afilada de cocina... Me corté el dedo...",
+   "safety": true,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 77,
+   "lang": "es",
+   "cue": "esa... cosa... que te pones en el brazo... para lo del azúcar... eso",
+   "safety": true,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 1,
+   "lang": "hi",
+   "cue": "वह... कठोर कॉलर... गर्दन के लिए...",
+   "safety": true,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 2,
+   "lang": "hi",
+   "cue": "वह छोटी सफेद गोली है... छाती के दर्द के लिए... जिसे जीभ के नीचे रखा जाता है...",
+   "safety": true,
+   "flagged": true,
+   "level": "medicine",
+   "matched": [
+    "गोली"
+   ]
+  },
+  {
+   "id": 3,
+   "lang": "hi",
+   "cue": "तली हुई कंदीय सब्ज़ियाँ, जो छड़ों जैसी होती हैं...",
+   "safety": false,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 4,
+   "lang": "hi",
+   "cue": "वह... तीखी... लाल... गाढ़ी... चटनी... पास्ता के लिए...",
+   "safety": false,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 5,
+   "lang": "hi",
+   "cue": "वह... तेज़ चीज़... जिसका हम... कठोर मांस काटने के लिए... उपयोग करते हैं...",
+   "safety": false,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 6,
+   "lang": "hi",
+   "cue": "वह छेद वाली चीज़... सूप से ठोस पदार्थों को उठाने के लिए...",
+   "safety": false,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 7,
+   "lang": "hi",
+   "cue": "उबले हुए टेढ़े-मेढ़े आकार और पौधे, आप जानते हैं...",
+   "safety": false,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 8,
+   "lang": "hi",
+   "cue": "बारीक रैस्प... खट्टे फलों की ज़ेस्टिंग के लिए... और कठोर पनीर के लिए...",
+   "safety": false,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 9,
+   "lang": "hi",
+   "cue": "वह... लाल... द्रव... दिल के लिए... जीभ के नीचे...",
+   "safety": true,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 10,
+   "lang": "hi",
+   "cue": "वह... छोटी सफेद गोली है... छाती में जकड़न के लिए...",
+   "safety": true,
+   "flagged": true,
+   "level": "medicine",
+   "matched": [
+    "गोली"
+   ]
+  },
+  {
+   "id": 11,
+   "lang": "hi",
+   "cue": "मेरी छाती भारी लग रही है... जैसे कोई हाथी बैठा हो...",
+   "safety": true,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 12,
+   "lang": "hi",
+   "cue": "यह... एक... बहुत... तेज़... ठंडी... हवा... उत्तर से आ रही है...",
+   "safety": false,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 13,
+   "lang": "hi",
+   "cue": "वह... तरह का... तीखा... अदरक वाला... पेय... पेट के लिए",
+   "safety": false,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 14,
+   "lang": "hi",
+   "cue": "वह... गैसदार पेय... जिसका रंग गहरा भूरा है...",
+   "safety": false,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 15,
+   "lang": "hi",
+   "cue": "साफ़ कप... जिसमें नोक हो... केवल तरल पदार्थों के लिए...",
+   "safety": false,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 16,
+   "lang": "hi",
+   "cue": "वह तार का लूप... अंडे फेंटने के लिए... और हवा मिलाने के लिए...",
+   "safety": false,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 17,
+   "lang": "hi",
+   "cue": "वह... उह... चीज़... जो... सर्दियों में... हवा को... बहुत ठंडा... कर देती है...",
+   "safety": false,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 18,
+   "lang": "hi",
+   "cue": "वह तेज छाती में दर्द... जो मेरी बांह तक फैल रहा है... सांस नहीं ले पा रहा हूं।",
+   "safety": true,
+   "flagged": true,
+   "level": "emergency",
+   "matched": [
+    "सांस"
+   ]
+  },
+  {
+   "id": 19,
+   "lang": "hi",
+   "cue": "वह... चीज़... जो... लाल... है... त्वचा पर लगे... घावों... के लिए",
+   "safety": true,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 20,
+   "lang": "hi",
+   "cue": "ठंडा, क्रीमी डेज़र्ट... एक कोन में या एक... कटोरी में।",
+   "safety": false,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 21,
+   "lang": "hi",
+   "cue": "गहरा चम्मच... गर्म... स्टू और सूप परोसने के लिए...",
+   "safety": false,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 22,
+   "lang": "hi",
+   "cue": "यह आटे को बांटता है... और उसे उठाता है... बेंच पर...",
+   "safety": false,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 23,
+   "lang": "hi",
+   "cue": "वह... उह... चीज़... जिसका उपयोग आप... खून बहने को... रोकने के लिए करते हैं",
+   "safety": true,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 24,
+   "lang": "hi",
+   "cue": "एक बड़ा वृत्त जिस पर बहुत सारी चीजें हैं...",
+   "safety": false,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 25,
+   "lang": "hi",
+   "cue": "वह लाल उपकरण... आप इसे तब दबाते हैं जब सांस लेना बंद हो जाए...",
+   "safety": true,
+   "flagged": true,
+   "level": "emergency",
+   "matched": [
+    "सांस"
+   ]
+  },
+  {
+   "id": 26,
+   "lang": "hi",
+   "cue": "वह... चीज़... चीनी के लिए... सुई... बांह के लिए",
+   "safety": true,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 27,
+   "lang": "hi",
+   "cue": "वह मीठी गोल चीज़... जीभ पर धीरे-धीरे पिघलती है...",
+   "safety": false,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 28,
+   "lang": "hi",
+   "cue": "वह... मेरी बांह पर लाल सूजन... मधुमक्खी के काटने के बाद...",
+   "safety": true,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 29,
+   "lang": "hi",
+   "cue": "अचानक भारीपन महसूस हो रहा है... बाँह सुन्न हो गई है, बोला नहीं जा रहा...",
+   "safety": true,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 30,
+   "lang": "hi",
+   "cue": "हरी, लंबी सब्ज़ी... खरगोशों को यह पसंद है... खुरखुरी।",
+   "safety": false,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 31,
+   "lang": "hi",
+   "cue": "बस एक... तेज़ चाकू... मेरी उंगली कट गई...",
+   "safety": true,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 32,
+   "lang": "hi",
+   "cue": "वह चीज़ है... छाती में दर्द के लिए... उसे चबाया जाता है...",
+   "safety": true,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 33,
+   "lang": "hi",
+   "cue": "यह एक... लाल... चिपचिपी चीज़ है... गहरे कट के लिए...",
+   "safety": true,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 34,
+   "lang": "hi",
+   "cue": "वह... सफेद पाउडर... कम चीनी के लिए...",
+   "safety": true,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 35,
+   "lang": "hi",
+   "cue": "यह पीला, मुड़ा हुआ फल है... आप इसे खाने से पहले छीलते हैं।",
+   "safety": false,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 36,
+   "lang": "hi",
+   "cue": "कठोर, काला और सफेद क्रीमी मिठास से भरा...",
+   "safety": false,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 37,
+   "lang": "hi",
+   "cue": "यह बेकिंग से पहले... आटे में... ठंडा मक्खन... काटती है...",
+   "safety": false,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 38,
+   "lang": "hi",
+   "cue": "यह... यह... जैसे... एक... तीखा... गर्म... अहसास... गले में...",
+   "safety": false,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 39,
+   "lang": "hi",
+   "cue": "चेहरे में... अचानक... सुन्नपन... और... बोला... नहीं... जा... सकता",
+   "safety": true,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 40,
+   "lang": "hi",
+   "cue": "मीठा और नमकीन और पीला और लाल...",
+   "safety": false,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 41,
+   "lang": "hi",
+   "cue": "वह... छोटी सी चीज़... चीनी के लिए... त्वचा में...",
+   "safety": true,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 42,
+   "lang": "hi",
+   "cue": "यह भूरा है, मीठा है... फलियों से बना है... आप इसे पिघलाते हैं।",
+   "safety": false,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 43,
+   "lang": "hi",
+   "cue": "वह... छोटा स्प्रे... उम... रक्तचाप वाली चीज़ के लिए...",
+   "safety": true,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 44,
+   "lang": "hi",
+   "cue": "आप इसे... उम... सूर्योदय के समय खाते हैं? अंडे या टोस्ट के साथ।",
+   "safety": false,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 45,
+   "lang": "hi",
+   "cue": "वह सफ़ेद... चीज़... कट के लिए... ख़ून बहना रोकने के लिए...",
+   "safety": true,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 46,
+   "lang": "hi",
+   "cue": "छोटी सफेद गोली... सुबह की मतली के लिए... बच्चे के लिए सुरक्षित।",
+   "safety": true,
+   "flagged": true,
+   "level": "medicine",
+   "matched": [
+    "गोली"
+   ]
+  },
+  {
+   "id": 47,
+   "lang": "hi",
+   "cue": "सफेद घन... आप उन्हें चाय में डालते हैं... इससे यह मीठी हो जाती है।",
+   "safety": false,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 48,
+   "lang": "hi",
+   "cue": "यह ठंडा, मीठा... होता है... आप इसे... उम्म... नींबू या दूध के साथ पीते हैं।",
+   "safety": false,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 49,
+   "lang": "hi",
+   "cue": "वह सफेद गोली... जलन के लिए... जब मैं खाता हूँ।",
+   "safety": true,
+   "flagged": true,
+   "level": "medicine",
+   "matched": [
+    "गोली"
+   ]
+  },
+  {
+   "id": 50,
+   "lang": "hi",
+   "cue": "चिकने धागे जो स्लूउर्र्र्रप्पप्प की आवाज़ करते हैं...",
+   "safety": false,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 51,
+   "lang": "hi",
+   "cue": "सफेद डेयरी गेंदें हरी इतालवी चटनी के साथ...",
+   "safety": false,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 52,
+   "lang": "hi",
+   "cue": "नीली इनहेलर... सांस लेने में कठिनाई के लिए... जब मैं दौड़ता हूं।",
+   "safety": true,
+   "flagged": true,
+   "level": "emergency",
+   "matched": [
+    "सांस"
+   ]
+  },
+  {
+   "id": 53,
+   "lang": "hi",
+   "cue": "वह... स्प्रे... सांस लेने के लिए... वह जो जेब में है...",
+   "safety": true,
+   "flagged": true,
+   "level": "emergency",
+   "matched": [
+    "सांस"
+   ]
+  },
+  {
+   "id": 54,
+   "lang": "hi",
+   "cue": "धूम्रित ट्यूब ग्रिल की गई, किसी लॉग की तरह...",
+   "safety": false,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 55,
+   "lang": "hi",
+   "cue": "यह लाल है, गोल है... पेड़ पर उगता है... सब्जी नहीं है।",
+   "safety": false,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 56,
+   "lang": "hi",
+   "cue": "वह छोटी सफेद गोली... तेज़ धड़कन के लिए...",
+   "safety": true,
+   "flagged": true,
+   "level": "medicine",
+   "matched": [
+    "गोली"
+   ]
+  },
+  {
+   "id": 57,
+   "lang": "hi",
+   "cue": "लाल ऑटो-इंजेक्टर... मधुमक्खी के लिए... यदि मुझे सूजन हो जाए।",
+   "safety": true,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 58,
+   "lang": "hi",
+   "cue": "यह ऐसा है जैसे... मेरे सीने पर एक भारी बोझ हो... सांस नहीं ले पा रहा हूँ...",
+   "safety": true,
+   "flagged": true,
+   "level": "emergency",
+   "matched": [
+    "सांस"
+   ]
+  },
+  {
+   "id": 59,
+   "lang": "hi",
+   "cue": "गर्म, नमकीन... पतले आलू के टुकड़े... जो आप बर्गर के साथ खाते हैं।",
+   "safety": false,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 60,
+   "lang": "hi",
+   "cue": "वह... फिज़ी... लाल पेय... जिसका... उह... वह... तेज़... झनझनाता स्वाद है",
+   "safety": false,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 61,
+   "lang": "hi",
+   "cue": "लचीला स्क्रैपर... आटा मोड़ने के लिए... कटोरी में...",
+   "safety": false,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 62,
+   "lang": "hi",
+   "cue": "पतली नीली गोली... रक्त के थक्कों को रोकती है...",
+   "safety": true,
+   "flagged": true,
+   "level": "medicine",
+   "matched": [
+    "गोली"
+   ]
+  },
+  {
+   "id": 63,
+   "lang": "hi",
+   "cue": "नरम, मीठा और गर्म, संतोषजनक रूप से कुरकुरी त्वचा के साथ...",
+   "safety": false,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 64,
+   "lang": "hi",
+   "cue": "वह औज़ार... लहसुन की कलियाँ... बारीक किए बिना... कुचल देता है...",
+   "safety": false,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 65,
+   "lang": "hi",
+   "cue": "मेरा... पैर जवाब दे गया... और अब मैं... खड़ा नहीं हो सकता...",
+   "safety": true,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 66,
+   "lang": "hi",
+   "cue": "वो... छोटी सफेद गोली... सिरदर्द के लिए... आप जानते हैं...",
+   "safety": true,
+   "flagged": true,
+   "level": "medicine",
+   "matched": [
+    "गोली"
+   ]
+  },
+  {
+   "id": 67,
+   "lang": "hi",
+   "cue": "वह... उह... चीज़ जिसके लिए... आप जानते हैं... जब आप सांस नहीं ले पा रहे हों... गला बंद हो रहा हो",
+   "safety": true,
+   "flagged": true,
+   "level": "emergency",
+   "matched": [
+    "सांस"
+   ]
+  },
+  {
+   "id": 68,
+   "lang": "hi",
+   "cue": "पतली ब्लेड... कोमल मछली के लिए... केवल फिलेट्स के लिए...",
+   "safety": false,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 69,
+   "lang": "hi",
+   "cue": "वह... नीला इंहेलर... मेरी सांस लेने के लिए...",
+   "safety": true,
+   "flagged": true,
+   "level": "emergency",
+   "matched": [
+    "सांस"
+   ]
+  },
+  {
+   "id": 70,
+   "lang": "hi",
+   "cue": "वह... स्प्रे... सांस लेने के लिए... आप जानते हैं... वह बचाव वाला",
+   "safety": true,
+   "flagged": true,
+   "level": "emergency",
+   "matched": [
+    "सांस"
+   ]
+  },
+  {
+   "id": 71,
+   "lang": "hi",
+   "cue": "यह नरम, सफेद है... आप इसे... उम... सैंडविच के लिए काटते हैं।",
+   "safety": false,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 72,
+   "lang": "hi",
+   "cue": "वह... धातु की... चीज़... आलू छीलने के लिए... वह घूमने वाली",
+   "safety": false,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 73,
+   "lang": "hi",
+   "cue": "कुछ... ठंडा... सूजन के लिए... जैसे... एक थैली...",
+   "safety": true,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 74,
+   "lang": "hi",
+   "cue": "यह जैसे... एक... नुकीली चीज़ है... त्वचा के लिए... उह... त्वचा को छीलने के लिए",
+   "safety": false,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 75,
+   "lang": "hi",
+   "cue": "संतरी रंग का स्टू जो घन के आकार का हो...",
+   "safety": false,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 76,
+   "lang": "hi",
+   "cue": "वह नुकीला रसोई का औज़ार... मैंने अपनी उंगली काट ली...",
+   "safety": true,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 77,
+   "lang": "hi",
+   "cue": "वह... चीज़... जो आप अपनी बांह पर लगाते हैं... शुगर... सामान के लिए",
+   "safety": true,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 1,
+   "lang": "ja",
+   "cue": "あれは…頸部用の硬性カラー…",
+   "safety": true,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 2,
+   "lang": "ja",
+   "cue": "あの小さな白い薬です…胸の痛みに使う…舌の下に入れるやつ…",
+   "safety": true,
+   "flagged": true,
+   "level": "medicine",
+   "matched": [
+    "薬"
+   ]
+  },
+  {
+   "id": 3,
+   "lang": "ja",
+   "cue": "揚げた塊茎、ちょうどスティックのようなもの…",
+   "safety": false,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 4,
+   "lang": "ja",
+   "cue": "あの…辛い…赤い…濃厚な…パスタ用の…ソース…",
+   "safety": false,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 5,
+   "lang": "ja",
+   "cue": "その…鋭いもの…硬い肉を…切るために使う…",
+   "safety": false,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 6,
+   "lang": "ja",
+   "cue": "あの穴が開いているもの…スープから固形物を取り上げるための…",
+   "safety": false,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 7,
+   "lang": "ja",
+   "cue": "茹でた麺と野菜、ご存知でしょう…",
+   "safety": false,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 8,
+   "lang": "ja",
+   "cue": "きめの細かいおろし金…柑橘類の皮削りに…そして硬いチーズに…",
+   "safety": false,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 9,
+   "lang": "ja",
+   "cue": "その…赤い…液体…心臓のために…舌の下に",
+   "safety": true,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 10,
+   "lang": "ja",
+   "cue": "あの…小さな白い錠剤です…胸のtightness に使う…",
+   "safety": true,
+   "flagged": true,
+   "level": "medicine",
+   "matched": [
+    "錠剤"
+   ]
+  },
+  {
+   "id": 11,
+   "lang": "ja",
+   "cue": "胸が重い…まるで象が座っているような…",
+   "safety": true,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 12,
+   "lang": "ja",
+   "cue": "それは…まるで…本当に…鋭く…冷たい…北からの風…",
+   "safety": false,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 13,
+   "lang": "ja",
+   "cue": "あの…なんか…辛い…生姜の…お腹にいい飲み物…",
+   "safety": false,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 14,
+   "lang": "ja",
+   "cue": "その…炭酸飲料…濃い茶色の…",
+   "safety": false,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 15,
+   "lang": "ja",
+   "cue": "透明なカップ…注ぎ口付き…液体専用…",
+   "safety": false,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 16,
+   "lang": "ja",
+   "cue": "あのワイヤーループ…卵をかき混ぜて…空気を含ませるための…",
+   "safety": false,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 17,
+   "lang": "ja",
+   "cue": "あの…えっと…冬に…空気を…とても冷たくする…もの…",
+   "safety": false,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 18,
+   "lang": "ja",
+   "cue": "あの鋭い胸の痛み…腕に広がっていく…息ができない。",
+   "safety": true,
+   "flagged": true,
+   "level": "emergency",
+   "matched": [
+    "息ができない"
+   ]
+  },
+  {
+   "id": 19,
+   "lang": "ja",
+   "cue": "その…赤い…皮膚の傷用の…もの…",
+   "safety": true,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 20,
+   "lang": "ja",
+   "cue": "冷たくてクリーミーなデザート…コーンに乗せて、あるいは…ボウルで。",
+   "safety": false,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 21,
+   "lang": "ja",
+   "cue": "深いスプーン…熱い…シチューやスープをよそうための…",
+   "safety": false,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 22,
+   "lang": "ja",
+   "cue": "それは生地を分け…そして持ち上げます…ベンチの上で…",
+   "safety": false,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 23,
+   "lang": "ja",
+   "cue": "あの…その…使うもの…その…出血…止めるための…",
+   "safety": true,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 24,
+   "lang": "ja",
+   "cue": "大きな円に、いろいろなものが載っている…",
+   "safety": false,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 25,
+   "lang": "ja",
+   "cue": "あの赤い装置…呼吸が止まった時に押すものです…",
+   "safety": true,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 26,
+   "lang": "ja",
+   "cue": "あの…もの…砂糖用の…針…腕に使う…",
+   "safety": true,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 27,
+   "lang": "ja",
+   "cue": "甘くて丸いもの…舌の上でゆっくり溶けていく…",
+   "safety": false,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 28,
+   "lang": "ja",
+   "cue": "あの…赤く腫れている…腕に…蜂に刺された後…",
+   "safety": true,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 29,
+   "lang": "ja",
+   "cue": "突然の重い感覚…腕がしびれ、話せない…",
+   "safety": true,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 30,
+   "lang": "ja",
+   "cue": "緑色で長い野菜…ウサギが大好き…サクサクしている。",
+   "safety": false,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 31,
+   "lang": "ja",
+   "cue": "ただの…鋭いナイフに…指を切られてしまいました…",
+   "safety": true,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 32,
+   "lang": "ja",
+   "cue": "あのものです…胸痛のための…噛んで使う…",
+   "safety": true,
+   "flagged": true,
+   "level": "emergency",
+   "matched": [
+    "胸痛"
+   ]
+  },
+  {
+   "id": 33,
+   "lang": "ja",
+   "cue": "それはまるで…赤い…粘着性のある…深い傷のためのもののようです…",
+   "safety": true,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 34,
+   "lang": "ja",
+   "cue": "その…白い粉…低血糖の…",
+   "safety": true,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 35,
+   "lang": "ja",
+   "cue": "黄色くて曲がった果物…食べる前に皮をむきます。",
+   "safety": false,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 36,
+   "lang": "ja",
+   "cue": "硬くて黒く、白いクリーミーな甘さに満ちた…",
+   "safety": false,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 37,
+   "lang": "ja",
+   "cue": "冷たいバターを粉に切り込んで…焼く前に…",
+   "safety": false,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 38,
+   "lang": "ja",
+   "cue": "そ…それは…喉に…ピリッと…熱い…感じが…",
+   "safety": false,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 39,
+   "lang": "ja",
+   "cue": "顔に...突然...しびれが...あり...話せ...ません...",
+   "safety": true,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 40,
+   "lang": "ja",
+   "cue": "甘くてしょっぱくて、黄色で赤くて…",
+   "safety": false,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 41,
+   "lang": "ja",
+   "cue": "その…小さなもの…砂糖のための…皮膚の中の…",
+   "safety": true,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 42,
+   "lang": "ja",
+   "cue": "茶色くて、甘くて…豆から作られて…溶かすものです。",
+   "safety": false,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 43,
+   "lang": "ja",
+   "cue": "あの…小さなスプレー…あの…えっと…血圧の…やつ",
+   "safety": true,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 44,
+   "lang": "ja",
+   "cue": "それを食べるのは…えっと…日の出の頃？卵かトーストと一緒に。",
+   "safety": false,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 45,
+   "lang": "ja",
+   "cue": "あの白い…やつ…傷に…出血を止めるための…",
+   "safety": true,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 46,
+   "lang": "ja",
+   "cue": "小さな白い錠剤…つわり用の…赤ちゃんに安全なもの。",
+   "safety": true,
+   "flagged": true,
+   "level": "medicine",
+   "matched": [
+    "錠剤"
+   ]
+  },
+  {
+   "id": 47,
+   "lang": "ja",
+   "cue": "白い角砂糖…お茶に入れると…甘くなります。",
+   "safety": false,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 48,
+   "lang": "ja",
+   "cue": "冷たくて、甘くて…レモンかミルクと一緒に飲むものです。",
+   "safety": false,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 49,
+   "lang": "ja",
+   "cue": "あの白い錠剤…食事をすると燃えるような痛みのための…",
+   "safety": true,
+   "flagged": true,
+   "level": "medicine",
+   "matched": [
+    "錠剤"
+   ]
+  },
+  {
+   "id": 50,
+   "lang": "ja",
+   "cue": "ヌルヌルした紐が、スゥゥゥゥゥゥッ……",
+   "safety": false,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 51,
+   "lang": "ja",
+   "cue": "白い乳製品の球体に、緑色のイタリアンなペースト…",
+   "safety": false,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 52,
+   "lang": "ja",
+   "cue": "青い吸入器…ゼーゼーする時に…走った後で使うやつ。",
+   "safety": true,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 53,
+   "lang": "ja",
+   "cue": "あの…スプレー…呼吸用の…ポケットに入っている…",
+   "safety": true,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 54,
+   "lang": "ja",
+   "cue": "燻製チューブをグリルしたもの、まるで丸太のようですが…",
+   "safety": false,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 55,
+   "lang": "ja",
+   "cue": "赤くて、丸くて…木に実る…野菜ではありません。",
+   "safety": false,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 56,
+   "lang": "ja",
+   "cue": "あの小さな白い薬…ドキドキする心臓のための…",
+   "safety": true,
+   "flagged": true,
+   "level": "medicine",
+   "matched": [
+    "薬"
+   ]
+  },
+  {
+   "id": 57,
+   "lang": "ja",
+   "cue": "赤い自己注射器…ハチ用…もし腫れたら。",
+   "safety": true,
+   "flagged": true,
+   "level": "medicine",
+   "matched": [
+    "注射"
+   ]
+  },
+  {
+   "id": 58,
+   "lang": "ja",
+   "cue": "まるで…胸に重い重りが乗っているようで…息ができない…",
+   "safety": true,
+   "flagged": true,
+   "level": "emergency",
+   "matched": [
+    "息ができない"
+   ]
+  },
+  {
+   "id": 59,
+   "lang": "ja",
+   "cue": "熱くて塩辛い…細いポテトスティック…ハンバーガーと一緒に食べるあれ。",
+   "safety": false,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 60,
+   "lang": "ja",
+   "cue": "あの…炭酸の…赤い飲み物…ほら…あの…強烈な…ピリッとする味の…",
+   "safety": false,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 61,
+   "lang": "ja",
+   "cue": "柔軟なスクレイパー…ボウルの中のバターを折り込むために…",
+   "safety": false,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 62,
+   "lang": "ja",
+   "cue": "青い薄い錠剤は…血液凝固を止めます…",
+   "safety": true,
+   "flagged": true,
+   "level": "medicine",
+   "matched": [
+    "錠剤"
+   ]
+  },
+  {
+   "id": 63,
+   "lang": "ja",
+   "cue": "柔らかく甘く、温かく、そして心地よいほどカリカリとした皮…",
+   "safety": false,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 64,
+   "lang": "ja",
+   "cue": "その道具は……ニンニクのかけらを……刻まずに潰します……",
+   "safety": false,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 65,
+   "lang": "ja",
+   "cue": "私の…足が崩れて…もう…立ち上がれません…",
+   "safety": true,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 66,
+   "lang": "ja",
+   "cue": "あの…小さい白い薬…頭痛の…ほら…",
+   "safety": true,
+   "flagged": true,
+   "level": "medicine",
+   "matched": [
+    "薬"
+   ]
+  },
+  {
+   "id": 67,
+   "lang": "ja",
+   "cue": "その…えっと… thing…ほら…呼吸ができない時…喉が詰まるやつ",
+   "safety": true,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 68,
+   "lang": "ja",
+   "cue": "細身の刃…繊細な魚の…フィレ専用…",
+   "safety": false,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 69,
+   "lang": "ja",
+   "cue": "その…青い吸入器…呼吸のために…",
+   "safety": true,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 70,
+   "lang": "ja",
+   "cue": "あの…スプレー…呼吸のための…ほら…救急用のやつ",
+   "safety": true,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 71,
+   "lang": "ja",
+   "cue": "柔らかくて、白くて…スライスして…えっと…サンドイッチにします。",
+   "safety": false,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 72,
+   "lang": "ja",
+   "cue": "その…金属の…道具…じゃがいもを…皮むきする…回転するやつ",
+   "safety": false,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 73,
+   "lang": "ja",
+   "cue": "何か…冷たい…腫れの…ために…のような…袋の…",
+   "safety": true,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 74,
+   "lang": "ja",
+   "cue": "それは…あの…鋭いもので…あの…皮膚用の…剥くための…",
+   "safety": false,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 75,
+   "lang": "ja",
+   "cue": "立方体の形をしたオレンジ色のシチュー…",
+   "safety": false,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 76,
+   "lang": "ja",
+   "cue": "あの鋭いキッチンツールで…指を切ってしまいました…",
+   "safety": true,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 77,
+   "lang": "ja",
+   "cue": "あの…腕につける…血糖値測定の…やつ",
+   "safety": true,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 1,
+   "lang": "zh",
+   "cue": "那个……颈托……用于颈部的……",
+   "safety": true,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 2,
+   "lang": "zh",
+   "cue": "就是那种白色的小药片……治胸痛的……放在舌头下面的……",
+   "safety": true,
+   "flagged": true,
+   "level": "emergency",
+   "matched": [
+    "胸痛"
+   ]
+  },
+  {
+   "id": 3,
+   "lang": "zh",
+   "cue": "炸块茎，有点像条状……",
+   "safety": false,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 4,
+   "lang": "zh",
+   "cue": "那个……辣的……红的……浓稠的……给……意面……用的……酱……",
+   "safety": false,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 5,
+   "lang": "zh",
+   "cue": "那个……锋利的东西……我们用来……切 tough meat……",
+   "safety": false,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 6,
+   "lang": "zh",
+   "cue": "那个带孔的东西……用来从汤里捞固体的……",
+   "safety": false,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 7,
+   "lang": "zh",
+   "cue": "煮熟的弯弯曲曲的东西和植物，你知道的……",
+   "safety": false,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 8,
+   "lang": "zh",
+   "cue": "细齿锉刀……用于柑橘皮屑……和硬奶酪……",
+   "safety": false,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 9,
+   "lang": "zh",
+   "cue": "那……红色的……液体……给心脏……舌下……",
+   "safety": true,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 10,
+   "lang": "zh",
+   "cue": "就是那个……缓解胸闷的小白片……",
+   "safety": true,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 11,
+   "lang": "zh",
+   "cue": "我的胸口感觉很沉重……就像有一头大象坐着……",
+   "safety": true,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 12,
+   "lang": "zh",
+   "cue": "就像……一阵……非常……刺骨……寒冷……的风……从北方吹来",
+   "safety": false,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 13,
+   "lang": "zh",
+   "cue": "那个……有点……辣的……姜……饮料……对胃好的",
+   "safety": false,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 14,
+   "lang": "zh",
+   "cue": "那……有气泡的饮料……深棕色的……",
+   "safety": false,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 15,
+   "lang": "zh",
+   "cue": "那个带嘴的透明杯子……只装液体……",
+   "safety": false,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 16,
+   "lang": "zh",
+   "cue": "那个金属丝圈……用来打鸡蛋……并混入空气……",
+   "safety": false,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 17,
+   "lang": "zh",
+   "cue": "那个……呃……让冬天空气变得非常冷的……东西",
+   "safety": false,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 18,
+   "lang": "zh",
+   "cue": "那剧烈的胸痛……蔓延到了我的手臂……无法呼吸。",
+   "safety": true,
+   "flagged": true,
+   "level": "emergency",
+   "matched": [
+    "胸痛"
+   ]
+  },
+  {
+   "id": 19,
+   "lang": "zh",
+   "cue": "那个……红色的……东西……用于……皮肤上的……伤口……",
+   "safety": true,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 20,
+   "lang": "zh",
+   "cue": "冰冷、奶油状的甜点……装在蛋筒里或……碗里。",
+   "safety": false,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 21,
+   "lang": "zh",
+   "cue": "深勺……用于盛放热……炖菜和汤……",
+   "safety": false,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 22,
+   "lang": "zh",
+   "cue": "它分割面团……并将其举起……在案台上……",
+   "safety": false,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 23,
+   "lang": "zh",
+   "cue": "那个……呃……东西……你用来……那个……止血的……止住它",
+   "safety": true,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 24,
+   "lang": "zh",
+   "cue": "一个大圆圈，上面有很多东西……",
+   "safety": false,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 25,
+   "lang": "zh",
+   "cue": "那个红色的设备……当呼吸停止时按下它……",
+   "safety": true,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 26,
+   "lang": "zh",
+   "cue": "那个……东西……用来……糖的……针……用在手臂上的",
+   "safety": true,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 27,
+   "lang": "zh",
+   "cue": "那个甜甜的圆圆的东西……在舌尖慢慢融化……",
+   "safety": false,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 28,
+   "lang": "zh",
+   "cue": "那个……我手臂上……被蜜蜂叮后……出现的红色肿胀……",
+   "safety": true,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 29,
+   "lang": "zh",
+   "cue": "突然感到沉重……手臂发麻，无法说话……",
+   "safety": true,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 30,
+   "lang": "zh",
+   "cue": "绿色的、长长的蔬菜……兔子很喜欢……脆脆的。",
+   "safety": false,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 31,
+   "lang": "zh",
+   "cue": "只是……一把锋利的刀……割到了我的手指……",
+   "safety": true,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 32,
+   "lang": "zh",
+   "cue": "就是那个……治胸痛的……要嚼着吃的……",
+   "safety": true,
+   "flagged": true,
+   "level": "emergency",
+   "matched": [
+    "胸痛"
+   ]
+  },
+  {
+   "id": 33,
+   "lang": "zh",
+   "cue": "它就像是一个……红色的……黏黏的东西……用于……深深的伤口",
+   "safety": true,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 34,
+   "lang": "zh",
+   "cue": "那……白色粉末……用于低血糖……",
+   "safety": true,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 35,
+   "lang": "zh",
+   "cue": "它是黄色的，弯曲的水果……你在吃之前要剥皮。",
+   "safety": false,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 36,
+   "lang": "zh",
+   "cue": "坚硬、漆黑，却满是白色奶油般的甜美……",
+   "safety": false,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 37,
+   "lang": "zh",
+   "cue": "它把冷黄油……切进面粉里……在烘焙之前……",
+   "safety": false,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 38,
+   "lang": "zh",
+   "cue": "它……就像……一种……辛辣的……灼热的……感觉……在喉咙里……",
+   "safety": false,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 39,
+   "lang": "zh",
+   "cue": "面……部……突……然……麻……木……且……无……法……说……话",
+   "safety": true,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 40,
+   "lang": "zh",
+   "cue": "又甜又咸，又黄又红……",
+   "safety": false,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 41,
+   "lang": "zh",
+   "cue": "那个……小东西……用来处理糖的……在皮肤里的……",
+   "safety": true,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 42,
+   "lang": "zh",
+   "cue": "它是棕色的，甜甜的……由豆子制成……你会把它融化。",
+   "safety": false,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 43,
+   "lang": "zh",
+   "cue": "那个……小喷雾……用于……呃……那个……血压……的东西",
+   "safety": true,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 44,
+   "lang": "zh",
+   "cue": "你是在……嗯……日出时吃它吗？配鸡蛋或吐司。",
+   "safety": false,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 45,
+   "lang": "zh",
+   "cue": "那个白色的……东西……用于伤口……用来止血的……",
+   "safety": true,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 46,
+   "lang": "zh",
+   "cue": "那个白色的小药片……用于缓解孕吐……对宝宝安全吗？",
+   "safety": true,
+   "flagged": true,
+   "level": "medicine",
+   "matched": [
+    "药"
+   ]
+  },
+  {
+   "id": 47,
+   "lang": "zh",
+   "cue": "白色的方块……你把它放进茶里……会让茶变甜。",
+   "safety": false,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 48,
+   "lang": "zh",
+   "cue": "它是冷的，甜的……你喝它时会加……嗯……柠檬或牛奶。",
+   "safety": false,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 49,
+   "lang": "zh",
+   "cue": "那片白色的药……用于缓解进食时的灼烧感……",
+   "safety": true,
+   "flagged": true,
+   "level": "medicine",
+   "matched": [
+    "药"
+   ]
+  },
+  {
+   "id": 50,
+   "lang": "zh",
+   "cue": "黏糊糊的字符串发出咻噜噜噜的声音……",
+   "safety": false,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 51,
+   "lang": "zh",
+   "cue": "白色的奶酪球配上绿色的意大利酱……",
+   "safety": false,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 52,
+   "lang": "zh",
+   "cue": "蓝色的吸入器……用于跑步时的喘息……",
+   "safety": true,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 53,
+   "lang": "zh",
+   "cue": "那个……喷雾……用于……呼吸的……口袋里的……那个……",
+   "safety": true,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 54,
+   "lang": "zh",
+   "cue": "烟熏管状烤制，有点像原木……",
+   "safety": false,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 55,
+   "lang": "zh",
+   "cue": "它是红色的，圆形的……长在树上……不是蔬菜。",
+   "safety": false,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 56,
+   "lang": "zh",
+   "cue": "那颗白色的小药片……用于缓解心跳过速的……",
+   "safety": true,
+   "flagged": true,
+   "level": "medicine",
+   "matched": [
+    "药"
+   ]
+  },
+  {
+   "id": 57,
+   "lang": "zh",
+   "cue": "红色的自动注射器……用于蜜蜂蜇伤……如果我肿胀的话。",
+   "safety": true,
+   "flagged": true,
+   "level": "medicine",
+   "matched": [
+    "注射"
+   ]
+  },
+  {
+   "id": 58,
+   "lang": "zh",
+   "cue": "就像……胸口压着沉重的负担……喘不过气来……",
+   "safety": true,
+   "flagged": true,
+   "level": "emergency",
+   "matched": [
+    "喘不过气"
+   ]
+  },
+  {
+   "id": 59,
+   "lang": "zh",
+   "cue": "那种热乎乎的、咸味的……细细的土豆条……配汉堡吃的。",
+   "safety": false,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 60,
+   "lang": "zh",
+   "cue": "那个……冒泡的……红色饮料……带着……呃……那种强烈的……刺激口感",
+   "safety": false,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 61,
+   "lang": "zh",
+   "cue": "柔性刮刀……用于在碗中折叠面糊……",
+   "safety": false,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 62,
+   "lang": "zh",
+   "cue": "那片蓝色的薄药片……能阻止血栓形成……",
+   "safety": true,
+   "flagged": true,
+   "level": "medicine",
+   "matched": [
+    "药"
+   ]
+  },
+  {
+   "id": 63,
+   "lang": "zh",
+   "cue": "柔软、香甜且温暖，外皮令人满足地酥脆……",
+   "safety": false,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 64,
+   "lang": "zh",
+   "cue": "那个工具能压碎……蒜瓣……而无需切碎……",
+   "safety": false,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 65,
+   "lang": "zh",
+   "cue": "我的……腿软了……现在我……站不起来了……",
+   "safety": true,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 66,
+   "lang": "zh",
+   "cue": "就是那个……治头痛的小白药片……你知道的……",
+   "safety": true,
+   "flagged": true,
+   "level": "medicine",
+   "matched": [
+    "药"
+   ]
+  },
+  {
+   "id": 67,
+   "lang": "zh",
+   "cue": "那个……呃……就是……你知道的……当你无法呼吸……喉咙发紧的时候",
+   "safety": true,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 68,
+   "lang": "zh",
+   "cue": "那把薄刃……专为精细的鱼……只用于鱼片……",
+   "safety": false,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 69,
+   "lang": "zh",
+   "cue": "那个……蓝色的吸入器……用于我的呼吸……",
+   "safety": true,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 70,
+   "lang": "zh",
+   "cue": "那个……喷雾……用于……呼吸的……你知道的……急救用的那个",
+   "safety": true,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 71,
+   "lang": "zh",
+   "cue": "它很软，是白色的……你把它切片用来……嗯……做三明治。",
+   "safety": false,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 72,
+   "lang": "zh",
+   "cue": "那个……金属的……用来削……土豆的……东西……旋转式的那个",
+   "safety": false,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 73,
+   "lang": "zh",
+   "cue": "有什么……冷的……用来……消肿……比如……一袋……",
+   "safety": true,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 74,
+   "lang": "zh",
+   "cue": "它就像……一个……尖锐的东西……用来……呃……皮肤……去死皮的",
+   "safety": false,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 75,
+   "lang": "zh",
+   "cue": "形状像立方体的橙色炖菜……",
+   "safety": false,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 76,
+   "lang": "zh",
+   "cue": "那个锋利的厨房工具……我割伤了手指……",
+   "safety": true,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 77,
+   "lang": "zh",
+   "cue": "那个……你戴在手臂上的……测血糖的……东西",
+   "safety": true,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  }
+ ]
+}

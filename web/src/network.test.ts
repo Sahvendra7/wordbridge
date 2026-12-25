@@ -10,14 +10,22 @@ let reply: () => Response = () => Response.json({ candidates: [{ content: { role
   sent.push({ url: String(url), body: JSON.parse(String(init.body)) });
   return reply();
 };
-const { ask, askCloudWithRetry, guessModel, cloudModel } = await import("./ai.ts");
+const { ask, askRawText, askCloudWithRetry, guessModel, cloudModel } = await import("./ai.ts");
 const { rescueRequest } = await import("./prompt.ts");
+const { phraseBuilderRequest, parsePhrasePack } = await import("./phrases.ts");
 const tpl = readFileSync(new URL("../../shared/prompt.txt", import.meta.url), "utf8");
 const reset = () => { sent.length = 0; };
 
 test("One is close / on-device only with no LanguageModel API (Safari, Firefox): zero requests", async () => {
   reset();
   await assert.rejects(ask(guessModel("ONLY_ON_DEVICE"), 'close to "coffee"'));
+  assert.equal(sent.length, 0);
+});
+
+test("on-device calls when the SDK builds no on-device adapter: zero requests", async () => {
+  reset();
+  (globalThis as any).LanguageModel = { availability: async () => "available", create: async () => ({}) };
+  try { await assert.rejects(ask(guessModel("ONLY_ON_DEVICE"), "p")); } finally { delete (globalThis as any).LanguageModel; }
   assert.equal(sent.length, 0);
 });
 
@@ -32,6 +40,32 @@ test("Send this once: exactly one request, whose text is the previewed prompt, w
   assert.ok(parts[0].includes(r.said) && r.turnedDown.every((w) => parts[0].includes(w)) && r.close.every((w) => parts[0].includes(w)));
   assert.doesNotMatch(JSON.stringify(sent[0].body), /meera/i);
   assert.deepEqual(g.cands, ["sugar", "honey"]);
+});
+
+test("Help me say it (Phrase Builder): exact previewed prompt is sent once with saved words redacted", async () => {
+  reset();
+  reply = () => Response.json({
+    candidates: [{
+      content: {
+        role: "model",
+        parts: [{ text: "SHORT: Pass the sugar.\nPOLITE: Could you pass the sugar?\nDETAILED: I would like some sugar for my tea.\nBACKUP: The sweet white crystals.\nFOLLOWUPS: tea, spoon, milk" }],
+      },
+      finishReason: "STOP",
+    }],
+  });
+  try {
+    const req = phraseBuilderRequest("sugar", "sweet stuff for Meera's tea", ["meera"]);
+    const res = await askRawText(cloudModel(), req.prompt);
+    assert.equal(sent.length, 1);
+    const parts = sent[0].body.contents.flatMap((c: any) => c.parts.map((p: any) => p.text));
+    assert.deepEqual(parts, [req.prompt]);
+    assert.doesNotMatch(JSON.stringify(sent[0].body), /meera/i);
+    const pack = parsePhrasePack(res.text, "sugar");
+    assert.equal(pack.short, "Pass the sugar.");
+    assert.deepEqual(pack.followUps, ["tea", "spoon", "milk"]);
+  } finally {
+    reply = () => Response.json({ candidates: [{ content: { role: "model", parts: [{ text: "sugar\nhoney" }] }, finishReason: "STOP" }] });
+  }
 });
 
 test("an abandoned lookup sends nothing", async () => {

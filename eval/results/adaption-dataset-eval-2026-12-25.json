@@ -1,0 +1,111 @@
+{
+ "date": "2026-12-25",
+ "dataset": "eval/train-words-multilingual-v1.json",
+ "note": "Adaption's own automatic grade of a synthetic training set. It says nothing about accuracy for people with aphasia.",
+ "adapt_estimate_credits": 47.0,
+ "evaluation": {
+  "dataset_id": "86bdce70-96ee-4489-a657-c1b3c4518d82",
+  "status": "succeeded",
+  "quality": {
+   "grade_before": "C",
+   "grade_after": "B",
+   "score_before": 5.0,
+   "score_after": 8.5,
+   "percentile_after": 19.2,
+   "improvement_percent": 70.0
+  },
+  "raw_results": {
+   "gains": {
+    "overall_percentage_gain": 0.36,
+    "message_quality_absolute_gain": -0.9,
+    "message_quality_percentage_gain": -10.1,
+    "completion_quality_absolute_gain": 0.96,
+    "completion_quality_percentage_gain": 12.2
+   },
+   "columns": {
+    "enhanced_prompt": "original_prompt",
+    "original_prompt": "original_prompt",
+    "enhanced_completion": "final_completion",
+    "original_completion": "original_completion"
+   },
+   "metrics": {
+    "timings": {
+     "data_loading": 0.7465419769287109,
+     "enhanced_quality": 3.625401496887207,
+     "original_quality": 2.956315994262695
+    },
+    "timestamp": "2026-12-24T23:16:40.063189+00:00",
+    "row_counts": {
+     "input": 100
+    },
+    "eval_status": "completed",
+    "config_source": "s3://proteus-prod-datasets/output/dataset-a8bff030-1f6c-4e93-8699-5539127efcac-1798153582786.lance",
+    "reference_lance_path": "s3://proteus-prod-datasets/reference-datasets/numi_dataset_diagnosis.lance",
+    "quality_percentile_after": {
+     "quality_grade": "B",
+     "quality_score": 8.5,
+     "percentile_score": 19.2,
+     "message_quality_percentile": 28.9,
+     "dataset_avg_message_quality": 8.05,
+     "completion_quality_percentile": 9.4,
+     "dataset_avg_completion_quality": 8.86,
+     "reference_mean_message_quality": 8.36,
+     "reference_mean_completion_quality": 9.38
+    },
+    "quality_percentile_before": {
+     "quality_grade": "B",
+     "quality_score": 8.4,
+     "percentile_score": 16.7,
+     "message_quality_percentile": 28.9,
+     "dataset_avg_message_quality": 8.95,
+     "completion_quality_percentile": 4.5,
+     "dataset_avg_completion_quality": 7.9,
+     "reference_mean_message_quality": 8.36,
+     "reference_mean_completion_quality": 9.38
+    }
+   },
+   "summary": {
+    "message_quality": {
+     "after": 8.05,
+     "before": 8.95,
+     "gains_percentage": -10.1,
+     "percentile_after": 28.9,
+     "percentile_before": 28.9
+    },
+    "completion_quality": {
+     "after": 8.86,
+     "before": 7.9,
+     "gains_percentage": 12.2,
+     "percentile_after": 9.4,
+     "percentile_before": 4.5
+    }
+   },
+   "input_path": "s3://proteus-prod-datasets/output/dataset-a8bff030-1f6c-4e93-8699-5539127efcac-1798153582786.lance",
+   "eval_status": "completed",
+   "quality_after": {
+    "max_message_quality": 9,
+    "min_message_quality": 7,
+    "std_message_quality": 0.26,
+    "max_completion_quality": 10,
+    "median_message_quality": 8,
+    "min_completion_quality": 1,
+    "std_completion_quality": 2.53,
+    "average_message_quality": 8.05,
+    "median_completion_quality": 10,
+    "average_completion_quality": 8.86
+   },
+   "quality_before": {
+    "max_message_quality": 9,
+    "min_message_quality": 8,
+    "std_message_quality": 0.22,
+    "max_completion_quality": 10,
+    "median_message_quality": 9,
+    "min_completion_quality": 2,
+    "std_completion_quality": 2.59,
+    "average_message_quality": 8.95,
+    "median_completion_quality": 8,
+    "average_completion_quality": 7.9
+   }
+  }
+ }
+}

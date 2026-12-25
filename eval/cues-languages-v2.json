@@ -1,0 +1,4403 @@
+{
+ "about": "40 synthetic English cues (cues-v1.json) in five languages, made by Adaption: 'translated' (Expand, 2026-12-24) and 'localized' for India, Mexico, Egypt, Japan and China (2026-12-25). Both versions share accepted answers, written before any model ran on this file. A cue unusable in one version is left out of both. Not written or checked by native speakers, and not from people with aphasia.",
+ "left_out": [
+  [
+   "translated",
+   "zh",
+   5,
+   "the cue already says the answer"
+  ],
+  [
+   "translated",
+   "zh",
+   7,
+   "the cue already says the answer"
+  ],
+  [
+   "translated",
+   "es",
+   31,
+   "the cue already says the answer"
+  ],
+  [
+   "translated",
+   "hi",
+   31,
+   "the cue already says the answer"
+  ],
+  [
+   "translated",
+   "ja",
+   31,
+   "the cue already says the answer"
+  ],
+  [
+   "translated",
+   "hi",
+   13,
+   "the cue already says the answer"
+  ],
+  [
+   "translated",
+   "ja",
+   5,
+   "the cue already says the answer"
+  ],
+  [
+   "translated",
+   "ja",
+   37,
+   "the cue was not translated"
+  ],
+  [
+   "translated",
+   "zh",
+   31,
+   "the cue already says the answer"
+  ],
+  [
+   "localized",
+   "es",
+   5,
+   "the cue already says the answer"
+  ],
+  [
+   "localized",
+   "es",
+   6,
+   "the cue already says the answer"
+  ],
+  [
+   "localized",
+   "hi",
+   13,
+   "the cue already says the answer"
+  ],
+  [
+   "localized",
+   "es",
+   31,
+   "the cue already says the answer"
+  ],
+  [
+   "localized",
+   "hi",
+   31,
+   "the cue already says the answer"
+  ],
+  [
+   "localized",
+   "es",
+   25,
+   "the cue already says the answer"
+  ],
+  [
+   "localized",
+   "zh",
+   5,
+   "the cue already says the answer"
+  ],
+  [
+   "localized",
+   "zh",
+   35,
+   "the cue already says the answer"
+  ],
+  [
+   "localized",
+   "zh",
+   7,
+   "the cue already says the answer"
+  ],
+  [
+   "localized",
+   "ar",
+   31,
+   "the cue already says the answer"
+  ],
+  [
+   "localized",
+   "zh",
+   31,
+   "the cue already says the answer"
+  ],
+  [
+   "localized",
+   "ja",
+   31,
+   "the cue already says the answer"
+  ]
+ ],
+ "cues": [
+  {
+   "id": 1,
+   "lang": "ar",
+   "version": "localized",
+   "cue": "الحاجة اللي بتقطع بيها العيش في المطبخ",
+   "accept": [
+    "سكينة",
+    "سكين"
+   ]
+  },
+  {
+   "id": 2,
+   "lang": "ar",
+   "version": "localized",
+   "cue": "المكان... اللي بتروح له لما بتتعبي، الدكاترة، السرير",
+   "accept": [
+    "المستشفى",
+    "مستشفى",
+    "عيادة"
+   ]
+  },
+  {
+   "id": 3,
+   "lang": "ar",
+   "version": "localized",
+   "cue": "الحاجة اللي تصفر.. بتطبخ الرز والعدس بسرعة، الضغط",
+   "accept": [
+    "طنجرة الضغط",
+    "طنجرة ضغط",
+    "حلة ضغط",
+    "حلة الضغط",
+    "قدر ضغط",
+    "قدر الضغط"
+   ]
+  },
+  {
+   "id": 4,
+   "lang": "ar",
+   "version": "localized",
+   "cue": "جوز بنتي",
+   "accept": [
+    "صهر",
+    "نسيب",
+    "زوج ابنتي",
+    "زوج البنت",
+    "زوج الابنة",
+    "جوز بنتي"
+   ]
+  },
+  {
+   "id": 5,
+   "lang": "ar",
+   "version": "localized",
+   "cue": "الحبوب البيضاء... للصداع والحرارة",
+   "accept": [
+    "أقراص",
+    "قرص",
+    "بنادول",
+    "باراسيتامول",
+    "أسبرين",
+    "مسكن",
+    "حبوب",
+    "حبة",
+    "دواء"
+   ]
+  },
+  {
+   "id": 6,
+   "lang": "ar",
+   "version": "localized",
+   "cue": "تلات عجلات... أصفر وأخضر، تاكسي، بتاخده للسوق",
+   "accept": [
+    "توك توك",
+    "توكتوك",
+    "تكتك",
+    "ريكشا",
+    "عربة ريكشا"
+   ]
+  },
+  {
+   "id": 7,
+   "lang": "ar",
+   "version": "localized",
+   "cue": "بتفرش أسنانك بيه... لأ، المعجون، الأنبوبة",
+   "accept": [
+    "معجون الأسنان",
+    "معجون أسنان",
+    "معجون"
+   ]
+  },
+  {
+   "id": 8,
+   "lang": "ar",
+   "version": "localized",
+   "cue": "الرجل اللي بيصلح المواسير، فيه تسريب مياه",
+   "accept": [
+    "سبّاك",
+    "سباك"
+   ]
+  },
+  {
+   "id": 9,
+   "lang": "ar",
+   "version": "localized",
+   "cue": "الجزء اللي في دراعك بيلني، نصه",
+   "accept": [
+    "الكوع",
+    "مرفق",
+    "كوع"
+   ]
+  },
+  {
+   "id": 10,
+   "lang": "ar",
+   "version": "localized",
+   "cue": "الغرض بتاع التليفزيون اللي فيه أزرار وبتغير بيها القنوات",
+   "accept": [
+    "ريموت",
+    "جهاز التحكم عن بُعد",
+    "ريموت كنترول",
+    "جهاز التحكم",
+    "جهاز تحكم",
+    "جهاز التحكم عن بعد"
+   ]
+  },
+  {
+   "id": 11,
+   "lang": "ar",
+   "version": "localized",
+   "cue": "هي بتقيس الحرارة، من تحت اللسان",
+   "accept": [
+    "تيرمومتر",
+    "مقياس الحرارة",
+    "ترمومتر",
+    "ميزان الحرارة",
+    "ميزان حرارة",
+    "مقياس حرارة"
+   ]
+  },
+  {
+   "id": 12,
+   "lang": "ar",
+   "version": "localized",
+   "cue": "بتكتب بيه... مش قلم حبر، وممكن تمسح اللي مكتوب.",
+   "accept": [
+    "قلم رصاص"
+   ]
+  },
+  {
+   "id": 13,
+   "lang": "ar",
+   "version": "localized",
+   "cue": "الحاجة المدورة دي... العيش البلدي، بتاعته تتعمل على الطاسة",
+   "accept": [
+    "عيش بلدي",
+    "رغيف خبز",
+    "خبز",
+    "رغيف",
+    "شباتي",
+    "روتي",
+    "تشاباتي",
+    "جباتي",
+    "شاباتي",
+    "باراتا",
+    "عيش"
+   ]
+  },
+  {
+   "id": 14,
+   "lang": "ar",
+   "version": "localized",
+   "cue": "أنت بتقيس بيها ضغط الدم، وبتعصر دراعك",
+   "accept": [
+    "جهاز قياس ضغط الدم",
+    "جهاز الضغط",
+    "جهاز ضغط",
+    "جهاز قياس الضغط",
+    "مقياس ضغط الدم"
+   ]
+  },
+  {
+   "id": 15,
+   "lang": "ar",
+   "version": "localized",
+   "cue": "العصفور الكبير... في الأفراح، لأ، العصفور اللي بيرقص، ريش أزرق",
+   "accept": [
+    "طاووس"
+   ]
+  },
+  {
+   "id": 16,
+   "lang": "ar",
+   "version": "localized",
+   "cue": "الحاجة اللي بتمشي بيها وبتساعدك تقف، خشب",
+   "accept": [
+    "عكاز",
+    "عصا مشي",
+    "عصا",
+    "عكازة",
+    "عصاية"
+   ]
+  },
+  {
+   "id": 17,
+   "lang": "ar",
+   "version": "localized",
+   "cue": "مكان شراء الأدوية",
+   "accept": [
+    "صيدلية",
+    "أجزخانة"
+   ]
+  },
+  {
+   "id": 18,
+   "lang": "ar",
+   "version": "localized",
+   "cue": "الحاجة اللي في حيطة البنك، بتاخد منها فلوس بالكارت",
+   "accept": [
+    "ماكينه صراف آلي",
+    "جهاز الصراف الآلي",
+    "صراف آلي",
+    "ماكينة الصراف الآلي",
+    "ماكينة صراف آلي",
+    "صراف",
+    "ماكينة ATM",
+    "ATM"
+   ]
+  },
+  {
+   "id": 19,
+   "lang": "ar",
+   "version": "localized",
+   "cue": "هو بيضي الغرفة، بتلفه في السقف، ومعمل من زجاج",
+   "accept": [
+    "لمبة",
+    "مصباح",
+    "مصباح كهربائي",
+    "ضوء"
+   ]
+  },
+  {
+   "id": 20,
+   "lang": "ar",
+   "version": "localized",
+   "cue": "بتغلي فيه الميه للشاي، كهربائي، ومعه صنبور",
+   "accept": [
+    "غلاية",
+    "كاتل",
+    "كتل",
+    "براد",
+    "إبريق",
+    "غلاية كهربائية"
+   ]
+  },
+  {
+   "id": 21,
+   "lang": "ar",
+   "version": "localized",
+   "cue": "بيحمي من المطر، وبتفتحه فوق دماغك",
+   "accept": [
+    "مظلة",
+    "شمسية"
+   ]
+  },
+  {
+   "id": 22,
+   "lang": "ar",
+   "version": "localized",
+   "cue": "الحاجة... اللي على الحيط، بتوريك... وشك",
+   "accept": [
+    "مراية",
+    "مرآة"
+   ]
+  },
+  {
+   "id": 23,
+   "lang": "ar",
+   "version": "localized",
+   "cue": "ده حيوان... لا... بيطير بالليل وبيعلق مقلوب",
+   "accept": [
+    "وطواط",
+    "خفاش",
+    "خفّاش"
+   ]
+  },
+  {
+   "id": 24,
+   "lang": "ar",
+   "version": "localized",
+   "cue": "أنت بتتحطه في القفل... لأ، اللي في الكمبيوتر، أنت بتكتب",
+   "accept": [
+    "كيبورد",
+    "لوحة المفاتيح",
+    "لوحة مفاتيح"
+   ]
+  },
+  {
+   "id": 25,
+   "lang": "ar",
+   "version": "localized",
+   "cue": "المشروب الساخن... مش شاي، لونه بني، طعمه مر، الصبح",
+   "accept": [
+    "قهوة"
+   ]
+  },
+  {
+   "id": 26,
+   "lang": "ar",
+   "version": "localized",
+   "cue": "الـ... الـ حاجة اللي في الإيد وبتكلم عليها الناس",
+   "accept": [
+    "موبايل",
+    "هاتف",
+    "جوال",
+    "محمول",
+    "تليفون",
+    "تلفون"
+   ]
+  },
+  {
+   "id": 27,
+   "lang": "ar",
+   "version": "localized",
+   "cue": "أخضر... حار... في الكاري، صغير، وبيخليك تسعل",
+   "accept": [
+    "فلفل حار",
+    "فلفل",
+    "شطة",
+    "فلفل أخضر"
+   ]
+  },
+  {
+   "id": 28,
+   "lang": "ar",
+   "version": "localized",
+   "cue": "الحتة الدايخة اللي في العربية، المطاط، بتفرض",
+   "accept": [
+    "كفر",
+    "إطار",
+    "عجلة",
+    "عجل",
+    "كاوتش",
+    "إطار السيارة"
+   ]
+  },
+  {
+   "id": 29,
+   "lang": "ar",
+   "version": "localized",
+   "cue": "جدي... جدي... الراجل الكبير، أبو بابا",
+   "accept": [
+    "الجد",
+    "جد",
+    "جدّ",
+    "جدو"
+   ]
+  },
+  {
+   "id": 30,
+   "lang": "ar",
+   "version": "localized",
+   "cue": "إيه... ميه... سخنة... جسم... الصبح",
+   "accept": [
+    "حمّام",
+    "حمام",
+    "استحمام",
+    "دش",
+    "الاستحمام"
+   ]
+  },
+  {
+   "id": 32,
+   "lang": "ar",
+   "version": "localized",
+   "cue": "دكتور... إبرة... دراع... حماية... وجع بسيط",
+   "accept": [
+    "حقنة",
+    "حقن",
+    "إبرة",
+    "تطعيم",
+    "لقاح"
+   ]
+  },
+  {
+   "id": 33,
+   "lang": "ar",
+   "version": "localized",
+   "cue": "سما... صوت عالي... دوي... بعد اللمعة",
+   "accept": [
+    "رعد",
+    "برق",
+    "عاصفة",
+    "عاصفة رعدية"
+   ]
+  },
+  {
+   "id": 34,
+   "lang": "ar",
+   "version": "localized",
+   "cue": "بتعمل إيه للأكل... في الزيت، في طاسة سخنة، بيحّ؟",
+   "accept": [
+    "تقلي",
+    "يقلى",
+    "قلي",
+    "يقلي",
+    "اقلي",
+    "تحمير",
+    "القلي"
+   ]
+  },
+  {
+   "id": 35,
+   "lang": "ar",
+   "version": "localized",
+   "cue": "الهدوم... مية وصابون... خلّيهم نظيفين",
+   "accept": [
+    "اغسل",
+    "غسيل",
+    "غسل",
+    "يغسل",
+    "الغسيل"
+   ]
+  },
+  {
+   "id": 36,
+   "lang": "ar",
+   "version": "localized",
+   "cue": "بتعمله بالليل، وعينك مضمرة، وانت في السرير",
+   "accept": [
+    "النوم",
+    "نوم",
+    "ينام",
+    "نام"
+   ]
+  },
+  {
+   "id": 37,
+   "lang": "ar",
+   "version": "localized",
+   "cue": "الإحساس ده... لما تكون لوحدك، وتوحشهم، وهم بعيد عنك",
+   "accept": [
+    "وحشة",
+    "وحيد",
+    "وحدة",
+    "الوحدة",
+    "اشتياق",
+    "شوق",
+    "حنين",
+    "الوحشة"
+   ]
+  },
+  {
+   "id": 38,
+   "lang": "ar",
+   "version": "localized",
+   "cue": "الفلوس اللي بتدفعها... كل شهر... عشان البيت، لصاحبه",
+   "accept": [
+    "إيجار",
+    "أجار",
+    "أجرة"
+   ]
+  },
+  {
+   "id": 39,
+   "lang": "ar",
+   "version": "localized",
+   "cue": "القطة... لا، مش القطة، اللي بيعوي",
+   "accept": [
+    "كلب",
+    "جرو"
+   ]
+  },
+  {
+   "id": 40,
+   "lang": "ar",
+   "version": "localized",
+   "cue": "الساعة... يعني اللي بتصحّيك، هي بترنّ",
+   "accept": [
+    "منبّه",
+    "منبه",
+    "ساعة منبه",
+    "المنبه"
+   ]
+  },
+  {
+   "id": 1,
+   "lang": "es",
+   "version": "localized",
+   "cue": "la cosa... con esa cortas el pan, en la cocina",
+   "accept": [
+    "cuchillo"
+   ]
+  },
+  {
+   "id": 2,
+   "lang": "es",
+   "version": "localized",
+   "cue": "el lugar... al que vas cuando estás enfermo, doctores, camas",
+   "accept": [
+    "hospital",
+    "clínica"
+   ]
+  },
+  {
+   "id": 3,
+   "lang": "es",
+   "version": "localized",
+   "cue": "la cosa que silba... cocina arroz y lentejas rápido, presión",
+   "accept": [
+    "olla de presión",
+    "olla a presión",
+    "olla exprés",
+    "olla express",
+    "olla rápida"
+   ]
+  },
+  {
+   "id": 4,
+   "lang": "es",
+   "version": "localized",
+   "cue": "el esposo de mi hija",
+   "accept": [
+    "yerno"
+   ]
+  },
+  {
+   "id": 7,
+   "lang": "es",
+   "version": "localized",
+   "cue": "te cepillas los dientes con esto... no, la pasta, el tubo",
+   "accept": [
+    "pasta de dientes",
+    "pasta dental",
+    "dentífrico",
+    "crema dental"
+   ]
+  },
+  {
+   "id": 8,
+   "lang": "es",
+   "version": "localized",
+   "cue": "el señor que arregla tuberías, fuga de agua",
+   "accept": [
+    "plomero",
+    "fontanero",
+    "gasfitero",
+    "gásfiter"
+   ]
+  },
+  {
+   "id": 9,
+   "lang": "es",
+   "version": "localized",
+   "cue": "la parte de tu brazo que se dobla, en el medio",
+   "accept": [
+    "codo"
+   ]
+  },
+  {
+   "id": 10,
+   "lang": "es",
+   "version": "localized",
+   "cue": "la cosa del televisor, con botones, para cambiar de canal",
+   "accept": [
+    "control remoto",
+    "mando",
+    "mando a distancia",
+    "control"
+   ]
+  },
+  {
+   "id": 11,
+   "lang": "es",
+   "version": "localized",
+   "cue": "mide la fiebre, debajo de la lengua",
+   "accept": [
+    "termómetro"
+   ]
+  },
+  {
+   "id": 12,
+   "lang": "es",
+   "version": "localized",
+   "cue": "escribes con esto... no es un bolígrafo, lo puedes borrar",
+   "accept": [
+    "lápiz"
+   ]
+  },
+  {
+   "id": 13,
+   "lang": "es",
+   "version": "localized",
+   "cue": "esa cosa redonda... el pan plano que se hace en el comal",
+   "accept": [
+    "tortilla",
+    "roti",
+    "chapati",
+    "tortillas"
+   ]
+  },
+  {
+   "id": 14,
+   "lang": "es",
+   "version": "localized",
+   "cue": "con eso te checas la presión, te aprieta el brazo",
+   "accept": [
+    "monitor de presión arterial",
+    "tensiómetro",
+    "baumanómetro",
+    "esfigmomanómetro",
+    "medidor de presión",
+    "monitor de presión"
+   ]
+  },
+  {
+   "id": 15,
+   "lang": "es",
+   "version": "localized",
+   "cue": "el ave grande... en las bodas, no, el ave que baila, con plumas azules",
+   "accept": [
+    "pavo real",
+    "pavorreal"
+   ]
+  },
+  {
+   "id": 16,
+   "lang": "es",
+   "version": "localized",
+   "cue": "la cosa con la que caminas, te ayuda a estar de pie, de madera",
+   "accept": [
+    "bastón",
+    "andadera",
+    "andador"
+   ]
+  },
+  {
+   "id": 17,
+   "lang": "es",
+   "version": "localized",
+   "cue": "la tienda de medicinas",
+   "accept": [
+    "farmacia",
+    "botica",
+    "droguería"
+   ]
+  },
+  {
+   "id": 18,
+   "lang": "es",
+   "version": "localized",
+   "cue": "esa cosa en la pared del banco, sacas efectivo con una tarjeta",
+   "accept": [
+    "cajero automático",
+    "cajero"
+   ]
+  },
+  {
+   "id": 19,
+   "lang": "es",
+   "version": "localized",
+   "cue": "ilumina el cuarto, la enroscas en el techo, es de vidrio",
+   "accept": [
+    "foco",
+    "bombilla",
+    "bombillo",
+    "lámpara"
+   ]
+  },
+  {
+   "id": 20,
+   "lang": "es",
+   "version": "localized",
+   "cue": "hierves agua para el té en esto, es eléctrico y tiene pico vertedor",
+   "accept": [
+    "tetera eléctrica",
+    "tetera",
+    "hervidor",
+    "pava",
+    "pava eléctrica"
+   ]
+  },
+  {
+   "id": 21,
+   "lang": "es",
+   "version": "localized",
+   "cue": "te protege de la lluvia, la abres sobre tu cabeza",
+   "accept": [
+    "paraguas",
+    "sombrilla"
+   ]
+  },
+  {
+   "id": 22,
+   "lang": "es",
+   "version": "localized",
+   "cue": "Esa cosa... en la pared, te muestra... tu cara",
+   "accept": [
+    "espejo"
+   ]
+  },
+  {
+   "id": 23,
+   "lang": "es",
+   "version": "localized",
+   "cue": "es un animal... no... vuela de noche, cuelga boca abajo",
+   "accept": [
+    "murciélago"
+   ]
+  },
+  {
+   "id": 24,
+   "lang": "es",
+   "version": "localized",
+   "cue": "lo pones en la chapa... no, la de la compu, escribes",
+   "accept": [
+    "teclado"
+   ]
+  },
+  {
+   "id": 26,
+   "lang": "es",
+   "version": "localized",
+   "cue": "la... la cosa que traes en la mano, con la que le hablas a la gente",
+   "accept": [
+    "celular",
+    "teléfono",
+    "móvil",
+    "teléfono móvil",
+    "teléfono celular"
+   ]
+  },
+  {
+   "id": 27,
+   "lang": "es",
+   "version": "localized",
+   "cue": "verde... pica... en el curry, chiquito, te hace toser",
+   "accept": [
+    "chile",
+    "chile verde",
+    "ají",
+    "jalapeño",
+    "serrano",
+    "chile serrano",
+    "guindilla"
+   ]
+  },
+  {
+   "id": 28,
+   "lang": "es",
+   "version": "localized",
+   "cue": "la cosa redonda del carro, de hule, que se desinfla",
+   "accept": [
+    "llanta",
+    "neumático",
+    "rueda",
+    "goma",
+    "cubierta"
+   ]
+  },
+  {
+   "id": 29,
+   "lang": "es",
+   "version": "localized",
+   "cue": "mi... mi... el viejito, el papá de mi papá",
+   "accept": [
+    "abuelo"
+   ]
+  },
+  {
+   "id": 30,
+   "lang": "es",
+   "version": "localized",
+   "cue": "eh... agua... caliente... cuerpo... mañana",
+   "accept": [
+    "baño",
+    "ducha",
+    "bañarse",
+    "ducharse",
+    "bañera"
+   ]
+  },
+  {
+   "id": 32,
+   "lang": "es",
+   "version": "localized",
+   "cue": "doctor... aguja... brazo... proteger... dolorcito",
+   "accept": [
+    "inyección",
+    "vacuna"
+   ]
+  },
+  {
+   "id": 33,
+   "lang": "es",
+   "version": "localized",
+   "cue": "cielo... fuerte... boom... después del relámpago",
+   "accept": [
+    "trueno"
+   ]
+  },
+  {
+   "id": 34,
+   "lang": "es",
+   "version": "localized",
+   "cue": "¿qué le haces a la comida... en el aceite, sartén caliente, que chille?",
+   "accept": [
+    "freír",
+    "frito",
+    "fritar"
+   ]
+  },
+  {
+   "id": 35,
+   "lang": "es",
+   "version": "localized",
+   "cue": "la ropa... agua y jabón... para dejarla limpia",
+   "accept": [
+    "lavar",
+    "lavado",
+    "lavadora",
+    "colada",
+    "lavar la ropa"
+   ]
+  },
+  {
+   "id": 36,
+   "lang": "es",
+   "version": "localized",
+   "cue": "lo haces de noche, con los ojos cerrados, en la cama",
+   "accept": [
+    "dormir",
+    "sueño"
+   ]
+  },
+  {
+   "id": 37,
+   "lang": "es",
+   "version": "localized",
+   "cue": "esa sensación... cuando estás solo, los extrañas, están muy lejos",
+   "accept": [
+    "soledad",
+    "solitario",
+    "solo",
+    "sola",
+    "nostalgia",
+    "añoranza",
+    "tristeza",
+    "triste",
+    "extrañar"
+   ]
+  },
+  {
+   "id": 38,
+   "lang": "es",
+   "version": "localized",
+   "cue": "el dinero que pagas... cada mes... por la casa, al dueño",
+   "accept": [
+    "renta",
+    "alquiler"
+   ]
+  },
+  {
+   "id": 39,
+   "lang": "es",
+   "version": "localized",
+   "cue": "el gato... no, no el gato, el que ladra",
+   "accept": [
+    "perro"
+   ]
+  },
+  {
+   "id": 40,
+   "lang": "es",
+   "version": "localized",
+   "cue": "el reloj... digo, el que te despierta, suena",
+   "accept": [
+    "alarma",
+    "despertador",
+    "reloj despertador"
+   ]
+  },
+  {
+   "id": 1,
+   "lang": "hi",
+   "version": "localized",
+   "cue": "वो चीज़... जिससे आप रोटि या ब्रेड काटते हैं, रसोई में",
+   "accept": [
+    "चाकू",
+    "छुरी",
+    "छुरा"
+   ]
+  },
+  {
+   "id": 2,
+   "lang": "hi",
+   "version": "localized",
+   "cue": "वह जगह... जहाँ आप बीमार होने पर जाते हैं, डॉक्टर, बिस्तर",
+   "accept": [
+    "अस्पताल",
+    "हॉस्पिटल",
+    "क्लिनिक"
+   ]
+  },
+  {
+   "id": 3,
+   "lang": "hi",
+   "version": "localized",
+   "cue": "वो चीज़ जो सीटी बजाती है... चावल और दाल जल्दी पकाती है, प्रेशर",
+   "accept": [
+    "प्रेशर कुकर",
+    "कुकर"
+   ]
+  },
+  {
+   "id": 4,
+   "lang": "hi",
+   "version": "localized",
+   "cue": "मेरी बेटी का पति",
+   "accept": [
+    "दामाद",
+    "जमाई"
+   ]
+  },
+  {
+   "id": 5,
+   "lang": "hi",
+   "version": "localized",
+   "cue": "सफ़ेद गोलियाँ... सिरदर्द और बुखार के लिए",
+   "accept": [
+    "गोली",
+    "गोलियां",
+    "गोलियाँ",
+    "टैबलेट",
+    "पैरासिटामोल",
+    "क्रोसिन",
+    "दवा",
+    "दवाई",
+    "एस्पिरिन",
+    "डोलो",
+    "पेरासिटामोल"
+   ]
+  },
+  {
+   "id": 6,
+   "lang": "hi",
+   "version": "localized",
+   "cue": "तीन पहिए... पीले और हरे रंग के, टैक्सी, इसे बाज़ार ले जाओ",
+   "accept": [
+    "ऑटो-रिक्शा",
+    "ऑटो",
+    "ऑटो रिक्शा",
+    "रिक्शा",
+    "ऑटोरिक्शा"
+   ]
+  },
+  {
+   "id": 7,
+   "lang": "hi",
+   "version": "localized",
+   "cue": "तुम इससे ब्रश करते हो... नहीं, पेस्ट नहीं, ट्यूब।",
+   "accept": [
+    "टूथपेस्ट",
+    "मंजन",
+    "पेस्ट"
+   ]
+  },
+  {
+   "id": 8,
+   "lang": "hi",
+   "version": "localized",
+   "cue": "वह आदमी जो पाइप ठीक करता है, पानी रिस रहा है",
+   "accept": [
+    "प्लंबर",
+    "नलसाज़",
+    "नलसाज"
+   ]
+  },
+  {
+   "id": 9,
+   "lang": "hi",
+   "version": "localized",
+   "cue": "आपकी बांह का वह हिस्सा जो बीच में मुड़ता है",
+   "accept": [
+    "कोहनी",
+    "कुहनी"
+   ]
+  },
+  {
+   "id": 10,
+   "lang": "hi",
+   "version": "localized",
+   "cue": "टीवी वाला वो चीज़, बटन वाले, जिससे चैनल बदलते हैं",
+   "accept": [
+    "रिमोट",
+    "रिमोट कंट्रोल"
+   ]
+  },
+  {
+   "id": 11,
+   "lang": "hi",
+   "version": "localized",
+   "cue": "यह बुखार नापता है, जीभ के नीचे",
+   "accept": [
+    "थर्मामीटर"
+   ]
+  },
+  {
+   "id": 12,
+   "lang": "hi",
+   "version": "localized",
+   "cue": "तुम इससे लिखते हो... यह पेन नहीं है, तुम इसे मिटा सकते हो",
+   "accept": [
+    "पेंसिल"
+   ]
+  },
+  {
+   "id": 14,
+   "lang": "hi",
+   "version": "localized",
+   "cue": "आप इससे ब्लड प्रेशर चेक करते हैं, यह आपकी बांह को दबाता है",
+   "accept": [
+    "बीपी मॉनिटर",
+    "बीपी मशीन",
+    "ब्लड प्रेशर मॉनिटर",
+    "ब्लड प्रेशर मशीन",
+    "रक्तचाप मापी",
+    "रक्तचाप मॉनिटर",
+    "स्फिग्मोमैनोमीटर"
+   ]
+  },
+  {
+   "id": 15,
+   "lang": "hi",
+   "version": "localized",
+   "cue": "वो बड़ा पक्षी... शादियों में, नहीं, वो पक्षी जो नाचता है, नीले पंखों वाला",
+   "accept": [
+    "मोर"
+   ]
+  },
+  {
+   "id": 16,
+   "lang": "hi",
+   "version": "localized",
+   "cue": "वह चीज़ जिससे आप चलते हैं, खड़े होने में मदद करती है, लकड़ी की बनी होती है",
+   "accept": [
+    "लाठी",
+    "चलने की छड़ी",
+    "छड़ी",
+    "बैसाखी",
+    "डंडा"
+   ]
+  },
+  {
+   "id": 17,
+   "lang": "hi",
+   "version": "localized",
+   "cue": "दवाई की दुकान",
+   "accept": [
+    "फार्मेसी",
+    "मेडिकल",
+    "मेडिकल स्टोर",
+    "केमिस्ट",
+    "दवाखाना",
+    "दवाखाने",
+    "फार्मसी"
+   ]
+  },
+  {
+   "id": 18,
+   "lang": "hi",
+   "version": "localized",
+   "cue": "वह चीज़ जो बैंक की दीवार पर लगी होती है, जिससे कार्ड से नकद निकाला जाता है",
+   "accept": [
+    "एटीएम",
+    "ATM"
+   ]
+  },
+  {
+   "id": 19,
+   "lang": "hi",
+   "version": "localized",
+   "cue": "यह कमरे को रोशन करता है, आप इसे छत में घुमाते हैं, कांच का बना होता है",
+   "accept": [
+    "बल्ब",
+    "लाइट बल्ब",
+    "लाइट"
+   ]
+  },
+  {
+   "id": 20,
+   "lang": "hi",
+   "version": "localized",
+   "cue": "आप इसमें चाय के लिए पानी उबालते हैं, यह बिजली से चलता है और इसमें एक नोक है",
+   "accept": [
+    "केतली",
+    "इलेक्ट्रिक केतली",
+    "केटल"
+   ]
+  },
+  {
+   "id": 21,
+   "lang": "hi",
+   "version": "localized",
+   "cue": "यह बारिश से बचाता है, आप इसे अपने सिर के ऊपर खोलते हैं",
+   "accept": [
+    "छाता",
+    "छतरी"
+   ]
+  },
+  {
+   "id": 22,
+   "lang": "hi",
+   "version": "localized",
+   "cue": "वो चीज़... दीवार पर लगी हुई, वो तुम्हें... तुम्हारा चेहरा दिखाती है",
+   "accept": [
+    "शीशा",
+    "दर्पण",
+    "आईना",
+    "आइना"
+   ]
+  },
+  {
+   "id": 23,
+   "lang": "hi",
+   "version": "localized",
+   "cue": "यह एक जानवर है... नहीं... यह रात में उड़ता है और उल्टा लटकता है",
+   "accept": [
+    "चमगादड़"
+   ]
+  },
+  {
+   "id": 24,
+   "lang": "hi",
+   "version": "localized",
+   "cue": "आप इसे ताले में डालते हैं... नहीं, वह जो कंप्यूटर पर है, आप टाइप करते हैं",
+   "accept": [
+    "कीबोर्ड",
+    "की-बोर्ड"
+   ]
+  },
+  {
+   "id": 25,
+   "lang": "hi",
+   "version": "localized",
+   "cue": "वह गर्म पेय... चाय नहीं, भूरा, कड़वा, सुबह के समय",
+   "accept": [
+    "कॉफी",
+    "कॉफ़ी"
+   ]
+  },
+  {
+   "id": 26,
+   "lang": "hi",
+   "version": "localized",
+   "cue": "वो... वो चीज़ जो हाथ में होती है, जिससे आप लोगों को बुलाते हैं",
+   "accept": [
+    "फ़ोन",
+    "फोन",
+    "मोबाइल",
+    "मोबाइल फोन",
+    "टेलीफोन"
+   ]
+  },
+  {
+   "id": 27,
+   "lang": "hi",
+   "version": "localized",
+   "cue": "हरा... तीखा... करी में छोटा, जिससे खाँसी आती है",
+   "accept": [
+    "मिर्च",
+    "मिर्ची",
+    "हरी मिर्च"
+   ]
+  },
+  {
+   "id": 28,
+   "lang": "hi",
+   "version": "localized",
+   "cue": "गाड़ी पर लगा वो गोल चीज़, रबर की, जो चपटी हो जाती है",
+   "accept": [
+    "टायर",
+    "पहिया"
+   ]
+  },
+  {
+   "id": 29,
+   "lang": "hi",
+   "version": "localized",
+   "cue": "मेरे... मेरे... बूढ़े आदमी, मेरे पिताजी के पिता",
+   "accept": [
+    "दादाजी",
+    "दादा",
+    "दादा जी"
+   ]
+  },
+  {
+   "id": 30,
+   "lang": "hi",
+   "version": "localized",
+   "cue": "उह... पानी... गर्म... शरीर... सुबह",
+   "accept": [
+    "नहाना",
+    "स्नान",
+    "नहाने",
+    "शावर"
+   ]
+  },
+  {
+   "id": 32,
+   "lang": "hi",
+   "version": "localized",
+   "cue": "डॉक्टर... सुई... बांह... सुरक्षा... थोड़ा दर्द",
+   "accept": [
+    "इंजेक्शन",
+    "सुई",
+    "टीका",
+    "वैक्सीन",
+    "टीकाकरण"
+   ]
+  },
+  {
+   "id": 33,
+   "lang": "hi",
+   "version": "localized",
+   "cue": "आसमान... जोर की आवाज़... धमाका... चमक के बाद",
+   "accept": [
+    "बिजली की कड़क",
+    "गड़गड़ाहट",
+    "बिजली",
+    "गरज",
+    "बादल गरजना",
+    "बादलों की गड़गड़ाहट",
+    "तूफान",
+    "गर्जना",
+    "गरजना"
+   ]
+  },
+  {
+   "id": 34,
+   "lang": "hi",
+   "version": "localized",
+   "cue": "आप खाने के साथ क्या करते हैं... तेल में, गर्म तवे पर, छनछनाहट के साथ?",
+   "accept": [
+    "तलना",
+    "तलने",
+    "फ्राई",
+    "फ्राई करना",
+    "तलें"
+   ]
+  },
+  {
+   "id": 35,
+   "lang": "hi",
+   "version": "localized",
+   "cue": "कपड़े... पानी और साबुन... उन्हें साफ करो",
+   "accept": [
+    "धोएं",
+    "धोना",
+    "धुलाई",
+    "कपड़े धोना",
+    "धोओ",
+    "धो",
+    "लॉन्ड्री",
+    "वॉशिंग मशीन"
+   ]
+  },
+  {
+   "id": 36,
+   "lang": "hi",
+   "version": "localized",
+   "cue": "तुम यह रात को करते हो, आँखें बंद करके, बिस्तर पर",
+   "accept": [
+    "नींद",
+    "सोना",
+    "सो",
+    "आराम"
+   ]
+  },
+  {
+   "id": 37,
+   "lang": "hi",
+   "version": "localized",
+   "cue": "वह अहसास... जब आप अकेले हों, उन्हें याद करें, और वे बहुत दूर हों",
+   "accept": [
+    "अकेलापन",
+    "अकेला",
+    "तन्हाई",
+    "याद",
+    "उदासी",
+    "तनहाई"
+   ]
+  },
+  {
+   "id": 38,
+   "lang": "hi",
+   "version": "localized",
+   "cue": "वह पैसा जो आप... हर महीने... घर के लिए, मालिक को देते हैं...",
+   "accept": [
+    "किराया",
+    "भाड़ा",
+    "रेंट"
+   ]
+  },
+  {
+   "id": 39,
+   "lang": "hi",
+   "version": "localized",
+   "cue": "बिल्ली... नहीं, बिल्ली नहीं, वो जो भौंकता है",
+   "accept": [
+    "कुत्ता",
+    "कुत्ते"
+   ]
+  },
+  {
+   "id": 40,
+   "lang": "hi",
+   "version": "localized",
+   "cue": "घड़ी... मेरा मतलब, वो जो आपको जगाती है, वो बजती है",
+   "accept": [
+    "अलार्म",
+    "अलार्म घड़ी"
+   ]
+  },
+  {
+   "id": 1,
+   "lang": "ja",
+   "version": "localized",
+   "cue": "あのさ…キッチンでパンを切るのに使うやつ",
+   "accept": [
+    "ナイフ",
+    "包丁",
+    "ほうちょう",
+    "パン切り包丁",
+    "パン切りナイフ"
+   ]
+  },
+  {
+   "id": 2,
+   "lang": "ja",
+   "version": "localized",
+   "cue": "病気になった時に行く場所…医者やベッドがあるところ",
+   "accept": [
+    "病院",
+    "びょういん",
+    "クリニック"
+   ]
+  },
+  {
+   "id": 3,
+   "lang": "ja",
+   "version": "localized",
+   "cue": "笛を吹いて、お米やダルを素早く調理するもの、圧力",
+   "accept": [
+    "圧力鍋",
+    "あつりょくなべ",
+    "圧力なべ"
+   ]
+  },
+  {
+   "id": 4,
+   "lang": "ja",
+   "version": "localized",
+   "cue": "娘の夫",
+   "accept": [
+    "婿",
+    "義理の息子",
+    "むこ",
+    "義息",
+    "娘婿",
+    "むすめむこ",
+    "ぎりのむすこ"
+   ]
+  },
+  {
+   "id": 6,
+   "lang": "ja",
+   "version": "localized",
+   "cue": "三輪で、黄色と緑色、タクシー、市場まで連れて行ってくれるやつ",
+   "accept": [
+    "オートリキシャ",
+    "リキシャ",
+    "トゥクトゥク",
+    "三輪タクシー"
+   ]
+  },
+  {
+   "id": 7,
+   "lang": "ja",
+   "version": "localized",
+   "cue": "それで歯を磨くんだ…いや、ペーストの方じゃなくて、チューブの方ね",
+   "accept": [
+    "歯磨き粉",
+    "歯みがき粉",
+    "はみがき粉",
+    "歯磨き",
+    "ハミガキ",
+    "はみがきこ"
+   ]
+  },
+  {
+   "id": 8,
+   "lang": "ja",
+   "version": "localized",
+   "cue": "水道管を修理する人、水漏れ",
+   "accept": [
+    "配管工",
+    "はいかんこう",
+    "水道屋",
+    "水道工事",
+    "すいどうや"
+   ]
+  },
+  {
+   "id": 9,
+   "lang": "ja",
+   "version": "localized",
+   "cue": "腕の真ん中で曲がる部分",
+   "accept": [
+    "ひじ",
+    "肘",
+    "ヒジ"
+   ]
+  },
+  {
+   "id": 10,
+   "lang": "ja",
+   "version": "localized",
+   "cue": "テレビのやつ、ボタンがあって、チャンネルを変えるもの",
+   "accept": [
+    "リモコン",
+    "りもこん"
+   ]
+  },
+  {
+   "id": 11,
+   "lang": "ja",
+   "version": "localized",
+   "cue": "それは熱を測るもので、舌の下に使います",
+   "accept": [
+    "体温計",
+    "たいおんけい"
+   ]
+  },
+  {
+   "id": 12,
+   "lang": "ja",
+   "version": "localized",
+   "cue": "それで書くんだ…ペンじゃなくて、消せるやつ",
+   "accept": [
+    "鉛筆",
+    "えんぴつ",
+    "シャーペン",
+    "シャープペンシル"
+   ]
+  },
+  {
+   "id": 13,
+   "lang": "ja",
+   "version": "localized",
+   "cue": "あの丸くて平たいパン…タワで作るやつ",
+   "accept": [
+    "ロティ",
+    "チャパティ",
+    "ナン",
+    "フラットブレッド"
+   ]
+  },
+  {
+   "id": 14,
+   "lang": "ja",
+   "version": "localized",
+   "cue": "これで血圧を測るもので、腕を締め付けるやつ",
+   "accept": [
+    "血圧計",
+    "けつあつけい"
+   ]
+  },
+  {
+   "id": 15,
+   "lang": "ja",
+   "version": "localized",
+   "cue": "あの大きな鳥…結婚式にいる鳥じゃなくて、踊る鳥のこと。青い羽を持ってるやつ",
+   "accept": [
+    "クジャク",
+    "孔雀",
+    "くじゃく"
+   ]
+  },
+  {
+   "id": 16,
+   "lang": "ja",
+   "version": "localized",
+   "cue": "歩くときに使うもの、立つのを助けるもの、木製",
+   "accept": [
+    "杖",
+    "つえ",
+    "ステッキ"
+   ]
+  },
+  {
+   "id": 17,
+   "lang": "ja",
+   "version": "localized",
+   "cue": "薬を売る店",
+   "accept": [
+    "薬局",
+    "やっきょく",
+    "ドラッグストア",
+    "薬屋",
+    "くすりや"
+   ]
+  },
+  {
+   "id": 18,
+   "lang": "ja",
+   "version": "localized",
+   "cue": "銀行の壁にある、カードで現金を引き出せるあの機械のこと",
+   "accept": [
+    "ATM",
+    "エーティーエム",
+    "現金自動預け払い機"
+   ]
+  },
+  {
+   "id": 19,
+   "lang": "ja",
+   "version": "localized",
+   "cue": "部屋を明るく照らし、天井にねじ込むもので、ガラス製のもの",
+   "accept": [
+    "電球",
+    "照明",
+    "ランプ",
+    "でんきゅう"
+   ]
+  },
+  {
+   "id": 20,
+   "lang": "ja",
+   "version": "localized",
+   "cue": "お湯を沸かして紅茶を入れるのに使う、電気式で、注ぎ口がついているもの",
+   "accept": [
+    "電気ケトル",
+    "ケトル",
+    "やかん",
+    "ポット"
+   ]
+  },
+  {
+   "id": 21,
+   "lang": "ja",
+   "version": "localized",
+   "cue": "雨よけになって、頭の上で開くもの",
+   "accept": [
+    "傘",
+    "かさ"
+   ]
+  },
+  {
+   "id": 22,
+   "lang": "ja",
+   "version": "localized",
+   "cue": "あのさ…壁にあるやつ、ほら…自分の顔が映るやつ",
+   "accept": [
+    "鏡",
+    "かがみ",
+    "ミラー"
+   ]
+  },
+  {
+   "id": 23,
+   "lang": "ja",
+   "version": "localized",
+   "cue": "動物だね…いや、夜に飛んで、逆さまにぶら下がるやつ",
+   "accept": [
+    "コウモリ",
+    "こうもり",
+    "蝙蝠"
+   ]
+  },
+  {
+   "id": 24,
+   "lang": "ja",
+   "version": "localized",
+   "cue": "それを錠前に入れるんだ…いや、コンピューターの方だよ、入力するやつ。",
+   "accept": [
+    "キーボード"
+   ]
+  },
+  {
+   "id": 25,
+   "lang": "ja",
+   "version": "localized",
+   "cue": "あの温かい飲み物…お茶じゃなくて、茶色で、苦くて、朝に飲むやつ",
+   "accept": [
+    "コーヒー",
+    "珈琲"
+   ]
+  },
+  {
+   "id": 26,
+   "lang": "ja",
+   "version": "localized",
+   "cue": "その…手に持ってる、人に電話するやつ",
+   "accept": [
+    "携帯電話",
+    "電話",
+    "携帯",
+    "ケータイ",
+    "スマホ",
+    "スマートフォン",
+    "けいたい",
+    "でんわ"
+   ]
+  },
+  {
+   "id": 27,
+   "lang": "ja",
+   "version": "localized",
+   "cue": "緑色…辛い…カレーに入ってる…小さくて、咳が出るもの",
+   "accept": [
+    "唐辛子",
+    "とうがらし",
+    "青唐辛子",
+    "チリ"
+   ]
+  },
+  {
+   "id": 28,
+   "lang": "ja",
+   "version": "localized",
+   "cue": "車の丸いゴム製のやつ、ぺちゃんこになるやつ",
+   "accept": [
+    "タイヤ"
+   ]
+  },
+  {
+   "id": 29,
+   "lang": "ja",
+   "version": "localized",
+   "cue": "あの…あの…おじいちゃん、父方の祖父のことですが",
+   "accept": [
+    "お祖父様",
+    "祖父",
+    "おじいさん",
+    "おじいちゃん",
+    "じいちゃん",
+    "お祖父",
+    "そふ",
+    "お爺さん"
+   ]
+  },
+  {
+   "id": 30,
+   "lang": "ja",
+   "version": "localized",
+   "cue": "あの…お湯…体…朝…",
+   "accept": [
+    "お風呂",
+    "入浴",
+    "風呂",
+    "ふろ",
+    "シャワー"
+   ]
+  },
+  {
+   "id": 32,
+   "lang": "ja",
+   "version": "localized",
+   "cue": "先生…針…腕…守って…少し痛いね",
+   "accept": [
+    "注射",
+    "ちゅうしゃ",
+    "予防接種",
+    "ワクチン"
+   ]
+  },
+  {
+   "id": 33,
+   "lang": "ja",
+   "version": "localized",
+   "cue": "空が…騒がしく…ドーン…閃光の後に",
+   "accept": [
+    "雷",
+    "雷鳴",
+    "かみなり",
+    "らいめい"
+   ]
+  },
+  {
+   "id": 34,
+   "lang": "ja",
+   "version": "localized",
+   "cue": "油を引いた熱いフライパンで、食材をジュージュー言わせるようにして何をする？",
+   "accept": [
+    "揚げる",
+    "あげる",
+    "炒める",
+    "揚げ物",
+    "いためる"
+   ]
+  },
+  {
+   "id": 35,
+   "lang": "ja",
+   "version": "localized",
+   "cue": "服…水と石鹸…きれいにしてください",
+   "accept": [
+    "洗う",
+    "洗濯",
+    "せんたく",
+    "あらう"
+   ]
+  },
+  {
+   "id": 36,
+   "lang": "ja",
+   "version": "localized",
+   "cue": "夜、目を閉じてベッドですること",
+   "accept": [
+    "睡眠",
+    "寝る",
+    "眠る",
+    "ねる",
+    "ねむる",
+    "眠り",
+    "寝",
+    "すいみん",
+    "おやすみ"
+   ]
+  },
+  {
+   "id": 38,
+   "lang": "ja",
+   "version": "localized",
+   "cue": "家のために毎月、オーナーに支払うお金…",
+   "accept": [
+    "家賃",
+    "やちん"
+   ]
+  },
+  {
+   "id": 39,
+   "lang": "ja",
+   "version": "localized",
+   "cue": "猫じゃ…いや、猫じゃなくて、ワンワン鳴くやつ",
+   "accept": [
+    "犬",
+    "いぬ"
+   ]
+  },
+  {
+   "id": 40,
+   "lang": "ja",
+   "version": "localized",
+   "cue": "時計…つまり、起きる時に鳴るやつ、それが鳴るの",
+   "accept": [
+    "目覚まし",
+    "めざまし",
+    "アラーム",
+    "目覚まし時計"
+   ]
+  },
+  {
+   "id": 1,
+   "lang": "zh",
+   "version": "localized",
+   "cue": "那个东西……你在厨房里用它切面包",
+   "accept": [
+    "刀",
+    "刀子"
+   ]
+  },
+  {
+   "id": 2,
+   "lang": "zh",
+   "version": "localized",
+   "cue": "那个地方……你生病时去的地方，有医生，有病床",
+   "accept": [
+    "医院",
+    "诊所"
+   ]
+  },
+  {
+   "id": 3,
+   "lang": "zh",
+   "version": "localized",
+   "cue": "那个会吹哨子……能快速煮米饭和豆子汤的东西，压力锅",
+   "accept": [
+    "高压锅",
+    "压力锅"
+   ]
+  },
+  {
+   "id": 4,
+   "lang": "zh",
+   "version": "localized",
+   "cue": "我女儿的丈夫",
+   "accept": [
+    "女婿"
+   ]
+  },
+  {
+   "id": 6,
+   "lang": "zh",
+   "version": "localized",
+   "cue": "三个轮子……黄绿相间，出租车，你坐它去市场",
+   "accept": [
+    "三轮车",
+    "自动人力车",
+    "嘟嘟车",
+    "突突车",
+    "三轮",
+    "电动三轮车"
+   ]
+  },
+  {
+   "id": 8,
+   "lang": "zh",
+   "version": "localized",
+   "cue": "修水管的师傅，家里漏水了",
+   "accept": [
+    "水管工",
+    "修水管"
+   ]
+  },
+  {
+   "id": 9,
+   "lang": "zh",
+   "version": "localized",
+   "cue": "胳膊中间弯曲的那个部位",
+   "accept": [
+    "手肘",
+    "肘",
+    "胳膊肘"
+   ]
+  },
+  {
+   "id": 10,
+   "lang": "zh",
+   "version": "localized",
+   "cue": "那个看电视用的东西，有按钮，可以换台",
+   "accept": [
+    "遥控器",
+    "遥控"
+   ]
+  },
+  {
+   "id": 11,
+   "lang": "zh",
+   "version": "localized",
+   "cue": "它用来测体温，放在舌头底下。",
+   "accept": [
+    "体温计",
+    "温度计"
+   ]
+  },
+  {
+   "id": 12,
+   "lang": "zh",
+   "version": "localized",
+   "cue": "你用这个东西写字……它不是钢笔，而且可以擦掉。",
+   "accept": [
+    "铅笔"
+   ]
+  },
+  {
+   "id": 13,
+   "lang": "zh",
+   "version": "localized",
+   "cue": "那个圆圆的东西……扁面包，你在平底锅上烙的那个",
+   "accept": [
+    "烙饼",
+    "烤饼",
+    "饼"
+   ]
+  },
+  {
+   "id": 14,
+   "lang": "zh",
+   "version": "localized",
+   "cue": "你用这个量血压，它会勒紧你的胳膊",
+   "accept": [
+    "血压计",
+    "血压仪"
+   ]
+  },
+  {
+   "id": 15,
+   "lang": "zh",
+   "version": "localized",
+   "cue": "那只大鸟……在婚礼上，不对，是那只跳舞的鸟，蓝色的羽毛",
+   "accept": [
+    "孔雀"
+   ]
+  },
+  {
+   "id": 16,
+   "lang": "zh",
+   "version": "localized",
+   "cue": "走路用的东西，帮你站立，木头做的",
+   "accept": [
+    "拐杖",
+    "手杖",
+    "拐棍"
+   ]
+  },
+  {
+   "id": 17,
+   "lang": "zh",
+   "version": "localized",
+   "cue": "买药的店",
+   "accept": [
+    "药店",
+    "药房"
+   ]
+  },
+  {
+   "id": 18,
+   "lang": "zh",
+   "version": "localized",
+   "cue": "银行墙上那个东西，用卡就能取钱的",
+   "accept": [
+    "ATM",
+    "自动取款机",
+    "取款机",
+    "提款机"
+   ]
+  },
+  {
+   "id": 19,
+   "lang": "zh",
+   "version": "localized",
+   "cue": "它能照亮房间，你把它拧在天花板上，是玻璃做的",
+   "accept": [
+    "灯泡",
+    "电灯",
+    "灯"
+   ]
+  },
+  {
+   "id": 20,
+   "lang": "zh",
+   "version": "localized",
+   "cue": "你用它烧水泡茶，是电动的，有个壶嘴",
+   "accept": [
+    "电水壶",
+    "水壶",
+    "热水壶",
+    "烧水壶"
+   ]
+  },
+  {
+   "id": 21,
+   "lang": "zh",
+   "version": "localized",
+   "cue": "它能挡雨，你把它撑在头顶上",
+   "accept": [
+    "雨伞",
+    "伞"
+   ]
+  },
+  {
+   "id": 22,
+   "lang": "zh",
+   "version": "localized",
+   "cue": "墙上的那个东西……它能照出你的脸",
+   "accept": [
+    "镜子"
+   ]
+  },
+  {
+   "id": 23,
+   "lang": "zh",
+   "version": "localized",
+   "cue": "它是一种动物……不对，它在夜间飞行，倒挂着休息。",
+   "accept": [
+    "蝙蝠"
+   ]
+  },
+  {
+   "id": 24,
+   "lang": "zh",
+   "version": "localized",
+   "cue": "你把它插进锁里……不对，是电脑上的那个，你要打字的那个",
+   "accept": [
+    "键盘"
+   ]
+  },
+  {
+   "id": 25,
+   "lang": "zh",
+   "version": "localized",
+   "cue": "那个热饮……不是茶，棕色的，苦的，早上喝的",
+   "accept": [
+    "咖啡"
+   ]
+  },
+  {
+   "id": 26,
+   "lang": "zh",
+   "version": "localized",
+   "cue": "那个……手里拿的那个，用来打电话的东西",
+   "accept": [
+    "手机",
+    "电话"
+   ]
+  },
+  {
+   "id": 27,
+   "lang": "zh",
+   "version": "localized",
+   "cue": "绿色的……辣的……在咖喱里，小小的，让人咳嗽",
+   "accept": [
+    "辣椒",
+    "青椒"
+   ]
+  },
+  {
+   "id": 28,
+   "lang": "zh",
+   "version": "localized",
+   "cue": "车上那个圆圆的、橡胶做的、会变扁的东西",
+   "accept": [
+    "轮胎",
+    "车胎"
+   ]
+  },
+  {
+   "id": 29,
+   "lang": "zh",
+   "version": "localized",
+   "cue": "我……我……那位老人家，我父亲的父亲",
+   "accept": [
+    "祖父",
+    "爷爷"
+   ]
+  },
+  {
+   "id": 30,
+   "lang": "zh",
+   "version": "localized",
+   "cue": "呃……水……热……身体……早上",
+   "accept": [
+    "洗澡",
+    "淋浴",
+    "沐浴"
+   ]
+  },
+  {
+   "id": 32,
+   "lang": "zh",
+   "version": "localized",
+   "cue": "医生……针头……胳膊……保护……有点疼",
+   "accept": [
+    "打针",
+    "注射",
+    "疫苗"
+   ]
+  },
+  {
+   "id": 33,
+   "lang": "zh",
+   "version": "localized",
+   "cue": "天空……好响……轰隆……闪电之后",
+   "accept": [
+    "打雷",
+    "雷声",
+    "雷",
+    "闪电",
+    "暴风雨"
+   ]
+  },
+  {
+   "id": 34,
+   "lang": "zh",
+   "version": "localized",
+   "cue": "你在热锅热油里对食物做什么……滋滋作响",
+   "accept": [
+    "炸",
+    "煎",
+    "油炸"
+   ]
+  },
+  {
+   "id": 36,
+   "lang": "zh",
+   "version": "localized",
+   "cue": "你晚上做，闭着眼睛，在床上",
+   "accept": [
+    "睡觉",
+    "睡眠"
+   ]
+  },
+  {
+   "id": 37,
+   "lang": "zh",
+   "version": "localized",
+   "cue": "那种感觉……当你独自一人时，思念着远方的人。",
+   "accept": [
+    "孤独",
+    "寂寞",
+    "想念",
+    "思念"
+   ]
+  },
+  {
+   "id": 38,
+   "lang": "zh",
+   "version": "localized",
+   "cue": "你每个月……付给房主的……房子的钱",
+   "accept": [
+    "租金",
+    "房租"
+   ]
+  },
+  {
+   "id": 39,
+   "lang": "zh",
+   "version": "localized",
+   "cue": "那只猫……不对，不是猫，是那个会叫的",
+   "accept": [
+    "狗",
+    "小狗"
+   ]
+  },
+  {
+   "id": 40,
+   "lang": "zh",
+   "version": "localized",
+   "cue": "那个钟……我是说，那个叫醒你的钟，它响了",
+   "accept": [
+    "闹钟",
+    "闹铃"
+   ]
+  },
+  {
+   "id": 1,
+   "lang": "ar",
+   "version": "translated",
+   "cue": "الشيء... الذي تقطع به الخبز، في المطبخ",
+   "accept": [
+    "سكين",
+    "سكينة"
+   ]
+  },
+  {
+   "id": 2,
+   "lang": "ar",
+   "version": "translated",
+   "cue": "المكان... الذي تذهب إليه عندما تمرض، الأطباء، الأسرّة",
+   "accept": [
+    "المستشفى",
+    "مستشفى",
+    "عيادة"
+   ]
+  },
+  {
+   "id": 3,
+   "lang": "ar",
+   "version": "translated",
+   "cue": "الشيء الذي يصفر... يطبخ الأرز والعدس بسرعة، ضغط",
+   "accept": [
+    "طنجرة ضغط",
+    "طنجرة الضغط",
+    "حلة ضغط",
+    "حلة الضغط",
+    "قدر ضغط",
+    "قدر الضغط"
+   ]
+  },
+  {
+   "id": 4,
+   "lang": "ar",
+   "version": "translated",
+   "cue": "زوج ابنتي",
+   "accept": [
+    "صهر",
+    "نسيب",
+    "زوج ابنتي",
+    "زوج البنت",
+    "زوج الابنة",
+    "جوز بنتي"
+   ]
+  },
+  {
+   "id": 5,
+   "lang": "ar",
+   "version": "translated",
+   "cue": "الأقراص البيضاء... للصداع والحمى",
+   "accept": [
+    "قرص",
+    "أقراص",
+    "بنادول",
+    "باراسيتامول",
+    "أسبرين",
+    "مسكن",
+    "حبوب",
+    "حبة",
+    "دواء"
+   ]
+  },
+  {
+   "id": 6,
+   "lang": "ar",
+   "version": "translated",
+   "cue": "ثلاث عجلات... أصفر وأخضر، تاكسي، تأخذه إلى السوق",
+   "accept": [
+    "توك توك",
+    "توكتوك",
+    "تكتك",
+    "ريكشا",
+    "عربة ريكشا"
+   ]
+  },
+  {
+   "id": 7,
+   "lang": "ar",
+   "version": "translated",
+   "cue": "أنت تنظف أسنانك به... لا، المعجون، الأنبوب",
+   "accept": [
+    "معجون الأسنان",
+    "معجون أسنان",
+    "معجون"
+   ]
+  },
+  {
+   "id": 8,
+   "lang": "ar",
+   "version": "translated",
+   "cue": "الرجل الذي يصلح الأنابيب، تسرب المياه",
+   "accept": [
+    "سباك",
+    "سبّاك"
+   ]
+  },
+  {
+   "id": 9,
+   "lang": "ar",
+   "version": "translated",
+   "cue": "الجزء من ذراعك الذي ينثني في المنتصف",
+   "accept": [
+    "مرفق",
+    "الكوع",
+    "كوع"
+   ]
+  },
+  {
+   "id": 10,
+   "lang": "ar",
+   "version": "translated",
+   "cue": "الشيء الخاص بالتلفاز، به أزرار، تقوم بتغيير القناة",
+   "accept": [
+    "جهاز التحكم عن بُعد",
+    "ريموت",
+    "ريموت كنترول",
+    "جهاز التحكم",
+    "جهاز تحكم",
+    "جهاز التحكم عن بعد"
+   ]
+  },
+  {
+   "id": 11,
+   "lang": "ar",
+   "version": "translated",
+   "cue": "إنه يقيس الحمى، تحت اللسان",
+   "accept": [
+    "مقياس الحرارة",
+    "تيرمومتر",
+    "ترمومتر",
+    "ميزان الحرارة",
+    "ميزان حرارة",
+    "مقياس حرارة"
+   ]
+  },
+  {
+   "id": 12,
+   "lang": "ar",
+   "version": "translated",
+   "cue": "أنت تكتب به... ليس قلماً، ويمكنك محوه",
+   "accept": [
+    "قلم رصاص"
+   ]
+  },
+  {
+   "id": 13,
+   "lang": "ar",
+   "version": "translated",
+   "cue": "الشيء المستدير... خبز مسطح، تُعده على الطawa",
+   "accept": [
+    "رغيف خبز",
+    "خبز",
+    "رغيف",
+    "شباتي",
+    "روتي",
+    "تشاباتي",
+    "جباتي",
+    "شاباتي",
+    "باراتا",
+    "عيش بلدي",
+    "عيش"
+   ]
+  },
+  {
+   "id": 14,
+   "lang": "ar",
+   "version": "translated",
+   "cue": "تفحص به ضغط الدم، ويعصر ذراعك",
+   "accept": [
+    "جهاز قياس ضغط الدم",
+    "جهاز الضغط",
+    "جهاز ضغط",
+    "جهاز قياس الضغط",
+    "مقياس ضغط الدم"
+   ]
+  },
+  {
+   "id": 15,
+   "lang": "ar",
+   "version": "translated",
+   "cue": "الطائر الكبير... في الأعراس، لا، الطائر الذي يرقص، ريش أزرق",
+   "accept": [
+    "طاووس"
+   ]
+  },
+  {
+   "id": 16,
+   "lang": "ar",
+   "version": "translated",
+   "cue": "الشيء الذي تمشي به، يساعدك على الوقوف، خشب",
+   "accept": [
+    "عصا مشي",
+    "عصا",
+    "عكاز",
+    "عكازة",
+    "عصاية"
+   ]
+  },
+  {
+   "id": 17,
+   "lang": "ar",
+   "version": "translated",
+   "cue": "متجر الأدوية",
+   "accept": [
+    "صيدلية",
+    "أجزخانة"
+   ]
+  },
+  {
+   "id": 18,
+   "lang": "ar",
+   "version": "translated",
+   "cue": "الشيء الموجود على جدار البنك، تحصل منه على النقود باستخدام البطاقة",
+   "accept": [
+    "جهاز الصراف الآلي",
+    "ماكينه صراف آلي",
+    "صراف آلي",
+    "ماكينة الصراف الآلي",
+    "ماكينة صراف آلي",
+    "صراف",
+    "ماكينة ATM",
+    "ATM"
+   ]
+  },
+  {
+   "id": 19,
+   "lang": "ar",
+   "version": "translated",
+   "cue": "إنه يضيء الغرفة، تقوم بتركيبه في السقف، زجاج",
+   "accept": [
+    "مصباح",
+    "لمبة",
+    "مصباح كهربائي",
+    "ضوء"
+   ]
+  },
+  {
+   "id": 20,
+   "lang": "ar",
+   "version": "translated",
+   "cue": "تغلي الماء للشاي فيه، كهربائي، له صنبور",
+   "accept": [
+    "غلاية",
+    "كاتل",
+    "كتل",
+    "براد",
+    "إبريق",
+    "غلاية كهربائية"
+   ]
+  },
+  {
+   "id": 21,
+   "lang": "ar",
+   "version": "translated",
+   "cue": "إنه يقيك من المطر، وتفتحه فوق رأسك",
+   "accept": [
+    "مظلة",
+    "شمسية"
+   ]
+  },
+  {
+   "id": 22,
+   "lang": "ar",
+   "version": "translated",
+   "cue": "الشيء... الموجود على الحائط، يُريك... وجهك",
+   "accept": [
+    "مرآة",
+    "مراية"
+   ]
+  },
+  {
+   "id": 23,
+   "lang": "ar",
+   "version": "translated",
+   "cue": "إنه حيوان... لا... إنه يطير ليلاً، ويتدلّى رأسًا على عقب",
+   "accept": [
+    "خفّاش",
+    "خفاش",
+    "وطواط"
+   ]
+  },
+  {
+   "id": 24,
+   "lang": "ar",
+   "version": "translated",
+   "cue": "أنت تضعه في القفل... لا، ذلك الموجود على الكمبيوتر، أنت تكتب",
+   "accept": [
+    "لوحة المفاتيح",
+    "لوحة مفاتيح",
+    "كيبورد"
+   ]
+  },
+  {
+   "id": 25,
+   "lang": "ar",
+   "version": "translated",
+   "cue": "المشروب الساخن... ليس شايًا، بني اللون، مرّ الطعم، في الصباح",
+   "accept": [
+    "قهوة"
+   ]
+  },
+  {
+   "id": 26,
+   "lang": "ar",
+   "version": "translated",
+   "cue": "الـ... الـ شيء الموجود في اليد، الذي تتصل بالناس من خلاله",
+   "accept": [
+    "هاتف",
+    "جوال",
+    "موبايل",
+    "محمول",
+    "تليفون",
+    "تلفون"
+   ]
+  },
+  {
+   "id": 27,
+   "lang": "ar",
+   "version": "translated",
+   "cue": "أخضر... حار... في الكاري، صغير، يجعلك تسعل",
+   "accept": [
+    "فلفل حار",
+    "فلفل",
+    "شطة",
+    "فلفل أخضر"
+   ]
+  },
+  {
+   "id": 28,
+   "lang": "ar",
+   "version": "translated",
+   "cue": "الشيء المستدير في السيارة، المصنوع من المطاط، الذي يفرغ من الهواء",
+   "accept": [
+    "إطار",
+    "كفر",
+    "عجلة",
+    "عجل",
+    "كاوتش",
+    "إطار السيارة"
+   ]
+  },
+  {
+   "id": 29,
+   "lang": "ar",
+   "version": "translated",
+   "cue": "جدي... جدي... الرجل العجوز، والد والدي",
+   "accept": [
+    "جدّ",
+    "جد",
+    "جدو",
+    "الجد"
+   ]
+  },
+  {
+   "id": 30,
+   "lang": "ar",
+   "version": "translated",
+   "cue": "آه... ماء... ساخن... جسم... صباح",
+   "accept": [
+    "حمام",
+    "حمّام",
+    "استحمام",
+    "دش",
+    "الاستحمام"
+   ]
+  },
+  {
+   "id": 32,
+   "lang": "ar",
+   "version": "translated",
+   "cue": "طبيب... إبرة... ذراع... حماية... ألم بسيط",
+   "accept": [
+    "حقن",
+    "حقنة",
+    "إبرة",
+    "تطعيم",
+    "لقاح"
+   ]
+  },
+  {
+   "id": 33,
+   "lang": "ar",
+   "version": "translated",
+   "cue": "سماء... ضجيج... دوي... بعد الوميض",
+   "accept": [
+    "رعد",
+    "برق",
+    "عاصفة",
+    "عاصفة رعدية"
+   ]
+  },
+  {
+   "id": 34,
+   "lang": "ar",
+   "version": "translated",
+   "cue": "ماذا تفعل بالطعام... في الزيت، مقلاة ساخنة، أزيز؟",
+   "accept": [
+    "يقلى",
+    "تقلي",
+    "قلي",
+    "يقلي",
+    "اقلي",
+    "تحمير",
+    "القلي"
+   ]
+  },
+  {
+   "id": 35,
+   "lang": "ar",
+   "version": "translated",
+   "cue": "الملابس... الماء والصابون... اجعلها نظيفة",
+   "accept": [
+    "اغسل",
+    "غسيل",
+    "غسل",
+    "يغسل",
+    "الغسيل"
+   ]
+  },
+  {
+   "id": 36,
+   "lang": "ar",
+   "version": "translated",
+   "cue": "أنت تفعل ذلك في الليل، وعيناك مغلقتان، وفي السرير",
+   "accept": [
+    "النوم",
+    "نوم",
+    "ينام",
+    "نام"
+   ]
+  },
+  {
+   "id": 37,
+   "lang": "ar",
+   "version": "translated",
+   "cue": "ذلك الشعور... عندما تكون وحدك، تشتاق إليهم، وهم بعيدين",
+   "accept": [
+    "وحيد",
+    "وحشة",
+    "وحدة",
+    "الوحدة",
+    "اشتياق",
+    "شوق",
+    "حنين",
+    "الوحشة"
+   ]
+  },
+  {
+   "id": 38,
+   "lang": "ar",
+   "version": "translated",
+   "cue": "المال الذي تدفعه... كل شهر... مقابل المنزل، للمالك",
+   "accept": [
+    "إيجار",
+    "أجار",
+    "أجرة"
+   ]
+  },
+  {
+   "id": 39,
+   "lang": "ar",
+   "version": "translated",
+   "cue": "القطّة... لا، ليس القطّة، الذي ينبح",
+   "accept": [
+    "كلب",
+    "جرو"
+   ]
+  },
+  {
+   "id": 40,
+   "lang": "ar",
+   "version": "translated",
+   "cue": "الساعة... أعني، تلك التي توقظك، إنها ترن",
+   "accept": [
+    "منبه",
+    "منبّه",
+    "ساعة منبه",
+    "المنبه"
+   ]
+  },
+  {
+   "id": 1,
+   "lang": "es",
+   "version": "translated",
+   "cue": "la cosa... con la que cortas el pan, en la cocina",
+   "accept": [
+    "cuchillo"
+   ]
+  },
+  {
+   "id": 2,
+   "lang": "es",
+   "version": "translated",
+   "cue": "el lugar... al que vas cuando estás enfermo, médicos, camas",
+   "accept": [
+    "hospital",
+    "clínica"
+   ]
+  },
+  {
+   "id": 3,
+   "lang": "es",
+   "version": "translated",
+   "cue": "la cosa que silba... cocina arroz y lentejas rápido, presión",
+   "accept": [
+    "olla a presión",
+    "olla exprés",
+    "olla express",
+    "olla rápida",
+    "olla de presión"
+   ]
+  },
+  {
+   "id": 4,
+   "lang": "es",
+   "version": "translated",
+   "cue": "el esposo de mi hija",
+   "accept": [
+    "yerno"
+   ]
+  },
+  {
+   "id": 7,
+   "lang": "es",
+   "version": "translated",
+   "cue": "te cepillas los dientes con ello... no, la pasta, el tubo",
+   "accept": [
+    "pasta de dientes",
+    "pasta dental",
+    "dentífrico",
+    "crema dental"
+   ]
+  },
+  {
+   "id": 8,
+   "lang": "es",
+   "version": "translated",
+   "cue": "el hombre que arregla tuberías, fuga de agua",
+   "accept": [
+    "fontanero",
+    "plomero",
+    "gasfitero",
+    "gásfiter"
+   ]
+  },
+  {
+   "id": 9,
+   "lang": "es",
+   "version": "translated",
+   "cue": "la parte de tu brazo que se dobla, en el medio",
+   "accept": [
+    "codo"
+   ]
+  },
+  {
+   "id": 10,
+   "lang": "es",
+   "version": "translated",
+   "cue": "la cosa para el televisor, botones, cambias el canal",
+   "accept": [
+    "control remoto",
+    "mando",
+    "mando a distancia",
+    "control"
+   ]
+  },
+  {
+   "id": 11,
+   "lang": "es",
+   "version": "translated",
+   "cue": "mide la fiebre, bajo la lengua",
+   "accept": [
+    "termómetro"
+   ]
+  },
+  {
+   "id": 12,
+   "lang": "es",
+   "version": "translated",
+   "cue": "escribes con ello... no es un bolígrafo, puedes borrarlo",
+   "accept": [
+    "lápiz"
+   ]
+  },
+  {
+   "id": 13,
+   "lang": "es",
+   "version": "translated",
+   "cue": "esa cosa redonda... pan plano, se hace en el tawa",
+   "accept": [
+    "roti",
+    "tortilla",
+    "chapati",
+    "tortillas"
+   ]
+  },
+  {
+   "id": 14,
+   "lang": "es",
+   "version": "translated",
+   "cue": "se usa para medir la presión arterial, aprieta el brazo",
+   "accept": [
+    "monitor de presión arterial",
+    "tensiómetro",
+    "baumanómetro",
+    "esfigmomanómetro",
+    "medidor de presión",
+    "monitor de presión"
+   ]
+  },
+  {
+   "id": 15,
+   "lang": "es",
+   "version": "translated",
+   "cue": "el ave grande... en bodas, no, el ave que baila, plumas azules",
+   "accept": [
+    "pavo real",
+    "pavorreal"
+   ]
+  },
+  {
+   "id": 16,
+   "lang": "es",
+   "version": "translated",
+   "cue": "la cosa con la que caminas, te ayuda a mantenerte de pie, madera",
+   "accept": [
+    "bastón",
+    "andadera",
+    "andador"
+   ]
+  },
+  {
+   "id": 17,
+   "lang": "es",
+   "version": "translated",
+   "cue": "la tienda de medicamentos",
+   "accept": [
+    "farmacia",
+    "botica",
+    "droguería"
+   ]
+  },
+  {
+   "id": 18,
+   "lang": "es",
+   "version": "translated",
+   "cue": "la cosa en la pared del banco, obtienes efectivo con una tarjeta",
+   "accept": [
+    "cajero automático",
+    "cajero"
+   ]
+  },
+  {
+   "id": 19,
+   "lang": "es",
+   "version": "translated",
+   "cue": "ilumina la habitación, la enroscas en el techo, de vidrio",
+   "accept": [
+    "bombilla",
+    "foco",
+    "bombillo",
+    "lámpara"
+   ]
+  },
+  {
+   "id": 20,
+   "lang": "es",
+   "version": "translated",
+   "cue": "hierves agua para té en él, eléctrico, tiene un pico vertedor",
+   "accept": [
+    "tetera",
+    "tetera eléctrica",
+    "hervidor",
+    "pava",
+    "pava eléctrica"
+   ]
+  },
+  {
+   "id": 21,
+   "lang": "es",
+   "version": "translated",
+   "cue": "mantiene la lluvia fuera, lo abres sobre tu cabeza",
+   "accept": [
+    "paraguas",
+    "sombrilla"
+   ]
+  },
+  {
+   "id": 22,
+   "lang": "es",
+   "version": "translated",
+   "cue": "la cosa... en la pared, te muestra... tu rostro",
+   "accept": [
+    "espejo"
+   ]
+  },
+  {
+   "id": 23,
+   "lang": "es",
+   "version": "translated",
+   "cue": "es un animal... no... vuela de noche, cuelga boca abajo",
+   "accept": [
+    "murciélago"
+   ]
+  },
+  {
+   "id": 24,
+   "lang": "es",
+   "version": "translated",
+   "cue": "lo pones en la cerradura... no, la del ordenador, escribes",
+   "accept": [
+    "teclado"
+   ]
+  },
+  {
+   "id": 26,
+   "lang": "es",
+   "version": "translated",
+   "cue": "la... la cosa en la mano, llamas a la gente",
+   "accept": [
+    "teléfono",
+    "celular",
+    "móvil",
+    "teléfono móvil",
+    "teléfono celular"
+   ]
+  },
+  {
+   "id": 27,
+   "lang": "es",
+   "version": "translated",
+   "cue": "verde... picante... en el curry, pequeño, hace toser",
+   "accept": [
+    "chile",
+    "chile verde",
+    "ají",
+    "jalapeño",
+    "serrano",
+    "chile serrano",
+    "guindilla"
+   ]
+  },
+  {
+   "id": 28,
+   "lang": "es",
+   "version": "translated",
+   "cue": "la cosa redonda del coche, de goma, se desinfla",
+   "accept": [
+    "neumático",
+    "llanta",
+    "rueda",
+    "goma",
+    "cubierta"
+   ]
+  },
+  {
+   "id": 29,
+   "lang": "es",
+   "version": "translated",
+   "cue": "mi... mi... el anciano, el padre de mi padre",
+   "accept": [
+    "abuelo"
+   ]
+  },
+  {
+   "id": 30,
+   "lang": "es",
+   "version": "translated",
+   "cue": "eh... agua... caliente... cuerpo... mañana",
+   "accept": [
+    "baño",
+    "ducha",
+    "bañarse",
+    "ducharse",
+    "bañera"
+   ]
+  },
+  {
+   "id": 32,
+   "lang": "es",
+   "version": "translated",
+   "cue": "médico... aguja... brazo... proteger... pequeño dolor",
+   "accept": [
+    "inyección",
+    "vacuna"
+   ]
+  },
+  {
+   "id": 33,
+   "lang": "es",
+   "version": "translated",
+   "cue": "cielo... fuerte... estruendo... después del destello",
+   "accept": [
+    "trueno"
+   ]
+  },
+  {
+   "id": 34,
+   "lang": "es",
+   "version": "translated",
+   "cue": "qué le haces a la comida... en el aceite, sartén caliente, chisporroteo",
+   "accept": [
+    "freír",
+    "frito",
+    "fritar"
+   ]
+  },
+  {
+   "id": 35,
+   "lang": "es",
+   "version": "translated",
+   "cue": "la ropa... agua y jabón... hacerlas limpias",
+   "accept": [
+    "lavar",
+    "lavado",
+    "lavadora",
+    "colada",
+    "lavar la ropa"
+   ]
+  },
+  {
+   "id": 36,
+   "lang": "es",
+   "version": "translated",
+   "cue": "lo haces de noche, con los ojos cerrados, en la cama",
+   "accept": [
+    "dormir",
+    "sueño"
+   ]
+  },
+  {
+   "id": 37,
+   "lang": "es",
+   "version": "translated",
+   "cue": "la sensación... cuando estás solo, los extrañas, están lejos",
+   "accept": [
+    "solitario",
+    "soledad",
+    "solo",
+    "sola",
+    "nostalgia",
+    "añoranza",
+    "tristeza",
+    "triste",
+    "extrañar"
+   ]
+  },
+  {
+   "id": 38,
+   "lang": "es",
+   "version": "translated",
+   "cue": "el dinero que pagas... cada mes... por la casa, al dueño",
+   "accept": [
+    "alquiler",
+    "renta"
+   ]
+  },
+  {
+   "id": 39,
+   "lang": "es",
+   "version": "translated",
+   "cue": "el gato... no, no el gato, el que ladra",
+   "accept": [
+    "perro"
+   ]
+  },
+  {
+   "id": 40,
+   "lang": "es",
+   "version": "translated",
+   "cue": "el reloj... quiero decir, el que te despierta, suena",
+   "accept": [
+    "alarma",
+    "despertador",
+    "reloj despertador"
+   ]
+  },
+  {
+   "id": 1,
+   "lang": "hi",
+   "version": "translated",
+   "cue": "वह चीज़... जिससे आप रसोई में रोटी काटते हैं",
+   "accept": [
+    "चाकू",
+    "छुरी",
+    "छुरा"
+   ]
+  },
+  {
+   "id": 2,
+   "lang": "hi",
+   "version": "translated",
+   "cue": "वह जगह... जहाँ आप बीमार होने पर जाते हैं, डॉक्टर, बिस्तर",
+   "accept": [
+    "अस्पताल",
+    "हॉस्पिटल",
+    "क्लिनिक"
+   ]
+  },
+  {
+   "id": 3,
+   "lang": "hi",
+   "version": "translated",
+   "cue": "वह चीज़ जो सीटी बजाती है... चावल और दाल जल्दी पकाती है, प्रेशर",
+   "accept": [
+    "प्रेशर कुकर",
+    "कुकर"
+   ]
+  },
+  {
+   "id": 4,
+   "lang": "hi",
+   "version": "translated",
+   "cue": "मेरी बेटी का पति",
+   "accept": [
+    "दामाद",
+    "जमाई"
+   ]
+  },
+  {
+   "id": 5,
+   "lang": "hi",
+   "version": "translated",
+   "cue": "सफ़ेद गोलियाँ... सिरदर्द और बुखार के लिए",
+   "accept": [
+    "गोली",
+    "गोलियां",
+    "गोलियाँ",
+    "टैबलेट",
+    "पैरासिटामोल",
+    "क्रोसिन",
+    "दवा",
+    "दवाई",
+    "एस्पिरिन",
+    "डोलो",
+    "पेरासिटामोल"
+   ]
+  },
+  {
+   "id": 6,
+   "lang": "hi",
+   "version": "translated",
+   "cue": "तीन पहिए... पीले और हरे रंग के, टैक्सी, आप इसे बाज़ार ले जाते हैं",
+   "accept": [
+    "ऑटो-रिक्शा",
+    "ऑटो",
+    "ऑटो रिक्शा",
+    "रिक्शा",
+    "ऑटोरिक्शा"
+   ]
+  },
+  {
+   "id": 7,
+   "lang": "hi",
+   "version": "translated",
+   "cue": "आप इससे अपने दाँत साफ़ करते हैं... नहीं, पेस्ट, ट्यूब",
+   "accept": [
+    "टूथपेस्ट",
+    "मंजन",
+    "पेस्ट"
+   ]
+  },
+  {
+   "id": 8,
+   "lang": "hi",
+   "version": "translated",
+   "cue": "वह आदमी जो पाइप ठीक करता है, पानी रिस रहा है",
+   "accept": [
+    "प्लंबर",
+    "नलसाज़",
+    "नलसाज"
+   ]
+  },
+  {
+   "id": 9,
+   "lang": "hi",
+   "version": "translated",
+   "cue": "आपकी बांह का वह हिस्सा जो बीच में मुड़ता है",
+   "accept": [
+    "कोहनी",
+    "कुहनी"
+   ]
+  },
+  {
+   "id": 10,
+   "lang": "hi",
+   "version": "translated",
+   "cue": "टीवी के लिए वह चीज़, बटन, आप चैनल बदलते हैं",
+   "accept": [
+    "रिमोट",
+    "रिमोट कंट्रोल"
+   ]
+  },
+  {
+   "id": 11,
+   "lang": "hi",
+   "version": "translated",
+   "cue": "यह बुखार मापता है, जीभ के नीचे",
+   "accept": [
+    "थर्मामीटर"
+   ]
+  },
+  {
+   "id": 12,
+   "lang": "hi",
+   "version": "translated",
+   "cue": "आप इससे लिखते हैं... यह कलम नहीं है, आप इसे मिटा सकते हैं",
+   "accept": [
+    "पेंसिल"
+   ]
+  },
+  {
+   "id": 14,
+   "lang": "hi",
+   "version": "translated",
+   "cue": "आप इससे रक्तचाप की जांच करते हैं, यह आपकी बांह को दबाता है",
+   "accept": [
+    "बीपी मॉनिटर",
+    "बीपी मशीन",
+    "ब्लड प्रेशर मॉनिटर",
+    "ब्लड प्रेशर मशीन",
+    "रक्तचाप मापी",
+    "रक्तचाप मॉनिटर",
+    "स्फिग्मोमैनोमीटर"
+   ]
+  },
+  {
+   "id": 15,
+   "lang": "hi",
+   "version": "translated",
+   "cue": "वह बड़ा पक्षी... शादियों में, नहीं, वह पक्षी जो नाचता है, नीले पंख",
+   "accept": [
+    "मोर"
+   ]
+  },
+  {
+   "id": 16,
+   "lang": "hi",
+   "version": "translated",
+   "cue": "वह चीज़ जिससे आप चलते हैं, खड़े होने में मदद करती है, लकड़ी की बनी होती है",
+   "accept": [
+    "चलने की छड़ी",
+    "छड़ी",
+    "लाठी",
+    "बैसाखी",
+    "डंडा"
+   ]
+  },
+  {
+   "id": 17,
+   "lang": "hi",
+   "version": "translated",
+   "cue": "दवाओं की दुकान",
+   "accept": [
+    "फार्मेसी",
+    "मेडिकल",
+    "मेडिकल स्टोर",
+    "केमिस्ट",
+    "दवाखाना",
+    "दवाखाने",
+    "फार्मसी"
+   ]
+  },
+  {
+   "id": 18,
+   "lang": "hi",
+   "version": "translated",
+   "cue": "बैंक की दीवार पर लगा वह उपकरण जिससे आप कार्ड का उपयोग करके नकद निकाल सकते हैं",
+   "accept": [
+    "एटीएम",
+    "ATM"
+   ]
+  },
+  {
+   "id": 19,
+   "lang": "hi",
+   "version": "translated",
+   "cue": "यह कमरे को रोशन करता है, आप इसे छत में घुमाते हैं, कांच",
+   "accept": [
+    "बल्ब",
+    "लाइट बल्ब",
+    "लाइट"
+   ]
+  },
+  {
+   "id": 20,
+   "lang": "hi",
+   "version": "translated",
+   "cue": "आप इसमें चाय के लिए पानी उबालते हैं, बिजली से चलने वाला, इसमें एक नोक होती है",
+   "accept": [
+    "केतली",
+    "इलेक्ट्रिक केतली",
+    "केटल"
+   ]
+  },
+  {
+   "id": 21,
+   "lang": "hi",
+   "version": "translated",
+   "cue": "यह बारिश से बचाता है, आप इसे अपने सिर के ऊपर खोलते हैं",
+   "accept": [
+    "छाता",
+    "छतरी"
+   ]
+  },
+  {
+   "id": 22,
+   "lang": "hi",
+   "version": "translated",
+   "cue": "वह चीज़... दीवार पर, वह आपको दिखाती है... आपका चेहरा",
+   "accept": [
+    "दर्पण",
+    "आईना",
+    "शीशा",
+    "आइना"
+   ]
+  },
+  {
+   "id": 23,
+   "lang": "hi",
+   "version": "translated",
+   "cue": "यह एक जानवर है... नहीं... यह रात में उड़ता है, उल्टा लटकता है",
+   "accept": [
+    "चमगादड़"
+   ]
+  },
+  {
+   "id": 24,
+   "lang": "hi",
+   "version": "translated",
+   "cue": "आप इसे ताले में डालते हैं... नहीं, वह जो कंप्यूटर पर है, आप टाइप करते हैं",
+   "accept": [
+    "कीबोर्ड",
+    "की-बोर्ड"
+   ]
+  },
+  {
+   "id": 25,
+   "lang": "hi",
+   "version": "translated",
+   "cue": "गर्म पेय... चाय नहीं, भूरा, कड़वा, सुबह में",
+   "accept": [
+    "कॉफ़ी",
+    "कॉफी"
+   ]
+  },
+  {
+   "id": 26,
+   "lang": "hi",
+   "version": "translated",
+   "cue": "वह... वह चीज़ जो हाथ में होती है, आप लोगों को बुलाते हैं",
+   "accept": [
+    "फ़ोन",
+    "फोन",
+    "मोबाइल",
+    "मोबाइल फोन",
+    "टेलीफोन"
+   ]
+  },
+  {
+   "id": 27,
+   "lang": "hi",
+   "version": "translated",
+   "cue": "हरा... गर्म... करी में, छोटा, जिससे खांसी आती है",
+   "accept": [
+    "मिर्च",
+    "मिर्ची",
+    "हरी मिर्च"
+   ]
+  },
+  {
+   "id": 28,
+   "lang": "hi",
+   "version": "translated",
+   "cue": "गाड़ी पर लगा गोल चीज़, रबर की, जो चपटी हो जाती है",
+   "accept": [
+    "टायर",
+    "पहिया"
+   ]
+  },
+  {
+   "id": 29,
+   "lang": "hi",
+   "version": "translated",
+   "cue": "मेरे... मेरे... बूढ़े आदमी, मेरे पिता के पिता",
+   "accept": [
+    "दादाजी",
+    "दादा",
+    "दादा जी"
+   ]
+  },
+  {
+   "id": 30,
+   "lang": "hi",
+   "version": "translated",
+   "cue": "उह... पानी... गर्म... शरीर... सुबह",
+   "accept": [
+    "स्नान",
+    "नहाना",
+    "नहाने",
+    "शावर"
+   ]
+  },
+  {
+   "id": 32,
+   "lang": "hi",
+   "version": "translated",
+   "cue": "डॉक्टर... सुई... बांह... सुरक्षा... छोटा दर्द",
+   "accept": [
+    "इंजेक्शन",
+    "सुई",
+    "टीका",
+    "वैक्सीन",
+    "टीकाकरण"
+   ]
+  },
+  {
+   "id": 33,
+   "lang": "hi",
+   "version": "translated",
+   "cue": "आसमान... जोरदार... धमाका... चमक के बाद",
+   "accept": [
+    "गड़गड़ाहट",
+    "बिजली",
+    "गरज",
+    "बादल गरजना",
+    "बादलों की गड़गड़ाहट",
+    "तूफान",
+    "गर्जना",
+    "गरजना",
+    "बिजली की कड़क"
+   ]
+  },
+  {
+   "id": 34,
+   "lang": "hi",
+   "version": "translated",
+   "cue": "आप भोजन के साथ क्या करते हैं... तेल में, गर्म पैन में, छनछनाहट के साथ",
+   "accept": [
+    "तलना",
+    "तलने",
+    "फ्राई",
+    "फ्राई करना",
+    "तलें"
+   ]
+  },
+  {
+   "id": 35,
+   "lang": "hi",
+   "version": "translated",
+   "cue": "कपड़े... पानी और साबुन... उन्हें साफ करें",
+   "accept": [
+    "धोएं",
+    "धोना",
+    "धुलाई",
+    "कपड़े धोना",
+    "धोओ",
+    "धो",
+    "लॉन्ड्री",
+    "वॉशिंग मशीन"
+   ]
+  },
+  {
+   "id": 36,
+   "lang": "hi",
+   "version": "translated",
+   "cue": "आप इसे रात में, आँखें बंद करके, बिस्तर में करते हैं",
+   "accept": [
+    "नींद",
+    "सोना",
+    "सो",
+    "आराम"
+   ]
+  },
+  {
+   "id": 37,
+   "lang": "hi",
+   "version": "translated",
+   "cue": "वह अहसास... जब आप अकेले हों, आपको उनकी याद आए, और वे बहुत दूर हों",
+   "accept": [
+    "अकेलापन",
+    "अकेला",
+    "तन्हाई",
+    "याद",
+    "उदासी",
+    "तनहाई"
+   ]
+  },
+  {
+   "id": 38,
+   "lang": "hi",
+   "version": "translated",
+   "cue": "वह पैसा जो आप... हर महीने... घर के लिए, मालिक को देते हैं...",
+   "accept": [
+    "किराया",
+    "भाड़ा",
+    "रेंट"
+   ]
+  },
+  {
+   "id": 39,
+   "lang": "hi",
+   "version": "translated",
+   "cue": "बिल्ली... नहीं, बिल्ली नहीं, वह जो भौंकता है",
+   "accept": [
+    "कुत्ता",
+    "कुत्ते"
+   ]
+  },
+  {
+   "id": 40,
+   "lang": "hi",
+   "version": "translated",
+   "cue": "घड़ी... मेरा मतलब, वह जो आपको जगाती है, वह बजती है",
+   "accept": [
+    "अलार्म",
+    "अलार्म घड़ी"
+   ]
+  },
+  {
+   "id": 1,
+   "lang": "ja",
+   "version": "translated",
+   "cue": "あれだ…パンを切るのに使うもの、台所にある",
+   "accept": [
+    "ナイフ",
+    "包丁",
+    "ほうちょう",
+    "パン切り包丁",
+    "パン切りナイフ"
+   ]
+  },
+  {
+   "id": 2,
+   "lang": "ja",
+   "version": "translated",
+   "cue": "その場所…あなたが病気になったときに行くところ、医師、ベッド",
+   "accept": [
+    "病院",
+    "びょういん",
+    "クリニック"
+   ]
+  },
+  {
+   "id": 3,
+   "lang": "ja",
+   "version": "translated",
+   "cue": "笛の音が鳴るもの…お米とダルを速く調理する、圧力",
+   "accept": [
+    "圧力鍋",
+    "あつりょくなべ",
+    "圧力なべ"
+   ]
+  },
+  {
+   "id": 4,
+   "lang": "ja",
+   "version": "translated",
+   "cue": "娘の夫",
+   "accept": [
+    "義理の息子",
+    "婿",
+    "むこ",
+    "義息",
+    "娘婿",
+    "むすめむこ",
+    "ぎりのむすこ"
+   ]
+  },
+  {
+   "id": 6,
+   "lang": "ja",
+   "version": "translated",
+   "cue": "3 つの車輪…黄色と緑、タクシー、市場まで連れて行ってくれる",
+   "accept": [
+    "オートリキシャ",
+    "リキシャ",
+    "トゥクトゥク",
+    "三輪タクシー"
+   ]
+  },
+  {
+   "id": 7,
+   "lang": "ja",
+   "version": "translated",
+   "cue": "それで歯を磨くんだ…いや、ペーストの方、チューブの方",
+   "accept": [
+    "歯磨き粉",
+    "歯みがき粉",
+    "はみがき粉",
+    "歯磨き",
+    "ハミガキ",
+    "はみがきこ"
+   ]
+  },
+  {
+   "id": 8,
+   "lang": "ja",
+   "version": "translated",
+   "cue": "水道管を修理する人、水漏れ",
+   "accept": [
+    "配管工",
+    "はいかんこう",
+    "水道屋",
+    "水道工事",
+    "すいどうや"
+   ]
+  },
+  {
+   "id": 9,
+   "lang": "ja",
+   "version": "translated",
+   "cue": "腕の真ん中で曲がる部分",
+   "accept": [
+    "肘",
+    "ひじ",
+    "ヒジ"
+   ]
+  },
+  {
+   "id": 10,
+   "lang": "ja",
+   "version": "translated",
+   "cue": "テレビ用のもの、ボタンがあって、チャンネルを変えるもの",
+   "accept": [
+    "リモコン",
+    "りもこん"
+   ]
+  },
+  {
+   "id": 11,
+   "lang": "ja",
+   "version": "translated",
+   "cue": "それは舌の下で体温を測定します",
+   "accept": [
+    "体温計",
+    "たいおんけい"
+   ]
+  },
+  {
+   "id": 12,
+   "lang": "ja",
+   "version": "translated",
+   "cue": "それで書くものです…ペンではなく、消すことができます",
+   "accept": [
+    "鉛筆",
+    "えんぴつ",
+    "シャーペン",
+    "シャープペンシル"
+   ]
+  },
+  {
+   "id": 13,
+   "lang": "ja",
+   "version": "translated",
+   "cue": "丸いもの…平たいパン、タワで作るやつ",
+   "accept": [
+    "ロティ",
+    "チャパティ",
+    "ナン",
+    "フラットブレッド"
+   ]
+  },
+  {
+   "id": 14,
+   "lang": "ja",
+   "version": "translated",
+   "cue": "これで血圧を測定し、腕を締め付けるものです",
+   "accept": [
+    "血圧計",
+    "けつあつけい"
+   ]
+  },
+  {
+   "id": 15,
+   "lang": "ja",
+   "version": "translated",
+   "cue": "あの大きな鳥…結婚式にいる鳥ではなく、踊る鳥のことです。青い羽をしています。",
+   "accept": [
+    "クジャク",
+    "孔雀",
+    "くじゃく"
+   ]
+  },
+  {
+   "id": 16,
+   "lang": "ja",
+   "version": "translated",
+   "cue": "歩くときに使うもの、立つのを助けるもの、木製",
+   "accept": [
+    "杖",
+    "つえ",
+    "ステッキ"
+   ]
+  },
+  {
+   "id": 17,
+   "lang": "ja",
+   "version": "translated",
+   "cue": "薬を売る店",
+   "accept": [
+    "薬局",
+    "やっきょく",
+    "ドラッグストア",
+    "薬屋",
+    "くすりや"
+   ]
+  },
+  {
+   "id": 18,
+   "lang": "ja",
+   "version": "translated",
+   "cue": "銀行の壁にある、カードでお金を引き出すもの",
+   "accept": [
+    "ATM",
+    "エーティーエム",
+    "現金自動預け払い機"
+   ]
+  },
+  {
+   "id": 19,
+   "lang": "ja",
+   "version": "translated",
+   "cue": "それは部屋を明るく照らし、天井にねじ込み、ガラス製です",
+   "accept": [
+    "電球",
+    "照明",
+    "ランプ",
+    "でんきゅう"
+   ]
+  },
+  {
+   "id": 20,
+   "lang": "ja",
+   "version": "translated",
+   "cue": "それでお湯を沸かして紅茶を入れます、電気式、注ぎ口があります",
+   "accept": [
+    "電気ケトル",
+    "ケトル",
+    "やかん",
+    "ポット"
+   ]
+  },
+  {
+   "id": 21,
+   "lang": "ja",
+   "version": "translated",
+   "cue": "それは雨を防ぎ、頭の上で開くものです",
+   "accept": [
+    "傘",
+    "かさ"
+   ]
+  },
+  {
+   "id": 22,
+   "lang": "ja",
+   "version": "translated",
+   "cue": "あの…壁にあるもの、それはあなたに…あなたの顔を見せる",
+   "accept": [
+    "鏡",
+    "かがみ",
+    "ミラー"
+   ]
+  },
+  {
+   "id": 23,
+   "lang": "ja",
+   "version": "translated",
+   "cue": "それは動物です…いいえ…夜に飛び、逆さまにぶら下がります",
+   "accept": [
+    "コウモリ",
+    "こうもり",
+    "蝙蝠"
+   ]
+  },
+  {
+   "id": 24,
+   "lang": "ja",
+   "version": "translated",
+   "cue": "それを鍵穴に入れます…いいえ、コンピューターにある方です、入力します",
+   "accept": [
+    "キーボード"
+   ]
+  },
+  {
+   "id": 25,
+   "lang": "ja",
+   "version": "translated",
+   "cue": "温かい飲み物…お茶ではなく、茶色で、苦く、朝に飲むもの",
+   "accept": [
+    "コーヒー",
+    "珈琲"
+   ]
+  },
+  {
+   "id": 26,
+   "lang": "ja",
+   "version": "translated",
+   "cue": "その…手に持つもの、人を呼ぶやつ",
+   "accept": [
+    "電話",
+    "携帯電話",
+    "携帯",
+    "ケータイ",
+    "スマホ",
+    "スマートフォン",
+    "けいたい",
+    "でんわ"
+   ]
+  },
+  {
+   "id": 27,
+   "lang": "ja",
+   "version": "translated",
+   "cue": "緑…熱い…カレーに入っている、小さい、咳が出る",
+   "accept": [
+    "唐辛子",
+    "とうがらし",
+    "青唐辛子",
+    "チリ"
+   ]
+  },
+  {
+   "id": 28,
+   "lang": "ja",
+   "version": "translated",
+   "cue": "車についている丸いゴム製のもの、ぺちゃんこになるやつ",
+   "accept": [
+    "タイヤ"
+   ]
+  },
+  {
+   "id": 29,
+   "lang": "ja",
+   "version": "translated",
+   "cue": "私の…私の…老人、父の父",
+   "accept": [
+    "祖父",
+    "おじいさん",
+    "おじいちゃん",
+    "じいちゃん",
+    "お祖父",
+    "そふ",
+    "お祖父様",
+    "お爺さん"
+   ]
+  },
+  {
+   "id": 30,
+   "lang": "ja",
+   "version": "translated",
+   "cue": "えっと…お湯…熱い…体…朝",
+   "accept": [
+    "入浴",
+    "お風呂",
+    "風呂",
+    "ふろ",
+    "シャワー"
+   ]
+  },
+  {
+   "id": 32,
+   "lang": "ja",
+   "version": "translated",
+   "cue": "医者…針…腕…守る…小さな痛み",
+   "accept": [
+    "注射",
+    "ちゅうしゃ",
+    "予防接種",
+    "ワクチン"
+   ]
+  },
+  {
+   "id": 33,
+   "lang": "ja",
+   "version": "translated",
+   "cue": "空… 轟音… 轟… 閃光の後",
+   "accept": [
+    "雷鳴",
+    "雷",
+    "かみなり",
+    "らいめい"
+   ]
+  },
+  {
+   "id": 34,
+   "lang": "ja",
+   "version": "translated",
+   "cue": "油を引いた熱いフライパンで、食べ物をジュッと音を立てて調理するのは何？",
+   "accept": [
+    "揚げる",
+    "あげる",
+    "炒める",
+    "揚げ物",
+    "いためる"
+   ]
+  },
+  {
+   "id": 35,
+   "lang": "ja",
+   "version": "translated",
+   "cue": "服…水と石鹸…それらをきれいにする",
+   "accept": [
+    "洗う",
+    "洗濯",
+    "せんたく",
+    "あらう"
+   ]
+  },
+  {
+   "id": 36,
+   "lang": "ja",
+   "version": "translated",
+   "cue": "あなたは夜、目を閉じて、ベッドの中でそれをする",
+   "accept": [
+    "睡眠",
+    "寝る",
+    "眠る",
+    "ねる",
+    "ねむる",
+    "眠り",
+    "寝",
+    "すいみん",
+    "おやすみ"
+   ]
+  },
+  {
+   "id": 38,
+   "lang": "ja",
+   "version": "translated",
+   "cue": "あなたが毎月…家のために…オーナーに支払うお金…",
+   "accept": [
+    "家賃",
+    "やちん"
+   ]
+  },
+  {
+   "id": 39,
+   "lang": "ja",
+   "version": "translated",
+   "cue": "猫…いいえ、猫ではなく、吠える方の動物のことです",
+   "accept": [
+    "犬",
+    "いぬ"
+   ]
+  },
+  {
+   "id": 40,
+   "lang": "ja",
+   "version": "translated",
+   "cue": "時計…そう、起こしてくれる方の時計が、鳴るのです",
+   "accept": [
+    "目覚まし",
+    "めざまし",
+    "アラーム",
+    "目覚まし時計"
+   ]
+  },
+  {
+   "id": 1,
+   "lang": "zh",
+   "version": "translated",
+   "cue": "那个东西……你在厨房里用它切面包",
+   "accept": [
+    "刀",
+    "刀子"
+   ]
+  },
+  {
+   "id": 2,
+   "lang": "zh",
+   "version": "translated",
+   "cue": "那个地方……你生病时去的地方，有医生，有病床",
+   "accept": [
+    "医院",
+    "诊所"
+   ]
+  },
+  {
+   "id": 3,
+   "lang": "zh",
+   "version": "translated",
+   "cue": "那个会吹口哨的东西……能快速煮饭和煮豆，压力",
+   "accept": [
+    "高压锅",
+    "压力锅"
+   ]
+  },
+  {
+   "id": 4,
+   "lang": "zh",
+   "version": "translated",
+   "cue": "我女儿的丈夫",
+   "accept": [
+    "女婿"
+   ]
+  },
+  {
+   "id": 6,
+   "lang": "zh",
+   "version": "translated",
+   "cue": "三个轮子……黄色和绿色，出租车，你坐它去市场",
+   "accept": [
+    "自动人力车",
+    "三轮车",
+    "嘟嘟车",
+    "突突车",
+    "三轮",
+    "电动三轮车"
+   ]
+  },
+  {
+   "id": 8,
+   "lang": "zh",
+   "version": "translated",
+   "cue": "修理管道的人，漏水",
+   "accept": [
+    "水管工",
+    "修水管"
+   ]
+  },
+  {
+   "id": 9,
+   "lang": "zh",
+   "version": "translated",
+   "cue": "手臂中间弯曲的部分",
+   "accept": [
+    "手肘",
+    "肘",
+    "胳膊肘"
+   ]
+  },
+  {
+   "id": 10,
+   "lang": "zh",
+   "version": "translated",
+   "cue": "电视用的那个东西，有按钮，用来换台",
+   "accept": [
+    "遥控器",
+    "遥控"
+   ]
+  },
+  {
+   "id": 11,
+   "lang": "zh",
+   "version": "translated",
+   "cue": "它测量发烧，放在舌头下面",
+   "accept": [
+    "体温计",
+    "温度计"
+   ]
+  },
+  {
+   "id": 12,
+   "lang": "zh",
+   "version": "translated",
+   "cue": "你用它写字……不是钢笔，你可以擦掉它",
+   "accept": [
+    "铅笔"
+   ]
+  },
+  {
+   "id": 13,
+   "lang": "zh",
+   "version": "translated",
+   "cue": "那个圆圆的东西……扁面包，你在平底锅上做的",
+   "accept": [
+    "烤饼",
+    "烙饼",
+    "饼"
+   ]
+  },
+  {
+   "id": 14,
+   "lang": "zh",
+   "version": "translated",
+   "cue": "你用这个测量血压，它会挤压你的手臂",
+   "accept": [
+    "血压计",
+    "血压仪"
+   ]
+  },
+  {
+   "id": 15,
+   "lang": "zh",
+   "version": "translated",
+   "cue": "那只大鸟……在婚礼上，不对，是那只跳舞的鸟，蓝色的羽毛",
+   "accept": [
+    "孔雀"
+   ]
+  },
+  {
+   "id": 16,
+   "lang": "zh",
+   "version": "translated",
+   "cue": "你走路时用的东西，帮助你站立，木头做的",
+   "accept": [
+    "拐杖",
+    "手杖",
+    "拐棍"
+   ]
+  },
+  {
+   "id": 17,
+   "lang": "zh",
+   "version": "translated",
+   "cue": "买药的商店",
+   "accept": [
+    "药店",
+    "药房"
+   ]
+  },
+  {
+   "id": 18,
+   "lang": "zh",
+   "version": "translated",
+   "cue": "银行墙上的那个东西，可以用卡取现金",
+   "accept": [
+    "自动取款机",
+    "ATM",
+    "取款机",
+    "提款机"
+   ]
+  },
+  {
+   "id": 19,
+   "lang": "zh",
+   "version": "translated",
+   "cue": "它照亮房间，你把它拧在天花板上，玻璃材质",
+   "accept": [
+    "灯泡",
+    "电灯",
+    "灯"
+   ]
+  },
+  {
+   "id": 20,
+   "lang": "zh",
+   "version": "translated",
+   "cue": "你用它烧水泡茶，电动的，有壶嘴",
+   "accept": [
+    "水壶",
+    "电水壶",
+    "热水壶",
+    "烧水壶"
+   ]
+  },
+  {
+   "id": 21,
+   "lang": "zh",
+   "version": "translated",
+   "cue": "它能挡雨，你把它撑在头顶上方",
+   "accept": [
+    "雨伞",
+    "伞"
+   ]
+  },
+  {
+   "id": 22,
+   "lang": "zh",
+   "version": "translated",
+   "cue": "那个……墙上的东西，它向你展示……你的脸",
+   "accept": [
+    "镜子"
+   ]
+  },
+  {
+   "id": 23,
+   "lang": "zh",
+   "version": "translated",
+   "cue": "它是一种动物……不……它在夜间飞行，倒挂着",
+   "accept": [
+    "蝙蝠"
+   ]
+  },
+  {
+   "id": 24,
+   "lang": "zh",
+   "version": "translated",
+   "cue": "你把它放进锁里……不，是电脑上的那个，你打字的那个",
+   "accept": [
+    "键盘"
+   ]
+  },
+  {
+   "id": 25,
+   "lang": "zh",
+   "version": "translated",
+   "cue": "那种热饮……不是茶，棕色的，苦的，早上喝的",
+   "accept": [
+    "咖啡"
+   ]
+  },
+  {
+   "id": 26,
+   "lang": "zh",
+   "version": "translated",
+   "cue": "那个……手里的那个东西，你用它来打电话给别人",
+   "accept": [
+    "手机",
+    "电话"
+   ]
+  },
+  {
+   "id": 27,
+   "lang": "zh",
+   "version": "translated",
+   "cue": "绿色……辣……在咖喱里，很小，让你咳嗽",
+   "accept": [
+    "辣椒",
+    "青椒"
+   ]
+  },
+  {
+   "id": 28,
+   "lang": "zh",
+   "version": "translated",
+   "cue": "车上那个圆圆的东西，橡胶做的，会变扁",
+   "accept": [
+    "轮胎",
+    "车胎"
+   ]
+  },
+  {
+   "id": 29,
+   "lang": "zh",
+   "version": "translated",
+   "cue": "我……我……那位老人，我父亲的父亲",
+   "accept": [
+    "祖父",
+    "爷爷"
+   ]
+  },
+  {
+   "id": 30,
+   "lang": "zh",
+   "version": "translated",
+   "cue": "呃……水……热……身体……早晨",
+   "accept": [
+    "洗澡",
+    "淋浴",
+    "沐浴"
+   ]
+  },
+  {
+   "id": 32,
+   "lang": "zh",
+   "version": "translated",
+   "cue": "医生……针头……手臂……保护……轻微的疼痛",
+   "accept": [
+    "注射",
+    "打针",
+    "疫苗"
+   ]
+  },
+  {
+   "id": 33,
+   "lang": "zh",
+   "version": "translated",
+   "cue": "天空……巨响……闪电之后的轰鸣",
+   "accept": [
+    "雷声",
+    "打雷",
+    "雷",
+    "闪电",
+    "暴风雨"
+   ]
+  },
+  {
+   "id": 34,
+   "lang": "zh",
+   "version": "translated",
+   "cue": "你对食物做了什么……在油里，热锅里，滋滋作响",
+   "accept": [
+    "炸",
+    "煎",
+    "油炸"
+   ]
+  },
+  {
+   "id": 36,
+   "lang": "zh",
+   "version": "translated",
+   "cue": "你在晚上做，闭着眼睛，在床上",
+   "accept": [
+    "睡觉",
+    "睡眠"
+   ]
+  },
+  {
+   "id": 37,
+   "lang": "zh",
+   "version": "translated",
+   "cue": "那种感觉……当你独自一人，思念着他们，而他们却远在天涯",
+   "accept": [
+    "孤独",
+    "寂寞",
+    "想念",
+    "思念"
+   ]
+  },
+  {
+   "id": 38,
+   "lang": "zh",
+   "version": "translated",
+   "cue": "你每月……为房子……付给房东的钱",
+   "accept": [
+    "租金",
+    "房租"
+   ]
+  },
+  {
+   "id": 39,
+   "lang": "zh",
+   "version": "translated",
+   "cue": "猫……不，不是猫，是那个会叫的",
+   "accept": [
+    "狗",
+    "小狗"
+   ]
+  },
+  {
+   "id": 40,
+   "lang": "zh",
+   "version": "translated",
+   "cue": "那个钟……我是说，那个叫醒你的钟，它响了",
+   "accept": [
+    "闹钟",
+    "闹铃"
+   ]
+  }
+ ]
+}

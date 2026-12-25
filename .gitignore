@@ -7,6 +7,11 @@ firebase-debug.log
 *-debug.log
 node_modules/
 dist/
+.next/
+/web/out*/
+next-env.d.ts
+/web/AGENTS.md
+*.tsbuildinfo
 .DS_Store
 xcuserdata/
 
@@ -16,11 +21,30 @@ spikes/validation/apple-asr
 
 # build output and local tooling
 build/
+android/app/build/
 DerivedData/
 .firebase/
 .superpowers/
+.claude/
+.agents/
+research/
+docs/superpowers/
 eval/results/*.tmp
 
 # Swift packages
 .build/
 .swiftpm/
+
+# private notes and downloaded datasets
+spikes/
+skills-lock.json
+eval/.cache_real_datasets/
+eval/__pycache__/
+
+# Android: Firebase config, SDK path and debug token stay on this machine
+google-services.json
+local.properties
+.gradle/
+.kotlin/
+*.jks
+*.keystore

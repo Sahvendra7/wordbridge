@@ -1,4 +1,4 @@
-// Eval for judges: the published 40-cue set on one path, always with the bare v1 template.
+// Evaluation runner: the published 40-cue set on one path, always with the bare v1 template.
 import { ask, askCloudWithRetry, guessModel, type Guess, type Source } from "./ai.ts";
 import { fillPrompt } from "./prompt.ts";
 import { isHit } from "./parse.ts";
@@ -20,7 +20,7 @@ const liveIO: EvalIO = { device: (p) => ask(guessModel("ONLY_ON_DEVICE"), p), cl
 
 /**
  * "escalate" replays the app's own loop: on-device first; on a miss (or a device error) the person taps "Not it",
- * so the cloud is asked once with the same escalation prompt and rejected-word filter as notIt() in app.ts.
+ * so the cloud is asked once with the same escalation prompt and rejected-word filter as notIt() in store.ts.
  * Its rows say where the final answer came from: on_device rows were answered privately, in_cloud rows were escalated.
  */
 export async function runEval(path: EvalPath, cues: Cue[], template: string, onRow: (r: EvalRow) => void, gapMs = path === "device" ? 0 : 4500, io = liveIO): Promise<EvalRow[]> {

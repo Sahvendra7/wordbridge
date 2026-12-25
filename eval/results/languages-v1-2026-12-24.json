@@ -1,0 +1,1502 @@
+{
+ "date": "2026-12-24",
+ "model": "gemini-3.5-flash-lite",
+ "path": "cloud",
+ "cues": "eval/cues-languages-v1.json",
+ "note": "English synthetic cues, machine-translated with Adaption, not checked by native speakers. Small samples. Not clinical accuracy.",
+ "summary": {
+  "top5": 67,
+  "top1": 59,
+  "n": 74,
+  "medianMs": 1814.0,
+  "byLanguage": {
+   "es": {
+    "top5": 20,
+    "top1": 19,
+    "n": 21
+   },
+   "hi": {
+    "top5": 15,
+    "top1": 12,
+    "n": 17
+   },
+   "ar": {
+    "top5": 14,
+    "top1": 12,
+    "n": 15
+   },
+   "ja": {
+    "top5": 10,
+    "top1": 8,
+    "n": 13
+   },
+   "zh": {
+    "top5": 8,
+    "top1": 8,
+    "n": 8
+   }
+  }
+ },
+ "rows": [
+  {
+   "id": 5,
+   "lang": "hi",
+   "cue": "सफ़ेद गोलियाँ... सिरदर्द और बुखार के लिए",
+   "accept": [
+    "गोली",
+    "गोलियां",
+    "गोलियाँ",
+    "टैबलेट",
+    "पैरासिटामोल",
+    "क्रोसिन",
+    "दवा",
+    "दवाई",
+    "एस्पिरिन",
+    "डोलो",
+    "पेरासिटामोल"
+   ],
+   "guesses": [
+    "पैरासिटामोल",
+    "गोली",
+    "क्रॉसिन",
+    "दवा",
+    "सरदर्द की दवा"
+   ],
+   "rank": 1,
+   "ms": 3198
+  },
+  {
+   "id": 15,
+   "lang": "es",
+   "cue": "el ave grande... en bodas, no, el ave que baila, plumas azules",
+   "accept": [
+    "pavo real",
+    "pavorreal"
+   ],
+   "guesses": [
+    "pavo real",
+    "pavo",
+    "gallina",
+    "gallo",
+    "pato"
+   ],
+   "rank": 1,
+   "ms": 3990
+  },
+  {
+   "id": 12,
+   "lang": "hi",
+   "cue": "आप इससे लिखते हैं... यह कलम नहीं है, आप इसे मिटा सकते हैं",
+   "accept": [
+    "पेंसिल"
+   ],
+   "guesses": [
+    "pencil",
+    "पेंसिल",
+    "रबर",
+    "इरेज़र",
+    "कटर"
+   ],
+   "rank": 2,
+   "ms": 2533
+  },
+  {
+   "id": 21,
+   "lang": "ar",
+   "cue": "إنه يقيك من المطر، وتفتحه فوق رأسك",
+   "accept": [
+    "مظلة",
+    "شمسية"
+   ],
+   "guesses": [
+    "شمسية",
+    "مطرية",
+    "مظلة",
+    "شمسيه",
+    "كيس نايلون"
+   ],
+   "rank": 1,
+   "ms": 1403
+  },
+  {
+   "id": 6,
+   "lang": "zh",
+   "cue": "三个轮子……黄色和绿色，出租车，你坐它去市场",
+   "accept": [
+    "自动人力车",
+    "三轮车",
+    "嘟嘟车",
+    "突突车",
+    "三轮",
+    "电动三轮车"
+   ],
+   "guesses": [
+    "三轮车",
+    "黄绿车",
+    "残三轮",
+    "摩的",
+    "面的"
+   ],
+   "rank": 1,
+   "ms": 1780
+  },
+  {
+   "id": 10,
+   "lang": "ja",
+   "cue": "テレビ用のもの、ボタンがあって、チャンネルを変えるもの",
+   "accept": [
+    "リモコン"
+   ],
+   "guesses": [
+    "リモコン",
+    "ボタン",
+    "チャンネル",
+    "でんげん",
+    "おと"
+   ],
+   "rank": 1,
+   "ms": 1517
+  },
+  {
+   "id": 9,
+   "lang": "ja",
+   "cue": "腕の真ん中で曲がる部分",
+   "accept": [
+    "肘",
+    "ひじ",
+    "ヒジ"
+   ],
+   "guesses": [
+    "ひじ",
+    "うで",
+    "関節",
+    "曲げるところ",
+    "手首"
+   ],
+   "rank": 1,
+   "ms": 1753
+  },
+  {
+   "id": 24,
+   "lang": "es",
+   "cue": "lo pones en la cerradura... no, la del ordenador, escribes",
+   "accept": [
+    "teclado"
+   ],
+   "guesses": [
+    "la contraseña",
+    "el código",
+    "la clave",
+    "entrar",
+    "el pin"
+   ],
+   "rank": null,
+   "ms": 1248
+  },
+  {
+   "id": 4,
+   "lang": "hi",
+   "cue": "मेरी बेटी का पति",
+   "accept": [
+    "दामाद",
+    "जमाई"
+   ],
+   "guesses": [
+    "दमाद",
+    "जवाई",
+    "दामाद",
+    "सन इन लॉ",
+    "बेटी का पति"
+   ],
+   "rank": 3,
+   "ms": 1589
+  },
+  {
+   "id": 27,
+   "lang": "hi",
+   "cue": "हरा... गर्म... करी में, छोटा, जिससे खांसी आती है",
+   "accept": [
+    "मिर्च",
+    "मिर्ची",
+    "हरी मिर्च"
+   ],
+   "guesses": [
+    "hari mirch",
+    "mirchi",
+    "laal mirch",
+    "kali mirch",
+    "garam masala"
+   ],
+   "rank": null,
+   "ms": 2358
+  },
+  {
+   "id": 11,
+   "lang": "es",
+   "cue": "mide la fiebre, bajo la lengua",
+   "accept": [
+    "termómetro"
+   ],
+   "guesses": [
+    "termómetro",
+    "fiebre",
+    "pastilla",
+    "medicina",
+    "temperatura"
+   ],
+   "rank": 1,
+   "ms": 1346
+  },
+  {
+   "id": 2,
+   "lang": "es",
+   "cue": "el lugar... al que vas cuando estás enfermo, médicos, camas",
+   "accept": [
+    "hospital",
+    "clínica"
+   ],
+   "guesses": [
+    "hospital",
+    "clínica",
+    "centro de salud",
+    "médico",
+    "urgencias"
+   ],
+   "rank": 1,
+   "ms": 2120
+  },
+  {
+   "id": 39,
+   "lang": "zh",
+   "cue": "猫……不，不是猫，是那个会叫的",
+   "accept": [
+    "狗",
+    "小狗"
+   ],
+   "guesses": [
+    "狗",
+    "鸟",
+    "猪",
+    "羊",
+    "牛"
+   ],
+   "rank": 1,
+   "ms": 1790
+  },
+  {
+   "id": 40,
+   "lang": "es",
+   "cue": "el reloj... quiero decir, el que te despierta, suena",
+   "accept": [
+    "alarma",
+    "despertador",
+    "reloj despertador"
+   ],
+   "guesses": [
+    "despertador",
+    "alarma",
+    "la alarma",
+    "el despertador",
+    "hora"
+   ],
+   "rank": 1,
+   "ms": 961
+  },
+  {
+   "id": 25,
+   "lang": "hi",
+   "cue": "गर्म पेय... चाय नहीं, भूरा, कड़वा, सुबह में",
+   "accept": [
+    "कॉफ़ी",
+    "कॉफी"
+   ],
+   "guesses": [
+    "कॉफ़ी",
+    "ब्लैक कॉफ़ी",
+    "एस्प्रेसो",
+    "कैप्चीनो",
+    "कोल्ड कॉफ़ी"
+   ],
+   "rank": 1,
+   "ms": 4729
+  },
+  {
+   "id": 28,
+   "lang": "es",
+   "cue": "la cosa redonda del coche, de goma, se desinfla",
+   "accept": [
+    "neumático",
+    "llanta",
+    "rueda",
+    "goma",
+    "cubierta"
+   ],
+   "guesses": [
+    "llanta",
+    "rueda",
+    "goma",
+    "neumático",
+    "aire"
+   ],
+   "rank": 1,
+   "ms": 1033
+  },
+  {
+   "id": 29,
+   "lang": "ja",
+   "cue": "私の…私の…老人、父の父",
+   "accept": [
+    "祖父",
+    "おじいさん",
+    "おじいちゃん",
+    "じいちゃん",
+    "お祖父"
+   ],
+   "guesses": [
+    "おじいさん",
+    "おじいちゃん",
+    "祖父",
+    "おとうさん",
+    "年寄り"
+   ],
+   "rank": 1,
+   "ms": 1640
+  },
+  {
+   "id": 36,
+   "lang": "ja",
+   "cue": "あなたは夜、目を閉じて、ベッドの中でそれをする",
+   "accept": [
+    "睡眠",
+    "寝る",
+    "眠る",
+    "ねる",
+    "ねむる",
+    "眠り",
+    "寝"
+   ],
+   "guesses": [
+    "ねむる",
+    "ゆめ",
+    "ねる",
+    "やすむ",
+    "しんこきゅう"
+   ],
+   "rank": 1,
+   "ms": 2795
+  },
+  {
+   "id": 18,
+   "lang": "hi",
+   "cue": "बैंक की दीवार पर लगा वह उपकरण जिससे आप कार्ड का उपयोग करके नकद निकाल सकते हैं",
+   "accept": [
+    "एटीएम",
+    "ATM"
+   ],
+   "guesses": [
+    "एटीएम",
+    "atm",
+    "कैश मशीन",
+    "पैसे निकालने की मशीन",
+    "मशीन"
+   ],
+   "rank": 1,
+   "ms": 1666
+  },
+  {
+   "id": 24,
+   "lang": "ja",
+   "cue": "それを鍵穴に入れます…いいえ、コンピューターにある方です、入力します",
+   "accept": [
+    "キーボード"
+   ],
+   "guesses": [
+    "パスワード",
+    "キー",
+    "ログイン",
+    "データ",
+    "ユーザー"
+   ],
+   "rank": null,
+   "ms": 1296
+  },
+  {
+   "id": 32,
+   "lang": "ar",
+   "cue": "طبيب... إبرة... ذراع... حماية... ألم بسيط",
+   "accept": [
+    "حقن",
+    "حقنة",
+    "إبرة",
+    "تطعيم",
+    "لقاح"
+   ],
+   "guesses": [
+    "لقاح",
+    "ممرض",
+    "علاج",
+    "دواء",
+    "حقنة"
+   ],
+   "rank": 1,
+   "ms": 1538
+  },
+  {
+   "id": 17,
+   "lang": "hi",
+   "cue": "दवाओं की दुकान",
+   "accept": [
+    "फार्मेसी",
+    "मेडिकल",
+    "मेडिकल स्टोर",
+    "केमिस्ट",
+    "दवाखाना",
+    "दवाखाने",
+    "फार्मसी",
+    "फार्मेसी"
+   ],
+   "guesses": [
+    "medical store",
+    "chemist",
+    "pharmacy",
+    "medical",
+    "doctor ki dukan"
+   ],
+   "rank": null,
+   "ms": 1371
+  },
+  {
+   "id": 15,
+   "lang": "ja",
+   "cue": "あの大きな鳥…結婚式にいる鳥ではなく、踊る鳥のことです。青い羽をしています。",
+   "accept": [
+    "クジャク",
+    "孔雀",
+    "くじゃく"
+   ],
+   "guesses": [
+    "クジャク",
+    "フラミンゴ",
+    "ツル",
+    "オウム",
+    "ペンギン"
+   ],
+   "rank": 1,
+   "ms": 1386
+  },
+  {
+   "id": 19,
+   "lang": "ar",
+   "cue": "إنه يضيء الغرفة، تقوم بتركيبه في السقف، زجاج",
+   "accept": [
+    "مصباح",
+    "لمبة",
+    "مصباح كهربائي",
+    "ضوء"
+   ],
+   "guesses": [
+    "لمبة",
+    "لندا",
+    "مفتاح النور",
+    "نجفة",
+    "اباجورة"
+   ],
+   "rank": 1,
+   "ms": 1400
+  },
+  {
+   "id": 33,
+   "lang": "ar",
+   "cue": "سماء... ضجيج... دوي... بعد الوميض",
+   "accept": [
+    "رعد",
+    "برق",
+    "عاصفة",
+    "عاصفة رعدية"
+   ],
+   "guesses": [
+    "صوت",
+    "رعد",
+    "قصف",
+    "انفجار",
+    "هزة"
+   ],
+   "rank": 2,
+   "ms": 2508
+  },
+  {
+   "id": 6,
+   "lang": "es",
+   "cue": "tres ruedas... amarillo y verde, taxi, lo llevas al mercado",
+   "accept": [
+    "autorickshaw",
+    "rickshaw",
+    "tuk-tuk",
+    "tuktuk",
+    "tuk tuk",
+    "mototaxi",
+    "auto-rickshaw",
+    "auto rickshaw"
+   ],
+   "guesses": [
+    "motocarro",
+    "bicitaxi",
+    "tuk-tuk",
+    "mototaxi",
+    "carrito"
+   ],
+   "rank": 3,
+   "ms": 4476
+  },
+  {
+   "id": 13,
+   "lang": "ar",
+   "cue": "الشيء المستدير... خبز مسطح، تُعده على الطawa",
+   "accept": [
+    "رغيف خبز",
+    "خبز",
+    "رغيف",
+    "شباتي",
+    "روتي",
+    "تشاباتي",
+    "جباتي",
+    "شاباتي",
+    "باراتا"
+   ],
+   "guesses": [
+    "خبز",
+    "رقاق",
+    "صاج",
+    "شراك",
+    "منقوشة"
+   ],
+   "rank": 1,
+   "ms": 4862
+  },
+  {
+   "id": 20,
+   "lang": "ja",
+   "cue": "それでお湯を沸かして紅茶を入れます、電気式、注ぎ口があります",
+   "accept": [
+    "電気ケトル",
+    "ケトル",
+    "やかん",
+    "ポット"
+   ],
+   "guesses": [
+    "でんきかんすい",
+    "やかん",
+    "きゅうかん",
+    "きゅうす",
+    "まほうびん"
+   ],
+   "rank": 2,
+   "ms": 3837
+  },
+  {
+   "id": 20,
+   "lang": "es",
+   "cue": "hierves agua para té en él, eléctrico, tiene un pico vertedor",
+   "accept": [
+    "tetera",
+    "tetera eléctrica",
+    "hervidor",
+    "pava",
+    "pava eléctrica"
+   ],
+   "guesses": [
+    "pava eléctrica",
+    "hervidor",
+    "tetera eléctrica",
+    "jarra eléctrica",
+    "pava"
+   ],
+   "rank": 1,
+   "ms": 1786
+  },
+  {
+   "id": 20,
+   "lang": "hi",
+   "cue": "आप इसमें चाय के लिए पानी उबालते हैं, बिजली से चलने वाला, इसमें एक नोक होती है",
+   "accept": [
+    "केतली",
+    "इलेक्ट्रिक केतली",
+    "केटल"
+   ],
+   "guesses": [
+    "केतली",
+    "इलेक्ट्रिक केतली",
+    "टी पॉट",
+    "भाप बनाने वाली मशीन",
+    "बर्तन"
+   ],
+   "rank": 1,
+   "ms": 1442
+  },
+  {
+   "id": 39,
+   "lang": "ar",
+   "cue": "القطّة... لا، ليس القطّة، الذي ينبح",
+   "accept": [
+    "كلب",
+    "جرو"
+   ],
+   "guesses": [
+    "الكلب",
+    "حارس",
+    "حيوان",
+    "صديق",
+    "صوت"
+   ],
+   "rank": 1,
+   "ms": 2358
+  },
+  {
+   "id": 37,
+   "lang": "es",
+   "cue": "la sensación... cuando estás solo, los extrañas, están lejos",
+   "accept": [
+    "solitario",
+    "soledad",
+    "solo",
+    "sola",
+    "nostalgia",
+    "añoranza",
+    "tristeza",
+    "triste",
+    "extrañar"
+   ],
+   "guesses": [
+    "extrañar",
+    "soledad",
+    "tristeza",
+    "lejos",
+    "añorar"
+   ],
+   "rank": 1,
+   "ms": 2488
+  },
+  {
+   "id": 33,
+   "lang": "zh",
+   "cue": "天空……巨响……闪电之后的轰鸣",
+   "accept": [
+    "雷声",
+    "打雷",
+    "雷",
+    "闪电",
+    "暴风雨"
+   ],
+   "guesses": [
+    "雷声",
+    "打雷",
+    "响雷",
+    "轰隆隆",
+    "雷鸣"
+   ],
+   "rank": 1,
+   "ms": 2549
+  },
+  {
+   "id": 22,
+   "lang": "ar",
+   "cue": "الشيء... الموجود على الحائط، يُريك... وجهك",
+   "accept": [
+    "مرآة",
+    "مراية"
+   ],
+   "guesses": [
+    "مراية",
+    "المرايا",
+    "لوحة",
+    "ساعة",
+    "صورة"
+   ],
+   "rank": 1,
+   "ms": 3711
+  },
+  {
+   "id": 40,
+   "lang": "zh",
+   "cue": "那个钟……我是说，那个叫醒你的钟，它响了",
+   "accept": [
+    "闹钟"
+   ],
+   "guesses": [
+    "闹钟",
+    "闹铃",
+    "铃声",
+    "叫早",
+    "报时"
+   ],
+   "rank": 1,
+   "ms": 2347
+  },
+  {
+   "id": 35,
+   "lang": "hi",
+   "cue": "कपड़े... पानी और साबुन... उन्हें साफ करें",
+   "accept": [
+    "धोएं",
+    "धोना",
+    "धुलाई",
+    "कपड़े धोना",
+    "धोओ",
+    "धो",
+    "लॉन्ड्री",
+    "वॉशिंग मशीन"
+   ],
+   "guesses": [
+    "धोना",
+    "साबुन",
+    "मशीन",
+    "सर्फ",
+    "बाल्टी"
+   ],
+   "rank": 1,
+   "ms": 3987
+  },
+  {
+   "id": 18,
+   "lang": "es",
+   "cue": "la cosa en la pared del banco, obtienes efectivo con una tarjeta",
+   "accept": [
+    "cajero automático",
+    "cajero"
+   ],
+   "guesses": [
+    "cajero automático",
+    "cajero",
+    "máquina",
+    "tarjeta",
+    "dinero"
+   ],
+   "rank": 1,
+   "ms": 1031
+  },
+  {
+   "id": 33,
+   "lang": "hi",
+   "cue": "आसमान... जोरदार... धमाका... चमक के बाद",
+   "accept": [
+    "गड़गड़ाहट",
+    "बिजली",
+    "गरज",
+    "बादल गरजना",
+    "बादलों की गड़गड़ाहट",
+    "तूफान",
+    "गर्जना",
+    "गरजना"
+   ],
+   "guesses": [
+    "बिजली",
+    "बादल",
+    "गरजना",
+    "तूफान",
+    "बरसात"
+   ],
+   "rank": 1,
+   "ms": 1318
+  },
+  {
+   "id": 13,
+   "lang": "ja",
+   "cue": "丸いもの…平たいパン、タワで作るやつ",
+   "accept": [
+    "ロティ",
+    "チャパティ",
+    "ナン",
+    "フラットブレッド"
+   ],
+   "guesses": [
+    "パンケーキ",
+    "おやき",
+    "ちぢみ",
+    "ホットケーキ",
+    "ナン"
+   ],
+   "rank": 5,
+   "ms": 1230
+  },
+  {
+   "id": 15,
+   "lang": "hi",
+   "cue": "वह बड़ा पक्षी... शादियों में, नहीं, वह पक्षी जो नाचता है, नीले पंख",
+   "accept": [
+    "मोर"
+   ],
+   "guesses": [
+    "मोर",
+    "नीला पक्षी",
+    "डांसिंग पक्षी",
+    "शादी वाला पक्षी",
+    "बड़ा सुंदर पक्षी"
+   ],
+   "rank": 1,
+   "ms": 1838
+  },
+  {
+   "id": 22,
+   "lang": "es",
+   "cue": "la cosa... en la pared, te muestra... tu rostro",
+   "accept": [
+    "espejo"
+   ],
+   "guesses": [
+    "espejo",
+    "el espejo",
+    "cuadro",
+    "foto",
+    "retrato"
+   ],
+   "rank": 1,
+   "ms": 1212
+  },
+  {
+   "id": 35,
+   "lang": "es",
+   "cue": "la ropa... agua y jabón... hacerlas limpias",
+   "accept": [
+    "lavar",
+    "lavado",
+    "lavadora",
+    "colada",
+    "lavar la ropa"
+   ],
+   "guesses": [
+    "lavar",
+    "lavadora",
+    "colada",
+    "limpiar",
+    "laundry"
+   ],
+   "rank": 1,
+   "ms": 3058
+  },
+  {
+   "id": 21,
+   "lang": "zh",
+   "cue": "它能挡雨，你把它撑在头顶上方",
+   "accept": [
+    "雨伞",
+    "伞"
+   ],
+   "guesses": [
+    "雨伞",
+    "伞",
+    "雨披",
+    "斗笠",
+    "遮阳伞"
+   ],
+   "rank": 1,
+   "ms": 1165
+  },
+  {
+   "id": 6,
+   "lang": "hi",
+   "cue": "तीन पहिए... पीले और हरे रंग के, टैक्सी, आप इसे बाज़ार ले जाते हैं",
+   "accept": [
+    "ऑटो-रिक्शा",
+    "ऑटो",
+    "ऑटो रिक्शा",
+    "रिक्शा",
+    "ऑटोरिक्शा"
+   ],
+   "guesses": [
+    "ऑटो",
+    "ऑटो रिक्शा",
+    "रिक्शा",
+    "तीन पहिया",
+    "किराये की गाड़ी"
+   ],
+   "rank": 1,
+   "ms": 1888
+  },
+  {
+   "id": 30,
+   "lang": "es",
+   "cue": "eh... agua... caliente... cuerpo... mañana",
+   "accept": [
+    "baño",
+    "ducha",
+    "bañarse",
+    "ducharse",
+    "bañera"
+   ],
+   "guesses": [
+    "ducha",
+    "baño",
+    "café",
+    "desayuno",
+    "tequila"
+   ],
+   "rank": 1,
+   "ms": 4677
+  },
+  {
+   "id": 23,
+   "lang": "es",
+   "cue": "es un animal... no... vuela de noche, cuelga boca abajo",
+   "accept": [
+    "murciélago"
+   ],
+   "guesses": [
+    "murciélago",
+    "vampiro",
+    "pájaro negro",
+    "búho",
+    "lechuza"
+   ],
+   "rank": 1,
+   "ms": 4980
+  },
+  {
+   "id": 26,
+   "lang": "zh",
+   "cue": "那个……手里的那个东西，你用它来打电话给别人",
+   "accept": [
+    "手机",
+    "电话"
+   ],
+   "guesses": [
+    "手机",
+    "电话",
+    "机",
+    "移动电话",
+    "手机壳"
+   ],
+   "rank": 1,
+   "ms": 3403
+  },
+  {
+   "id": 38,
+   "lang": "ar",
+   "cue": "المال الذي تدفعه... كل شهر... مقابل المنزل، للمالك",
+   "accept": [
+    "إيجار",
+    "أجار",
+    "أجرة"
+   ],
+   "guesses": [
+    "إيجار",
+    "أجرة",
+    "الباس",
+    "البيزات",
+    "الجمعية"
+   ],
+   "rank": 1,
+   "ms": 1382
+  },
+  {
+   "id": 36,
+   "lang": "hi",
+   "cue": "आप इसे रात में, आँखें बंद करके, बिस्तर में करते हैं",
+   "accept": [
+    "नींद",
+    "सोना",
+    "सो",
+    "आराम"
+   ],
+   "guesses": [
+    "सोना",
+    "नींद",
+    "सपनों की दुनिया",
+    "आराम",
+    "झपकी"
+   ],
+   "rank": 1,
+   "ms": 1306
+  },
+  {
+   "id": 10,
+   "lang": "hi",
+   "cue": "टीवी के लिए वह चीज़, बटन, आप चैनल बदलते हैं",
+   "accept": [
+    "रिमोट",
+    "रिमोट कंट्रोल"
+   ],
+   "guesses": [
+    "रिमोट",
+    "रिमोट कंट्रोल",
+    "चैनल बदलने वाला",
+    "डिब्बा",
+    "बटन वाला डिब्बा"
+   ],
+   "rank": 1,
+   "ms": 2263
+  },
+  {
+   "id": 32,
+   "lang": "hi",
+   "cue": "डॉक्टर... सुई... बांह... सुरक्षा... छोटा दर्द",
+   "accept": [
+    "इंजेक्शन",
+    "सुई",
+    "टीका",
+    "वैक्सीन",
+    "टीकाकरण"
+   ],
+   "guesses": [
+    "टीका",
+    "वैक्सीन",
+    "इंजेक्शंस",
+    "सुई लगाना",
+    "दर्द निवारक"
+   ],
+   "rank": 1,
+   "ms": 1628
+  },
+  {
+   "id": 11,
+   "lang": "ja",
+   "cue": "それは舌の下で体温を測定します",
+   "accept": [
+    "体温計"
+   ],
+   "guesses": [
+    "たいおんけい",
+    "ねつをはかる",
+    "ねつ",
+    "はかる",
+    "わきじょーぎ"
+   ],
+   "rank": null,
+   "ms": 5989
+  },
+  {
+   "id": 7,
+   "lang": "ja",
+   "cue": "それで歯を磨くんだ…いや、ペーストの方、チューブの方",
+   "accept": [
+    "歯磨き粉",
+    "歯みがき粉",
+    "はみがき粉",
+    "歯磨き",
+    "ハミガキ"
+   ],
+   "guesses": [
+    "歯磨き粉",
+    "はみがきこ",
+    "ハミガキコ",
+    "ハミガキ",
+    "はみがき"
+   ],
+   "rank": 1,
+   "ms": 5636
+  },
+  {
+   "id": 4,
+   "lang": "ja",
+   "cue": "娘の夫",
+   "accept": [
+    "義理の息子",
+    "婿",
+    "むこ",
+    "義息",
+    "娘婿"
+   ],
+   "guesses": [
+    "むこ",
+    "むすこ",
+    "よめ",
+    "かぞく",
+    "おっと"
+   ],
+   "rank": 1,
+   "ms": 1363
+  },
+  {
+   "id": 19,
+   "lang": "ja",
+   "cue": "それは部屋を明るく照らし、天井にねじ込み、ガラス製です",
+   "accept": [
+    "電球",
+    "照明",
+    "ランプ"
+   ],
+   "guesses": [
+    "でんきゅう",
+    "たいまつ",
+    "かさ",
+    "ひかり",
+    "あかり"
+   ],
+   "rank": null,
+   "ms": 1680
+  },
+  {
+   "id": 12,
+   "lang": "es",
+   "cue": "escribes con ello... no es un bolígrafo, puedes borrarlo",
+   "accept": [
+    "lápiz"
+   ],
+   "guesses": [
+    "lápiz",
+    "goma",
+    "portaminas",
+    "borrador",
+    "tiza"
+   ],
+   "rank": 1,
+   "ms": 5511
+  },
+  {
+   "id": 16,
+   "lang": "zh",
+   "cue": "你走路时用的东西，帮助你站立，木头做的",
+   "accept": [
+    "拐杖",
+    "手杖",
+    "拐棍"
+   ],
+   "guesses": [
+    "拐杖",
+    "手杖",
+    "木棍",
+    "木棒",
+    "拐棍"
+   ],
+   "rank": 1,
+   "ms": 5553
+  },
+  {
+   "id": 2,
+   "lang": "zh",
+   "cue": "那个地方……你生病时去的地方，有医生，有病床",
+   "accept": [
+    "医院",
+    "诊所"
+   ],
+   "guesses": [
+    "医院",
+    "诊所",
+    "看病",
+    "药店",
+    "生病"
+   ],
+   "rank": 1,
+   "ms": 1719
+  },
+  {
+   "id": 29,
+   "lang": "es",
+   "cue": "mi... mi... el anciano, el padre de mi padre",
+   "accept": [
+    "abuelo"
+   ],
+   "guesses": [
+    "abuelo",
+    "papá",
+    "viejo",
+    "anciano",
+    "padrastro"
+   ],
+   "rank": 1,
+   "ms": 1543
+  },
+  {
+   "id": 16,
+   "lang": "ar",
+   "cue": "الشيء الذي تمشي به، يساعدك على الوقوف، خشب",
+   "accept": [
+    "عصا مشي",
+    "عصا",
+    "عكاز",
+    "عكازة",
+    "عصاية"
+   ],
+   "guesses": [
+    "عصاية",
+    "رجل",
+    "كرسي",
+    "طاولة",
+    "سرير"
+   ],
+   "rank": 1,
+   "ms": 1442
+  },
+  {
+   "id": 35,
+   "lang": "ja",
+   "cue": "服…水と石鹸…それらをきれいにする",
+   "accept": [
+    "洗う",
+    "洗濯",
+    "せんたく"
+   ],
+   "guesses": [
+    "せんたく",
+    "おふろ",
+    "かたづける",
+    "あらう",
+    "せんざい"
+   ],
+   "rank": 1,
+   "ms": 2764
+  },
+  {
+   "id": 24,
+   "lang": "ar",
+   "cue": "أنت تضعه في القفل... لا، ذلك الموجود على الكمبيوتر، أنت تكتب",
+   "accept": [
+    "لوحة المفاتيح",
+    "لوحة مفاتيح",
+    "كيبورد"
+   ],
+   "guesses": [
+    "كلمة السر",
+    "الباسورد",
+    "الرمز",
+    "مفتاح",
+    "الباسوورد"
+   ],
+   "rank": null,
+   "ms": 2032
+  },
+  {
+   "id": 3,
+   "lang": "es",
+   "cue": "la cosa que silba... cocina arroz y lentejas rápido, presión",
+   "accept": [
+    "olla a presión",
+    "olla exprés",
+    "olla express",
+    "olla rápida"
+   ],
+   "guesses": [
+    "olla exprés",
+    "olla a presión",
+    "olla",
+    "sartén",
+    "microondas"
+   ],
+   "rank": 1,
+   "ms": 1179
+  },
+  {
+   "id": 15,
+   "lang": "ar",
+   "cue": "الطائر الكبير... في الأعراس، لا، الطائر الذي يرقص، ريش أزرق",
+   "accept": [
+    "طاووس"
+   ],
+   "guesses": [
+    "طاووس",
+    "طائر النحام",
+    "لقلق",
+    "ببغاء",
+    "ديك رومي"
+   ],
+   "rank": 1,
+   "ms": 2703
+  },
+  {
+   "id": 26,
+   "lang": "ar",
+   "cue": "الـ... الـ شيء الموجود في اليد، الذي تتصل بالناس من خلاله",
+   "accept": [
+    "هاتف",
+    "جوال",
+    "موبايل",
+    "محمول",
+    "تليفون",
+    "تلفون"
+   ],
+   "guesses": [
+    "تليفون",
+    "موبايل",
+    "جوال",
+    "تلفون",
+    "ساعة"
+   ],
+   "rank": 1,
+   "ms": 1455
+  },
+  {
+   "id": 8,
+   "lang": "es",
+   "cue": "el hombre que arregla tuberías, fuga de agua",
+   "accept": [
+    "fontanero",
+    "plomero",
+    "gasfitero",
+    "gásfiter"
+   ],
+   "guesses": [
+    "fontanero",
+    "plomero",
+    "hombre del agua",
+    "arreglar",
+    "fuga"
+   ],
+   "rank": 1,
+   "ms": 6033
+  },
+  {
+   "id": 10,
+   "lang": "ar",
+   "cue": "الشيء الخاص بالتلفاز، به أزرار، تقوم بتغيير القناة",
+   "accept": [
+    "جهاز التحكم عن بُعد",
+    "ريموت",
+    "ريموت كنترول",
+    "جهاز التحكم",
+    "جهاز تحكم",
+    "جهاز التحكم عن بعد"
+   ],
+   "guesses": [
+    "الريموت",
+    "ريموت كنترول",
+    "التحكم",
+    "جهاز التغيير",
+    "الزرار"
+   ],
+   "rank": 1,
+   "ms": 1443
+  },
+  {
+   "id": 5,
+   "lang": "ar",
+   "cue": "الأقراص البيضاء... للصداع والحمى",
+   "accept": [
+    "قرص",
+    "أقراص",
+    "بنادول",
+    "باراسيتامول",
+    "أسبرين",
+    "مسكن",
+    "حبوب",
+    "حبة",
+    "دواء"
+   ],
+   "guesses": [
+    "بانادول",
+    "أكامول",
+    "باراسيتامول",
+    "دوا صداع",
+    "حبوب صداع"
+   ],
+   "rank": 3,
+   "ms": 2368
+  },
+  {
+   "id": 16,
+   "lang": "hi",
+   "cue": "वह चीज़ जिससे आप चलते हैं, खड़े होने में मदद करती है, लकड़ी की बनी होती है",
+   "accept": [
+    "चलने की छड़ी",
+    "छड़ी",
+    "लाठी",
+    "बैसाखी",
+    "डंडा"
+   ],
+   "guesses": [
+    "लठी",
+    "डंडा",
+    "छड़ी",
+    "सहारा",
+    "बैसाखी"
+   ],
+   "rank": 2,
+   "ms": 3477
+  },
+  {
+   "id": 10,
+   "lang": "es",
+   "cue": "la cosa para el televisor, botones, cambias el canal",
+   "accept": [
+    "control remoto",
+    "mando",
+    "mando a distancia",
+    "control"
+   ],
+   "guesses": [
+    "el control",
+    "la tele",
+    "el aparato",
+    "el cambio",
+    "la tecla"
+   ],
+   "rank": 1,
+   "ms": 4168
+  },
+  {
+   "id": 4,
+   "lang": "ar",
+   "cue": "زوج ابنتي",
+   "accept": [
+    "صهر",
+    "نسيب",
+    "زوج ابنتي",
+    "زوج البنت",
+    "زوج الابنة"
+   ],
+   "guesses": [
+    "نسيب",
+    "صهر",
+    "زوج بنتي",
+    "ضن ريلي",
+    "جوز بنتي"
+   ],
+   "rank": 1,
+   "ms": 8186
+  },
+  {
+   "id": 25,
+   "lang": "es",
+   "cue": "la bebida caliente... no té, marrón, amarga, por la mañana",
+   "accept": [
+    "café"
+   ],
+   "guesses": [
+    "café",
+    "cafecito",
+    "cortado",
+    "café con leche",
+    "espresso"
+   ],
+   "rank": 1,
+   "ms": 1502
+  },
+  {
+   "id": 22,
+   "lang": "hi",
+   "cue": "वह चीज़... दीवार पर, वह आपको दिखाती है... आपका चेहरा",
+   "accept": [
+    "दर्पण",
+    "आईना",
+    "शीशा",
+    "आइना"
+   ],
+   "guesses": [
+    "शीशा",
+    "आइना",
+    "मिरर",
+    "तसवीर",
+    "घड़ी"
+   ],
+   "rank": 1,
+   "ms": 4965
+  },
+  {
+   "id": 17,
+   "lang": "es",
+   "cue": "la tienda de medicamentos",
+   "accept": [
+    "farmacia",
+    "botica",
+    "droguería"
+   ],
+   "guesses": [
+    "la farmacia",
+    "la botica",
+    "la droguería",
+    "la pastillaría",
+    "el dispensario"
+   ],
+   "rank": 1,
+   "ms": 1042
+  }
+ ]
+}

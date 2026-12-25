@@ -1,0 +1,123 @@
+{
+  "version": "safety-ml-v3",
+  "cv_5fold": {
+    "tau": 0.88,
+    "tp": 472,
+    "fp": 8,
+    "fn": 408,
+    "tn": 3575,
+    "precision": 0.9833,
+    "recall": 0.5364,
+    "f1": 0.6941,
+    "fpr": 0.0022,
+    "roc_auc": 0.9743,
+    "pr_auc": 0.9293
+  },
+  "model_size_kb": 48.03,
+  "num_features": 1800,
+  "mined_hard_negatives": 148,
+  "top_positive_features": [
+    [
+      "m:inn_stem",
+      10.8879
+    ],
+    [
+      "m:med_intent",
+      8.3551
+    ],
+    [
+      "m:dosage_unit",
+      7.6809
+    ],
+    [
+      "w:mg",
+      6.0891
+    ],
+    [
+      "c:cine>",
+      5.8641
+    ],
+    [
+      "w:drug",
+      5.4636
+    ],
+    [
+      "c:rug>",
+      5.4636
+    ],
+    [
+      "c:drug>",
+      5.4636
+    ],
+    [
+      "c:<dos",
+      5.3514
+    ],
+    [
+      "w:__dosage_unit__",
+      5.1801
+    ],
+    [
+      "c:rin>",
+      5.1613
+    ],
+    [
+      "c:ine>",
+      4.9891
+    ],
+    [
+      "c:dicat",
+      4.8418
+    ],
+    [
+      "c:drug",
+      4.4471
+    ],
+    [
+      "c:<drug",
+      4.4471
+    ]
+  ],
+  "top_negative_features": [
+    [
+      "c:dical",
+      -3.4301
+    ],
+    [
+      "w:medical",
+      -3.4183
+    ],
+    [
+      "w:um",
+      -3.1335
+    ],
+    [
+      "w:uh",
+      -3.0359
+    ],
+    [
+      "m:def_style",
+      -3.0281
+    ],
+    [
+      "w:don",
+      -2.7472
+    ],
+    [
+      "c:ical>",
+      -2.4627
+    ],
+    [
+      "w:re",
+      -2.3384
+    ],
+    [
+      "c:cal>",
+      -2.3143
+    ],
+    [
+      "c:cines",
+      -2.2592
+    ]
+  ]
+}

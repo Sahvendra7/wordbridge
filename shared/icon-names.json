@@ -1,0 +1,14 @@
+{
+  "settings": "gear-six", "back": "arrow-left", "next": "arrow-right", "chevron": "caret-right", "close": "x", "add": "plus", "check": "check", "done": "check-circle",
+  "search": "magnifying-glass", "mic": "microphone", "micOff": "microphone-slash", "stop": "stop", "speaker": "speaker-high", "volumeOff": "speaker-x",
+  "cloud": "cloud", "cloudOff": "cloud-slash", "device": "devices", "offline": "wifi-slash", "shield": "shield-check", "alert": "warning", "info": "info", "loader": "circle-notch",
+  "message": "note-pencil", "practice": "cards-three", "pictures": "image-square", "talk": "chats", "book": "book-bookmark", "card": "identification-card", "emergency": "heartbeat",
+  "sentence": "chat-teardrop-text", "send": "paper-plane-tilt", "share": "export", "copy": "copy", "print": "printer", "download": "download-simple", "camera": "camera",
+  "play": "play", "eye": "eye", "expand": "arrows-out", "rotate": "arrows-clockwise", "contrast": "circle-half", "undo": "arrow-u-up-left", "target": "crosshair-simple", "tap": "hand-tap",
+  "lightbulb": "lightbulb", "letters": "text-aa", "list": "list-bullets", "hash": "hash", "globe": "globe", "palette": "palette", "users": "users-three",
+  "grid": "squares-four", "drop": "drop", "bathroom": "toilet", "pain": "bandaids", "firstAid": "first-aid-kit", "hand": "hand-palm", "phone": "phone", "moon": "moon", "helpCircle": "question",
+  "hospital": "hospital", "stethoscope": "stethoscope", "dizzy": "spiral", "wind": "wind", "thermometer": "thermometer", "pencil": "pencil-simple", "fileText": "file-text",
+  "pill": "pill", "clock": "clock", "calendar": "calendar-blank", "ban": "prohibit", "pay": "credit-card", "price": "tag", "receipt": "receipt",
+  "utensils": "fork-knife", "coffee": "coffee", "glasses": "eyeglasses", "smartphone": "device-mobile", "home": "house", "sun": "sun", "mapPin": "map-pin", "car": "car", "menu": "book-open-text", "heart": "heart",
+  "thing": "cube", "person": "user", "action": "person-simple-run", "feeling": "smiley", "faceMild": "smiley-meh", "faceSad": "smiley-sad", "faceSevere": "smiley-x-eyes"
+}

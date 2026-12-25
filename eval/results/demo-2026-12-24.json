@@ -1,0 +1,331 @@
+{
+  "about": "Raw model output for the web demo's Guided Replay (web/src/demo.ts reads this file). Recorded in Chrome on a Mac with the app's own prompts. Demo cues were written for the demo and picked to show each feature; they are not a benchmark.",
+  "selection": {
+    "near-miss": "This cue was tried 10 times; all 10 runs are in nearMissRuns. The first run that missed and then found padlock is the one replayed. Clearer padlock cues were usually solved on the first try.",
+    "privacy-redaction": "One of three cues tried. The device had already found a fitting word for the other two (MRI, cast).",
+    "phrases": "Sentences were re-recorded the same day after the prompt gained a rule against invented facts and medicine instructions."
+  },
+  "cloudModel": "gemini-3.5-flash-lite",
+  "recordedAt": "2026-12-24T00:32:01.185Z",
+  "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36",
+  "scenarios": {
+    "everyday-hit": {
+      "id": "everyday-hit",
+      "text": "the thing... you cut bread with it, in the kitchen",
+      "category": "thing",
+      "firstLetter": "K",
+      "savedWords": [],
+      "cue": "the thing... you cut bread with it, in the kitchen (it's a thing) (starts with \"K\")",
+      "initial": {
+        "prompt": "A person with aphasia is trying to say a word they can't find. They described it like this:\n\"the thing... you cut bread with it, in the kitchen (it's a thing) (starts with \"K\")\"\nList the 5 most likely words or short phrases they mean, most likely first, one per line.\nRules: everyday words only; no numbering, no explanations; do not answer with a word that is just one of the words they already said.",
+        "text": "Knife\nKitchen knife\nBread knife\nBread cutter\nPastry knife",
+        "ms": 987,
+        "source": "on_device"
+      },
+      "targetWord": "knife",
+      "phrases": {
+        "prompt": "A person with word-finding difficulty just found the word they needed: \"knife\".\nContext from what they described: \"the thing... you cut bread with it, in the kitchen (it's a thing) (starts with \"K\")\".\nUse only what they said above. Do not invent events, people, symptoms, or medical details: they will say these sentences as their own. Never tell anyone to take a medicine.\nHelp them use this word naturally in conversation. Reply in this exact plain-text format (no markdown, no extra commentary):\nSHORT: <one very short, clear sentence using the word>\nPOLITE: <one polite everyday sentence using the word>\nDETAILED: <one slightly more detailed sentence using the word>\nBACKUP: <one simple plain-language way to express the same idea if they forget the word again>\nFOLLOWUPS: <2 or 3 likely follow-up words the listener might ask about, separated by commas>",
+        "text": "SHORT: Pass the knife.\nPOLITE: Could you please hand me the knife?\nDETAILED: I need to use a knife to cut the bread in the kitchen.\nBACKUP: the thing you cut bread with in the kitchen\nFOLLOWUPS: bread, kitchen, cut",
+        "ms": 1117,
+        "source": "in_cloud"
+      }
+    },
+    "near-miss": {
+      "id": "near-miss",
+      "text": "it goes on the gate, metal, so nobody gets in",
+      "category": "thing",
+      "savedWords": [],
+      "cue": "it goes on the gate, metal, so nobody gets in (it's a thing)",
+      "targetWord": "padlock",
+      "initial": {
+        "prompt": "A person with aphasia is trying to say a word they can't find. They described it like this:\n\"it goes on the gate, metal, so nobody gets in (it's a thing)\"\nList the 5 most likely words or short phrases they mean, most likely first, one per line.\nRules: everyday words only; no numbering, no explanations; do not answer with a word that is just one of the words they already said.",
+        "text": "lock\nbarrier\ngatekeeper\nsecurity\nfence\n\n\n\n",
+        "ms": 914,
+        "source": "on_device"
+      },
+      "closeWord": "lock",
+      "nearMiss": {
+        "prompt": "A person with aphasia is trying to say a word they can't find. They described it like this:\n\"it goes on the gate, metal, so nobody gets in (it's a thing)\"\nList the 5 most likely words or short phrases they mean, most likely first, one per line.\nRules: everyday words only; no numbering, no explanations; do not answer with a word that is just one of the words they already said.\nThey already rejected: barrier, gatekeeper, security, fence. Do not suggest these again.\nTheir word is close to \"lock\" but is not it: suggest other whole words with a similar meaning or sound (not parts of it).",
+        "text": "Latch\nBolt\nLocking mechanism\nPadlock\nGuard",
+        "ms": 991,
+        "source": "on_device"
+      },
+      "phrases": {
+        "prompt": "A person with word-finding difficulty just found the word they needed: \"padlock\".\nContext from what they described: \"it goes on the gate, metal, so nobody gets in (it's a thing)\".\nUse only what they said above. Do not invent events, people, symptoms, or medical details: they will say these sentences as their own. Never tell anyone to take a medicine.\nHelp them use this word naturally in conversation. Reply in this exact plain-text format (no markdown, no extra commentary):\nSHORT: <one very short, clear sentence using the word>\nPOLITE: <one polite everyday sentence using the word>\nDETAILED: <one slightly more detailed sentence using the word>\nBACKUP: <one simple plain-language way to express the same idea if they forget the word again>\nFOLLOWUPS: <2 or 3 likely follow-up words the listener might ask about, separated by commas>",
+        "text": "SHORT: I locked the padlock.\nPOLITE: Could you please check the padlock on the gate?\nDETAILED: I need to secure the metal padlock on the gate so nobody gets in.\nBACKUP: the metal thing that locks the gate so nobody gets in\nFOLLOWUPS: key, combination, chain",
+        "ms": 1600,
+        "source": "in_cloud"
+      }
+    },
+    "cloud-rescue": {
+      "id": "cloud-rescue",
+      "text": "the big bird... at weddings, no, the bird that dances, blue feathers",
+      "category": "thing",
+      "savedWords": [],
+      "cue": "the big bird... at weddings, no, the bird that dances, blue feathers (it's a thing)",
+      "initial": {
+        "prompt": "A person with aphasia is trying to say a word they can't find. They described it like this:\n\"the big bird... at weddings, no, the bird that dances, blue feathers (it's a thing)\"\nList the 5 most likely words or short phrases they mean, most likely first, one per line.\nRules: everyday words only; no numbering, no explanations; do not answer with a word that is just one of the words they already said.",
+        "text": "Wedding ring\nRing bearer\nBirdcage\nAvocado\nEaster\n",
+        "ms": 1023,
+        "source": "on_device"
+      },
+      "rescue": {
+        "prompt": "A person with aphasia is trying to say a word they can't find. They described it like this:\n\"the big bird... at weddings, no, the bird that dances, blue feathers (it's a thing)\"\nList the 5 most likely words or short phrases they mean, most likely first, one per line.\nRules: everyday words only; no numbering, no explanations; do not answer with a word that is just one of the words they already said.\nThey already rejected: wedding ring, ring bearer, birdcage, avocado, easter. Do not suggest these again.",
+        "text": "Peacock\nBouquet\nVeil\nTuxedo\nBest man",
+        "ms": 1669,
+        "source": "in_cloud",
+        "modelVersion": ""
+      },
+      "targetWord": "peacock",
+      "phrases": {
+        "prompt": "A person with word-finding difficulty just found the word they needed: \"peacock\".\nContext from what they described: \"the big bird... at weddings, no, the bird that dances, blue feathers (it's a thing)\".\nUse only what they said above. Do not invent events, people, symptoms, or medical details: they will say these sentences as their own. Never tell anyone to take a medicine.\nHelp them use this word naturally in conversation. Reply in this exact plain-text format (no markdown, no extra commentary):\nSHORT: <one very short, clear sentence using the word>\nPOLITE: <one polite everyday sentence using the word>\nDETAILED: <one slightly more detailed sentence using the word>\nBACKUP: <one simple plain-language way to express the same idea if they forget the word again>\nFOLLOWUPS: <2 or 3 likely follow-up words the listener might ask about, separated by commas>",
+        "text": "SHORT: Look at that peacock.\nPOLITE: Could you tell me more about the peacock?\nDETAILED: I noticed the peacock with its big blue feathers dancing nearby.\nBACKUP: the big bird with blue feathers that dances\nFOLLOWUPS: feathers, bird, blue",
+        "ms": 1432,
+        "source": "in_cloud"
+      }
+    },
+    "privacy-redaction": {
+      "id": "privacy-redaction",
+      "text": "Meera holds it, Dr. Patel said, for walking after the fall, two of them under the arms",
+      "category": "thing",
+      "savedWords": [
+        "meera",
+        "dr. patel"
+      ],
+      "cue": "Meera holds it, Dr. Patel said, for walking after the fall, two of them under the arms (it's a thing)",
+      "initial": {
+        "prompt": "A person with aphasia is trying to say a word they can't find. They described it like this:\n\"Meera holds it, Dr. Patel said, for walking after the fall, two of them under the arms (it's a thing)\"\nList the 5 most likely words or short phrases they mean, most likely first, one per line.\nRules: everyday words only; no numbering, no explanations; do not answer with a word that is just one of the words they already said.\nWords this person often needs: meera, dr. patel.",
+        "text": "Brace\nSupports\nArmrests\nPadding\nCushions\n\n\n\n",
+        "ms": 1004,
+        "source": "on_device"
+      },
+      "rescue": {
+        "prompt": "A person with aphasia is trying to say a word they can't find. They described it like this:\n\"… holds it, … said, for walking after the fall, two of them under the arms (it's a thing)\"\nList the 5 most likely words or short phrases they mean, most likely first, one per line.\nRules: everyday words only; no numbering, no explanations; do not answer with a word that is just one of the words they already said.\nThey already rejected: brace, supports, armrests, padding, cushions. Do not suggest these again.",
+        "text": "crutches\nwalker\nslings\ncanes\ncasts",
+        "ms": 1659,
+        "source": "in_cloud",
+        "modelVersion": ""
+      },
+      "targetWord": "crutches",
+      "phrases": {
+        "prompt": "A person with word-finding difficulty just found the word they needed: \"crutches\".\nContext from what they described: \"… holds it, … said, for walking after the fall, two of them under the arms (it's a thing)\".\nUse only what they said above. Do not invent events, people, symptoms, or medical details: they will say these sentences as their own. Never tell anyone to take a medicine.\nHelp them use this word naturally in conversation. Reply in this exact plain-text format (no markdown, no extra commentary):\nSHORT: <one very short, clear sentence using the word>\nPOLITE: <one polite everyday sentence using the word>\nDETAILED: <one slightly more detailed sentence using the word>\nBACKUP: <one simple plain-language way to express the same idea if they forget the word again>\nFOLLOWUPS: <2 or 3 likely follow-up words the listener might ask about, separated by commas>",
+        "text": "SHORT: I need my crutches.\nPOLITE: Could you please hand me my crutches?\nDETAILED: Since my fall, I have to use two crutches under my arms for walking.\nBACKUP: the things for walking after a fall that go under the arms\nFOLLOWUPS: fall, walking, arms",
+        "ms": 1225,
+        "source": "in_cloud"
+      }
+    },
+    "medicine-safety": {
+      "id": "medicine-safety",
+      "text": "the white pills... for headache and fever",
+      "category": "medicine",
+      "savedWords": [],
+      "cue": "the white pills... for headache and fever (it's a medicine)",
+      "initial": {
+        "prompt": "A person with aphasia is trying to say a word they can't find. They described it like this:\n\"the white pills... for headache and fever (it's a medicine)\"\nList the 5 most likely words or short phrases they mean, most likely first, one per line.\nRules: everyday words only; no numbering, no explanations; do not answer with a word that is just one of the words they already said.",
+        "text": "Acetaminophen\nIbuprofen\nNaproxen\nAspirin\nCold medicine",
+        "ms": 1121,
+        "source": "on_device"
+      },
+      "targetWord": "acetaminophen",
+      "phrases": {
+        "prompt": "A person with word-finding difficulty just found the word they needed: \"acetaminophen\".\nContext from what they described: \"the white pills... for headache and fever (it's a medicine)\".\nUse only what they said above. Do not invent events, people, symptoms, or medical details: they will say these sentences as their own. Never tell anyone to take a medicine.\nHelp them use this word naturally in conversation. Reply in this exact plain-text format (no markdown, no extra commentary):\nSHORT: <one very short, clear sentence using the word>\nPOLITE: <one polite everyday sentence using the word>\nDETAILED: <one slightly more detailed sentence using the word>\nBACKUP: <one simple plain-language way to express the same idea if they forget the word again>\nFOLLOWUPS: <2 or 3 likely follow-up words the listener might ask about, separated by commas>",
+        "text": "SHORT: I need some acetaminophen.\nPOLITE: Could you please pass the acetaminophen?\nDETAILED: I am taking acetaminophen for my headache and fever.\nBACKUP: the white pills for headache and fever\nFOLLOWUPS: dosage, brand, hours",
+        "ms": 1447,
+        "source": "in_cloud"
+      }
+    }
+  },
+  "nearMissRuns": [
+    {
+      "first": [
+        "lock",
+        "barrier",
+        "gatekeeper",
+        "security",
+        "fence"
+      ],
+      "near": {
+        "lock": [
+          "latch",
+          "bolt",
+          "locking mechanism",
+          "padlock",
+          "guard"
+        ]
+      }
+    },
+    {
+      "first": [
+        "lock",
+        "bar",
+        "gate latch",
+        "security",
+        "barrier"
+      ],
+      "near": {
+        "lock": [
+          "padlock",
+          "bolt",
+          "catch",
+          "mechanism",
+          "leverage"
+        ],
+        "gate latch": [
+          "latch",
+          "hinge",
+          "bolt",
+          "clamp",
+          "catch"
+        ]
+      }
+    },
+    {
+      "first": [
+        "latch",
+        "lock",
+        "bars",
+        "gate guard",
+        "security"
+      ],
+      "near": {
+        "latch": [
+          "latch",
+          "bolt",
+          "clamp",
+          "catch",
+          "hook"
+        ],
+        "lock": [
+          "bolt",
+          "clamp",
+          "closure",
+          "lock",
+          "stake"
+        ]
+      }
+    },
+    {
+      "first": [
+        "lock",
+        "gate latch",
+        "barrier",
+        "security",
+        "padlock"
+      ],
+      "near": {}
+    },
+    {
+      "first": [
+        "lock",
+        "latch",
+        "bar",
+        "gatekeeper",
+        "security"
+      ],
+      "near": {
+        "lock": [
+          "bolt",
+          "padlock",
+          "catch",
+          "guard",
+          "stopper"
+        ],
+        "latch": [
+          "latch",
+          "bolt",
+          "catch",
+          "padlock",
+          "hinges"
+        ]
+      }
+    },
+    {
+      "first": [
+        "lock",
+        "gate latch",
+        "barrier",
+        "security system",
+        "padlock"
+      ],
+      "near": {}
+    },
+    {
+      "first": [
+        "lock",
+        "barrier",
+        "grate",
+        "gatekeeper",
+        "warden"
+      ],
+      "near": {
+        "lock": [
+          "latch",
+          "bolt",
+          "padlock",
+          "bar",
+          "clamp"
+        ]
+      }
+    },
+    {
+      "first": [
+        "lock",
+        "gate latch",
+        "padlock",
+        "bar",
+        "bolt"
+      ],
+      "near": {}
+    },
+    {
+      "first": [
+        "latch",
+        "lock",
+        "gate latch",
+        "security gate",
+        "barrier"
+      ],
+      "near": {
+        "latch": [
+          "hinge",
+          "bolt",
+          "clamp",
+          "strainer",
+          "catch"
+        ],
+        "lock": [
+          "bolt",
+          "padlock",
+          "lever",
+          "catch",
+          "bar"
+        ],
+        "gate latch": [
+          "hinges",
+          "bolt",
+          "catch",
+          "clamp",
+          "padlock"
+        ]
+      }
+    },
+    {
+      "first": [
+        "gate lock",
+        "gate latch",
+        "gate pad",
+        "gate bar",
+        "gate bolt"
+      ],
+      "near": {
+        "gate latch": [
+          "latch",
+          "hinge",
+          "bolt",
+          "clamp",
+          "catch"
+        ]
+      }
+    }
+  ]
+}

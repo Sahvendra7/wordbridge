@@ -1,0 +1,1749 @@
+{
+ "about": "Second tries on cues each model missed in languages-models-2026-12-25.json. The new words were written by deepseek-v4.1-flash-1017, which was told the target word. Synthetic, not checked by native speakers or people with aphasia.",
+ "dropped": [
+  [
+   "gemma-4-31b-it/translated/es/30",
+   "este... no es ducha, uno se sumerge en una tina"
+  ]
+ ],
+ "cues": [
+  {
+   "id": 6,
+   "lang": "ar",
+   "accept": [
+    "توك توك",
+    "توكتوك",
+    "تكتك",
+    "ريكشا",
+    "عربة ريكشا"
+   ],
+   "rejected": [
+    "مواصلات",
+    "توصيلة",
+    "ركوبة",
+    "ميكروباص",
+    "مركبة"
+   ],
+   "only": "gemini",
+   "version": "localized, not it",
+   "cue": "تلات عجلات... أصفر وأخضر، تاكسي، بتاخده للسوق"
+  },
+  {
+   "id": 6,
+   "lang": "ar",
+   "accept": [
+    "توك توك",
+    "توكتوك",
+    "تكتك",
+    "ريكشا",
+    "عربة ريكشا"
+   ],
+   "rejected": [
+    "مواصلات",
+    "توصيلة",
+    "ركوبة",
+    "ميكروباص",
+    "مركبة"
+   ],
+   "only": "gemini",
+   "version": "localized, new words",
+   "cue": "تلات عجلات... أصفر وأخضر، تاكسي، بتاخده للسوق … لأ... مش زي الميكروباص، ده بيدخل الشوارع الضيقة",
+   "said": "لأ... مش زي الميكروباص، ده بيدخل الشوارع الضيقة"
+  },
+  {
+   "id": 30,
+   "lang": "es",
+   "accept": [
+    "baño",
+    "ducha",
+    "bañarse",
+    "ducharse",
+    "bañera"
+   ],
+   "rejected": [
+    "shower",
+    "hot spring",
+    "bath",
+    "hot tub",
+    "sweat"
+   ],
+   "only": "gemini",
+   "version": "localized, not it",
+   "cue": "eh... agua... caliente... cuerpo... mañana"
+  },
+  {
+   "id": 30,
+   "lang": "es",
+   "accept": [
+    "baño",
+    "ducha",
+    "bañarse",
+    "ducharse",
+    "bañera"
+   ],
+   "rejected": [
+    "shower",
+    "hot spring",
+    "bath",
+    "hot tub",
+    "sweat"
+   ],
+   "only": "gemini",
+   "version": "localized, new words",
+   "cue": "eh... agua... caliente... cuerpo... mañana … eh... no, es dentro de una tina",
+   "said": "eh... no, es dentro de una tina"
+  },
+  {
+   "id": 11,
+   "lang": "hi",
+   "accept": [
+    "थर्मामीटर"
+   ],
+   "rejected": [
+    "थर्मोमीटर",
+    "डॉक्टर",
+    "बुखार",
+    "गोली",
+    "दवा"
+   ],
+   "only": "gemini",
+   "version": "localized, not it",
+   "cue": "यह बुखार नापता है, जीभ के नीचे"
+  },
+  {
+   "id": 11,
+   "lang": "hi",
+   "accept": [
+    "थर्मामीटर"
+   ],
+   "rejected": [
+    "थर्मोमीटर",
+    "डॉक्टर",
+    "बुखार",
+    "गोली",
+    "दवा"
+   ],
+   "only": "gemini",
+   "version": "localized, new words",
+   "cue": "यह बुखार नापता है, जीभ के नीचे … इसे बगल में भी रखते हैं… पर्दे पर आंकड़ा दिखता है",
+   "said": "इसे बगल में भी रखते हैं… पर्दे पर आंकड़ा दिखता है"
+  },
+  {
+   "id": 24,
+   "lang": "hi",
+   "accept": [
+    "कीबोर्ड",
+    "की-बोर्ड"
+   ],
+   "rejected": [
+    "पासवर्ड",
+    "चाबी",
+    "लॉगिन",
+    "पिन",
+    "यूजरनेम"
+   ],
+   "only": "gemini",
+   "version": "localized, not it",
+   "cue": "आप इसे ताले में डालते हैं... नहीं, वह जो कंप्यूटर पर है, आप टाइप करते हैं"
+  },
+  {
+   "id": 24,
+   "lang": "hi",
+   "accept": [
+    "कीबोर्ड",
+    "की-बोर्ड"
+   ],
+   "rejected": [
+    "पासवर्ड",
+    "चाबी",
+    "लॉगिन",
+    "पिन",
+    "यूजरनेम"
+   ],
+   "only": "gemini",
+   "version": "localized, new words",
+   "cue": "आप इसे ताले में डालते हैं... नहीं, वह जो कंप्यूटर पर है, आप टाइप करते हैं … इस पर अक्षरों के बटन हैं… स्क्रीन के सामने रखा जाता है",
+   "said": "इस पर अक्षरों के बटन हैं… स्क्रीन के सामने रखा जाता है"
+  },
+  {
+   "id": 24,
+   "lang": "ja",
+   "accept": [
+    "キーボード"
+   ],
+   "rejected": [
+    "パスワード",
+    "暗証番号",
+    "ログイン",
+    "ユーザー名",
+    "検索ワード"
+   ],
+   "only": "gemini",
+   "version": "localized, not it",
+   "cue": "それを錠前に入れるんだ…いや、コンピューターの方だよ、入力するやつ。"
+  },
+  {
+   "id": 24,
+   "lang": "ja",
+   "accept": [
+    "キーボード"
+   ],
+   "rejected": [
+    "パスワード",
+    "暗証番号",
+    "ログイン",
+    "ユーザー名",
+    "検索ワード"
+   ],
+   "only": "gemini",
+   "version": "localized, new words",
+   "cue": "それを錠前に入れるんだ…いや、コンピューターの方だよ、入力するやつ。 … えっと、机の上に置いて…文字を打つためのやつ。",
+   "said": "えっと、机の上に置いて…文字を打つためのやつ。"
+  },
+  {
+   "id": 30,
+   "lang": "es",
+   "accept": [
+    "baño",
+    "ducha",
+    "bañarse",
+    "ducharse",
+    "bañera"
+   ],
+   "rejected": [
+    "shower",
+    "hot water",
+    "bath",
+    "coffee",
+    "fever"
+   ],
+   "only": "gemini",
+   "version": "translated, not it",
+   "cue": "eh... agua... caliente... cuerpo... mañana"
+  },
+  {
+   "id": 30,
+   "lang": "es",
+   "accept": [
+    "baño",
+    "ducha",
+    "bañarse",
+    "ducharse",
+    "bañera"
+   ],
+   "rejected": [
+    "shower",
+    "hot water",
+    "bath",
+    "coffee",
+    "fever"
+   ],
+   "only": "gemini",
+   "version": "translated, new words",
+   "cue": "eh... agua... caliente... cuerpo... mañana … este... no se toma, uno se mete",
+   "said": "este... no se toma, uno se mete"
+  },
+  {
+   "id": 14,
+   "lang": "hi",
+   "accept": [
+    "बीपी मॉनिटर",
+    "बीपी मशीन",
+    "ब्लड प्रेशर मॉनिटर",
+    "ब्लड प्रेशर मशीन",
+    "रक्तचाप मापी",
+    "रक्तचाप मॉनिटर",
+    "स्फिग्मोमैनोमीटर"
+   ],
+   "rejected": [
+    "रक्तचाप मापने की मशीन",
+    "मशीन",
+    "बांह की पट्टी",
+    "कफ",
+    "थर्मामीटर"
+   ],
+   "only": "gemini",
+   "version": "translated, not it",
+   "cue": "आप इससे रक्तचाप की जांच करते हैं, यह आपकी बांह को दबाता है"
+  },
+  {
+   "id": 14,
+   "lang": "hi",
+   "accept": [
+    "बीपी मॉनिटर",
+    "बीपी मशीन",
+    "ब्लड प्रेशर मॉनिटर",
+    "ब्लड प्रेशर मशीन",
+    "रक्तचाप मापी",
+    "रक्तचाप मॉनिटर",
+    "स्फिग्मोमैनोमीटर"
+   ],
+   "rejected": [
+    "रक्तचाप मापने की मशीन",
+    "मशीन",
+    "बांह की पट्टी",
+    "कफ",
+    "थर्मामीटर"
+   ],
+   "only": "gemini",
+   "version": "translated, new words",
+   "cue": "आप इससे रक्तचाप की जांच करते हैं, यह आपकी बांह को दबाता है … पर्दे पर ऊपर-नीचे के अंक दिखते हैं… नली से जुड़ा होता है",
+   "said": "पर्दे पर ऊपर-नीचे के अंक दिखते हैं… नली से जुड़ा होता है"
+  },
+  {
+   "id": 24,
+   "lang": "hi",
+   "accept": [
+    "कीबोर्ड",
+    "की-बोर्ड"
+   ],
+   "rejected": [
+    "पासवर्ड",
+    "चाबी",
+    "कुंजी",
+    "यूज़रनेम",
+    "पिन"
+   ],
+   "only": "gemini",
+   "version": "translated, not it",
+   "cue": "आप इसे ताले में डालते हैं... नहीं, वह जो कंप्यूटर पर है, आप टाइप करते हैं"
+  },
+  {
+   "id": 24,
+   "lang": "hi",
+   "accept": [
+    "कीबोर्ड",
+    "की-बोर्ड"
+   ],
+   "rejected": [
+    "पासवर्ड",
+    "चाबी",
+    "कुंजी",
+    "यूज़रनेम",
+    "पिन"
+   ],
+   "only": "gemini",
+   "version": "translated, new words",
+   "cue": "आप इसे ताले में डालते हैं... नहीं, वह जो कंप्यूटर पर है, आप टाइप करते हैं … बटन दबाने पर अक्षर स्क्रीन पर बनते हैं… मेज़ पर रहता है",
+   "said": "बटन दबाने पर अक्षर स्क्रीन पर बनते हैं… मेज़ पर रहता है"
+  },
+  {
+   "id": 27,
+   "lang": "hi",
+   "accept": [
+    "मिर्च",
+    "मिर्ची",
+    "हरी मिर्च"
+   ],
+   "rejected": [
+    "green chili",
+    "black pepper",
+    "ginger",
+    "cloves",
+    "cardamom"
+   ],
+   "only": "gemini",
+   "version": "translated, not it",
+   "cue": "हरा... गर्म... करी में, छोटा, जिससे खांसी आती है"
+  },
+  {
+   "id": 27,
+   "lang": "hi",
+   "accept": [
+    "मिर्च",
+    "मिर्ची",
+    "हरी मिर्च"
+   ],
+   "rejected": [
+    "green chili",
+    "black pepper",
+    "ginger",
+    "cloves",
+    "cardamom"
+   ],
+   "only": "gemini",
+   "version": "translated, new words",
+   "cue": "हरा... गर्म... करी में, छोटा, जिससे खांसी आती है … इसे सुखाकर पाउडर भी बनाते हैं… बहुत तीखा होता है",
+   "said": "इसे सुखाकर पाउडर भी बनाते हैं… बहुत तीखा होता है"
+  },
+  {
+   "id": 24,
+   "lang": "ja",
+   "accept": [
+    "キーボード"
+   ],
+   "rejected": [
+    "パスワード",
+    "エンターキー",
+    "パスキー",
+    "ログイン",
+    "ユーザー名"
+   ],
+   "only": "gemini",
+   "version": "translated, not it",
+   "cue": "それを鍵穴に入れます…いいえ、コンピューターにある方です、入力します"
+  },
+  {
+   "id": 24,
+   "lang": "ja",
+   "accept": [
+    "キーボード"
+   ],
+   "rejected": [
+    "パスワード",
+    "エンターキー",
+    "パスキー",
+    "ログイン",
+    "ユーザー名"
+   ],
+   "only": "gemini",
+   "version": "translated, new words",
+   "cue": "それを鍵穴に入れます…いいえ、コンピューターにある方です、入力します … えっと、指で押すと画面に字が出る…",
+   "said": "えっと、指で押すと画面に字が出る…"
+  },
+  {
+   "id": 24,
+   "lang": "zh",
+   "accept": [
+    "键盘"
+   ],
+   "rejected": [
+    "密码",
+    "账号",
+    "用户名",
+    "输入法",
+    "回车"
+   ],
+   "only": "gemini",
+   "version": "translated, not it",
+   "cue": "你把它放进锁里……不，是电脑上的那个，你打字的那个"
+  },
+  {
+   "id": 24,
+   "lang": "zh",
+   "accept": [
+    "键盘"
+   ],
+   "rejected": [
+    "密码",
+    "账号",
+    "用户名",
+    "输入法",
+    "回车"
+   ],
+   "only": "gemini",
+   "version": "translated, new words",
+   "cue": "你把它放进锁里……不，是电脑上的那个，你打字的那个 … 不是回车……上面有小方块",
+   "said": "不是回车……上面有小方块"
+  },
+  {
+   "id": 7,
+   "lang": "ar",
+   "accept": [
+    "معجون الأسنان",
+    "معجون أسنان",
+    "معجون"
+   ],
+   "rejected": [
+    "فرشاة أسنان",
+    "فرشاة",
+    "الفرشاة",
+    "فرشة",
+    "أدوات الأسنان"
+   ],
+   "only": "gemma-4-31b-it",
+   "version": "localized, not it",
+   "cue": "بتفرش أسنانك بيه... لأ، المعجون، الأنبوبة"
+  },
+  {
+   "id": 7,
+   "lang": "ar",
+   "accept": [
+    "معجون الأسنان",
+    "معجون أسنان",
+    "معجون"
+   ],
+   "rejected": [
+    "فرشاة أسنان",
+    "فرشاة",
+    "الفرشاة",
+    "فرشة",
+    "أدوات الأسنان"
+   ],
+   "only": "gemma-4-31b-it",
+   "version": "localized, new words",
+   "cue": "بتفرش أسنانك بيه... لأ، المعجون، الأنبوبة … لأ... مش الفرشة، ده اللي بيتحط عليها وبيعمل رغوة",
+   "said": "لأ... مش الفرشة، ده اللي بيتحط عليها وبيعمل رغوة"
+  },
+  {
+   "id": 28,
+   "lang": "ar",
+   "accept": [
+    "كفر",
+    "إطار",
+    "عجلة",
+    "عجل",
+    "كاوتش",
+    "إطار السيارة"
+   ],
+   "rejected": [
+    "المساعدات",
+    "المساعدات السوستة",
+    "المساعدين",
+    "المساعد",
+    "سوست العربية"
+   ],
+   "only": "gemma-4-31b-it",
+   "version": "localized, not it",
+   "cue": "الحتة الدايخة اللي في العربية، المطاط، بتفرض"
+  },
+  {
+   "id": 28,
+   "lang": "ar",
+   "accept": [
+    "كفر",
+    "إطار",
+    "عجلة",
+    "عجل",
+    "كاوتش",
+    "إطار السيارة"
+   ],
+   "rejected": [
+    "المساعدات",
+    "المساعدات السوستة",
+    "المساعدين",
+    "المساعد",
+    "سوست العربية"
+   ],
+   "only": "gemma-4-31b-it",
+   "version": "localized, new words",
+   "cue": "الحتة الدايخة اللي في العربية، المطاط، بتفرض … لأ... ده اللي تحت العربية، وبيلمس الأرض على طول",
+   "said": "لأ... ده اللي تحت العربية، وبيلمس الأرض على طول"
+  },
+  {
+   "id": 17,
+   "lang": "es",
+   "accept": [
+    "farmacia",
+    "botica",
+    "droguería"
+   ],
+   "rejected": [
+    "pharmacy",
+    "drugstore",
+    "pharmacist",
+    "medical store",
+    "chemist"
+   ],
+   "only": "gemma-4-31b-it",
+   "version": "localized, not it",
+   "cue": "la tienda de medicinas"
+  },
+  {
+   "id": 17,
+   "lang": "es",
+   "accept": [
+    "farmacia",
+    "botica",
+    "droguería"
+   ],
+   "rejected": [
+    "pharmacy",
+    "drugstore",
+    "pharmacist",
+    "medical store",
+    "chemist"
+   ],
+   "only": "gemma-4-31b-it",
+   "version": "localized, new words",
+   "cue": "la tienda de medicinas … este... también venden jarabes y cremas para la piel",
+   "said": "este... también venden jarabes y cremas para la piel"
+  },
+  {
+   "id": 30,
+   "lang": "es",
+   "accept": [
+    "baño",
+    "ducha",
+    "bañarse",
+    "ducharse",
+    "bañera"
+   ],
+   "rejected": [
+    "shower",
+    "bath",
+    "hot water",
+    "wash",
+    "hot bath"
+   ],
+   "only": "gemma-4-31b-it",
+   "version": "localized, not it",
+   "cue": "eh... agua... caliente... cuerpo... mañana"
+  },
+  {
+   "id": 30,
+   "lang": "es",
+   "accept": [
+    "baño",
+    "ducha",
+    "bañarse",
+    "ducharse",
+    "bañera"
+   ],
+   "rejected": [
+    "shower",
+    "bath",
+    "hot water",
+    "wash",
+    "hot bath"
+   ],
+   "only": "gemma-4-31b-it",
+   "version": "localized, new words",
+   "cue": "eh... agua... caliente... cuerpo... mañana … eh... no es de pie, es sentado en una tina",
+   "said": "eh... no es de pie, es sentado en una tina"
+  },
+  {
+   "id": 32,
+   "lang": "es",
+   "accept": [
+    "inyección",
+    "vacuna"
+   ],
+   "rejected": [
+    "vaccine",
+    "injection",
+    "shot",
+    "bandage",
+    "nurse"
+   ],
+   "only": "gemma-4-31b-it",
+   "version": "localized, not it",
+   "cue": "doctor... aguja... brazo... proteger... dolorcito"
+  },
+  {
+   "id": 32,
+   "lang": "es",
+   "accept": [
+    "inyección",
+    "vacuna"
+   ],
+   "rejected": [
+    "vaccine",
+    "injection",
+    "shot",
+    "bandage",
+    "nurse"
+   ],
+   "only": "gemma-4-31b-it",
+   "version": "localized, new words",
+   "cue": "doctor... aguja... brazo... proteger... dolorcito … eh... va en el músculo, no en una vena",
+   "said": "eh... va en el músculo, no en una vena"
+  },
+  {
+   "id": 5,
+   "lang": "hi",
+   "accept": [
+    "गोली",
+    "गोलियां",
+    "गोलियाँ",
+    "टैबलेट",
+    "पैरासिटामोल",
+    "क्रोसिन",
+    "दवा",
+    "दवाई",
+    "एस्पिरिन",
+    "डोलो",
+    "पेरासिटामोल"
+   ],
+   "rejected": [
+    "paracetamol",
+    "crocin",
+    "sarithin",
+    "medicine",
+    "tablet"
+   ],
+   "only": "gemma-4-31b-it",
+   "version": "localized, not it",
+   "cue": "सफ़ेद गोलियाँ... सिरदर्द और बुखार के लिए"
+  },
+  {
+   "id": 5,
+   "lang": "hi",
+   "accept": [
+    "गोली",
+    "गोलियां",
+    "गोलियाँ",
+    "टैबलेट",
+    "पैरासिटामोल",
+    "क्रोसिन",
+    "दवा",
+    "दवाई",
+    "एस्पिरिन",
+    "डोलो",
+    "पेरासिटामोल"
+   ],
+   "rejected": [
+    "paracetamol",
+    "crocin",
+    "sarithin",
+    "medicine",
+    "tablet"
+   ],
+   "only": "gemma-4-31b-it",
+   "version": "localized, new words",
+   "cue": "सफ़ेद गोलियाँ... सिरदर्द और बुखार के लिए … इसे पानी के साथ निगलते हैं… डिब्बे में रहती है",
+   "said": "इसे पानी के साथ निगलते हैं… डिब्बे में रहती है"
+  },
+  {
+   "id": 17,
+   "lang": "hi",
+   "accept": [
+    "फार्मेसी",
+    "मेडिकल",
+    "मेडिकल स्टोर",
+    "केमिस्ट",
+    "दवाखाना",
+    "दवाखाने",
+    "फार्मसी"
+   ],
+   "rejected": [
+    "pharmacy",
+    "chemist",
+    "medical store",
+    "drugstore",
+    "pharmacist"
+   ],
+   "only": "gemma-4-31b-it",
+   "version": "localized, not it",
+   "cue": "दवाई की दुकान"
+  },
+  {
+   "id": 17,
+   "lang": "hi",
+   "accept": [
+    "फार्मेसी",
+    "मेडिकल",
+    "मेडिकल स्टोर",
+    "केमिस्ट",
+    "दवाखाना",
+    "दवाखाने",
+    "फार्मसी"
+   ],
+   "rejected": [
+    "pharmacy",
+    "chemist",
+    "medical store",
+    "drugstore",
+    "pharmacist"
+   ],
+   "only": "gemma-4-31b-it",
+   "version": "localized, new words",
+   "cue": "दवाई की दुकान … वहाँ शेल्फ़ों में दवाओं के डिब्बे रहते हैं… पर्चा दिखाना पड़ता है",
+   "said": "वहाँ शेल्फ़ों में दवाओं के डिब्बे रहते हैं… पर्चा दिखाना पड़ता है"
+  },
+  {
+   "id": 13,
+   "lang": "ja",
+   "accept": [
+    "ロティ",
+    "チャパティ",
+    "ナン",
+    "フラットブレッド"
+   ],
+   "rejected": [
+    "パンケーキ",
+    "ホットケーキ",
+    "どら焼き",
+    "お好み焼き",
+    "ピザ"
+   ],
+   "only": "gemma-4-31b-it",
+   "version": "localized, not it",
+   "cue": "あの丸くて平たいパン…タワで作るやつ"
+  },
+  {
+   "id": 13,
+   "lang": "ja",
+   "accept": [
+    "ロティ",
+    "チャパティ",
+    "ナン",
+    "フラットブレッド"
+   ],
+   "rejected": [
+    "パンケーキ",
+    "ホットケーキ",
+    "どら焼き",
+    "お好み焼き",
+    "ピザ"
+   ],
+   "only": "gemma-4-31b-it",
+   "version": "localized, new words",
+   "cue": "あの丸くて平たいパン…タワで作るやつ … えっと、手でちぎってカレーをすくうんだよ。",
+   "said": "えっと、手でちぎってカレーをすくうんだよ。"
+  },
+  {
+   "id": 24,
+   "lang": "ja",
+   "accept": [
+    "キーボード"
+   ],
+   "rejected": [
+    "キー",
+    "パスワード",
+    "usbメモリ",
+    "ログイン",
+    "コード"
+   ],
+   "only": "gemma-4-31b-it",
+   "version": "localized, not it",
+   "cue": "それを錠前に入れるんだ…いや、コンピューターの方だよ、入力するやつ。"
+  },
+  {
+   "id": 24,
+   "lang": "ja",
+   "accept": [
+    "キーボード"
+   ],
+   "rejected": [
+    "キー",
+    "パスワード",
+    "usbメモリ",
+    "ログイン",
+    "コード"
+   ],
+   "only": "gemma-4-31b-it",
+   "version": "localized, new words",
+   "cue": "それを錠前に入れるんだ…いや、コンピューターの方だよ、入力するやつ。 … えっと、机に置いて指で文字を打つやつ。",
+   "said": "えっと、机に置いて指で文字を打つやつ。"
+  },
+  {
+   "id": 7,
+   "lang": "ar",
+   "accept": [
+    "معجون الأسنان",
+    "معجون أسنان",
+    "معجون"
+   ],
+   "rejected": [
+    "فرشاة أسنان",
+    "فرشاة",
+    "منظف الأسنان",
+    "أداة تنظيف الأسنان",
+    "فرشاة الأسنان"
+   ],
+   "only": "gemma-4-31b-it",
+   "version": "translated, not it",
+   "cue": "أنت تنظف أسنانك به... لا، المعجون، الأنبوب"
+  },
+  {
+   "id": 7,
+   "lang": "ar",
+   "accept": [
+    "معجون الأسنان",
+    "معجون أسنان",
+    "معجون"
+   ],
+   "rejected": [
+    "فرشاة أسنان",
+    "فرشاة",
+    "منظف الأسنان",
+    "أداة تنظيف الأسنان",
+    "فرشاة الأسنان"
+   ],
+   "only": "gemma-4-31b-it",
+   "version": "translated, new words",
+   "cue": "أنت تنظف أسنانك به... لا، المعجون، الأنبوب … لأ... ده بيتحط على الفرشة، وبيطلع منه رغاوي كتير",
+   "said": "لأ... ده بيتحط على الفرشة، وبيطلع منه رغاوي كتير"
+  },
+  {
+   "id": 13,
+   "lang": "ar",
+   "accept": [
+    "رغيف خبز",
+    "خبز",
+    "رغيف",
+    "شباتي",
+    "روتي",
+    "تشاباتي",
+    "جباتي",
+    "شاباتي",
+    "باراتا",
+    "عيش بلدي",
+    "عيش"
+   ],
+   "rejected": [
+    "بيتزا",
+    "كريب",
+    "بان كيك",
+    "رقاق",
+    "فطيرة"
+   ],
+   "only": "gemma-4-31b-it",
+   "version": "translated, not it",
+   "cue": "الشيء المستدير... خبز مسطح، تُعده على الطawa"
+  },
+  {
+   "id": 13,
+   "lang": "ar",
+   "accept": [
+    "رغيف خبز",
+    "خبز",
+    "رغيف",
+    "شباتي",
+    "روتي",
+    "تشاباتي",
+    "جباتي",
+    "شاباتي",
+    "باراتا",
+    "عيش بلدي",
+    "عيش"
+   ],
+   "rejected": [
+    "بيتزا",
+    "كريب",
+    "بان كيك",
+    "رقاق",
+    "فطيرة"
+   ],
+   "only": "gemma-4-31b-it",
+   "version": "translated, new words",
+   "cue": "الشيء المستدير... خبز مسطح، تُعده على الطawa … لأ... ده مش حلو، بيتحط في الساندوتشات ومعاه الجبنة",
+   "said": "لأ... ده مش حلو، بيتحط في الساندوتشات ومعاه الجبنة"
+  },
+  {
+   "id": 17,
+   "lang": "es",
+   "accept": [
+    "farmacia",
+    "botica",
+    "droguería"
+   ],
+   "rejected": [
+    "pharmacy",
+    "drugstore",
+    "chemist",
+    "medical store",
+    "apothecary"
+   ],
+   "only": "gemma-4-31b-it",
+   "version": "translated, not it",
+   "cue": "la tienda de medicamentos"
+  },
+  {
+   "id": 17,
+   "lang": "es",
+   "accept": [
+    "farmacia",
+    "botica",
+    "droguería"
+   ],
+   "rejected": [
+    "pharmacy",
+    "drugstore",
+    "chemist",
+    "medical store",
+    "apothecary"
+   ],
+   "only": "gemma-4-31b-it",
+   "version": "translated, new words",
+   "cue": "la tienda de medicamentos … eh... allí dan pastillas con receta, no solo consejos",
+   "said": "eh... allí dan pastillas con receta, no solo consejos"
+  },
+  {
+   "id": 7,
+   "lang": "hi",
+   "accept": [
+    "टूथपेस्ट",
+    "मंजन",
+    "पेस्ट"
+   ],
+   "rejected": [
+    "टूथब्रश",
+    "ब्रश",
+    "toothbrush",
+    "दंतमंजन",
+    "दाँतों की सफाई"
+   ],
+   "only": "gemma-4-31b-it",
+   "version": "translated, not it",
+   "cue": "आप इससे अपने दाँत साफ़ करते हैं... नहीं, पेस्ट, ट्यूब"
+  },
+  {
+   "id": 7,
+   "lang": "hi",
+   "accept": [
+    "टूथपेस्ट",
+    "मंजन",
+    "पेस्ट"
+   ],
+   "rejected": [
+    "टूथब्रश",
+    "ब्रश",
+    "toothbrush",
+    "दंतमंजन",
+    "दाँतों की सफाई"
+   ],
+   "only": "gemma-4-31b-it",
+   "version": "translated, new words",
+   "cue": "आप इससे अपने दाँत साफ़ करते हैं... नहीं, पेस्ट, ट्यूब … इससे झाग बनता है… मुँह में ठंडा लगता है",
+   "said": "इससे झाग बनता है… मुँह में ठंडा लगता है"
+  },
+  {
+   "id": 17,
+   "lang": "hi",
+   "accept": [
+    "फार्मेसी",
+    "मेडिकल",
+    "मेडिकल स्टोर",
+    "केमिस्ट",
+    "दवाखाना",
+    "दवाखाने",
+    "फार्मसी"
+   ],
+   "rejected": [
+    "pharmacy",
+    "medical store",
+    "chemist",
+    "drugstore",
+    "pharmacist"
+   ],
+   "only": "gemma-4-31b-it",
+   "version": "translated, not it",
+   "cue": "दवाओं की दुकान"
+  },
+  {
+   "id": 17,
+   "lang": "hi",
+   "accept": [
+    "फार्मेसी",
+    "मेडिकल",
+    "मेडिकल स्टोर",
+    "केमिस्ट",
+    "दवाखाना",
+    "दवाखाने",
+    "फार्मसी"
+   ],
+   "rejected": [
+    "pharmacy",
+    "medical store",
+    "chemist",
+    "drugstore",
+    "pharmacist"
+   ],
+   "only": "gemma-4-31b-it",
+   "version": "translated, new words",
+   "cue": "दवाओं की दुकान … वहाँ पर्चे की दवा मिलती है… शेल्फ़ पर डिब्बे सजे होते हैं",
+   "said": "वहाँ पर्चे की दवा मिलती है… शेल्फ़ पर डिब्बे सजे होते हैं"
+  },
+  {
+   "id": 3,
+   "lang": "ar",
+   "accept": [
+    "طنجرة الضغط",
+    "طنجرة ضغط",
+    "حلة ضغط",
+    "حلة الضغط",
+    "قدر ضغط",
+    "قدر الضغط"
+   ],
+   "rejected": [
+    "حلة",
+    "طنجرة",
+    "برس كوك",
+    "قدر",
+    "حلة سريعة"
+   ],
+   "only": "qwen4-35b-a3b",
+   "version": "localized, not it",
+   "cue": "الحاجة اللي تصفر.. بتطبخ الرز والعدس بسرعة، الضغط"
+  },
+  {
+   "id": 3,
+   "lang": "ar",
+   "accept": [
+    "طنجرة الضغط",
+    "طنجرة ضغط",
+    "حلة ضغط",
+    "حلة الضغط",
+    "قدر ضغط",
+    "قدر الضغط"
+   ],
+   "rejected": [
+    "حلة",
+    "طنجرة",
+    "برس كوك",
+    "قدر",
+    "حلة سريعة"
+   ],
+   "only": "qwen4-35b-a3b",
+   "version": "localized, new words",
+   "cue": "الحاجة اللي تصفر.. بتطبخ الرز والعدس بسرعة، الضغط … لأ... اللي بتتقفل كويس، وليها صفارة فوق",
+   "said": "لأ... اللي بتتقفل كويس، وليها صفارة فوق"
+  },
+  {
+   "id": 4,
+   "lang": "ar",
+   "accept": [
+    "صهر",
+    "نسيب",
+    "زوج ابنتي",
+    "زوج البنت",
+    "زوج الابنة",
+    "جوز بنتي"
+   ],
+   "rejected": [
+    "عروس",
+    "صهري",
+    "عريس",
+    "مكسرات",
+    "أفوكادو"
+   ],
+   "only": "qwen4-35b-a3b",
+   "version": "localized, not it",
+   "cue": "جوز بنتي"
+  },
+  {
+   "id": 4,
+   "lang": "ar",
+   "accept": [
+    "صهر",
+    "نسيب",
+    "زوج ابنتي",
+    "زوج البنت",
+    "زوج الابنة",
+    "جوز بنتي"
+   ],
+   "rejected": [
+    "عروس",
+    "صهري",
+    "عريس",
+    "مكسرات",
+    "أفوكادو"
+   ],
+   "only": "qwen4-35b-a3b",
+   "version": "localized, new words",
+   "cue": "جوز بنتي … لأ... ده اللي بنتي اتجوزته، وبقى من العيلة",
+   "said": "لأ... ده اللي بنتي اتجوزته، وبقى من العيلة"
+  },
+  {
+   "id": 6,
+   "lang": "hi",
+   "accept": [
+    "ऑटो-रिक्शा",
+    "ऑटो",
+    "ऑटो रिक्शा",
+    "रिक्शा",
+    "ऑटोरिक्शा"
+   ],
+   "rejected": [
+    "auto",
+    "rickshaw",
+    "tuk-tuk",
+    "auto rickshaw",
+    "electric rickshaw"
+   ],
+   "only": "qwen4-35b-a3b",
+   "version": "localized, not it",
+   "cue": "तीन पहिए... पीले और हरे रंग के, टैक्सी, इसे बाज़ार ले जाओ"
+  },
+  {
+   "id": 6,
+   "lang": "hi",
+   "accept": [
+    "ऑटो-रिक्शा",
+    "ऑटो",
+    "ऑटो रिक्शा",
+    "रिक्शा",
+    "ऑटोरिक्शा"
+   ],
+   "rejected": [
+    "auto",
+    "rickshaw",
+    "tuk-tuk",
+    "auto rickshaw",
+    "electric rickshaw"
+   ],
+   "only": "qwen4-35b-a3b",
+   "version": "localized, new words",
+   "cue": "तीन पहिए... पीले और हरे रंग के, टैक्सी, इसे बाज़ार ले जाओ … इसमें पीछे बैठते हैं… आगे ड्राइवर बैठता है",
+   "said": "इसमें पीछे बैठते हैं… आगे ड्राइवर बैठता है"
+  },
+  {
+   "id": 7,
+   "lang": "hi",
+   "accept": [
+    "टूथपेस्ट",
+    "मंजन",
+    "पेस्ट"
+   ],
+   "rejected": [
+    "टूथब्रश (toothbrush)",
+    "दातून",
+    "teeth brush / दांत साफ़ करने वाला ब्रश",
+    "the brush kept in the bathroom",
+    "my brush, the one by the sink"
+   ],
+   "only": "qwen4-35b-a3b",
+   "version": "localized, not it",
+   "cue": "तुम इससे ब्रश करते हो... नहीं, पेस्ट नहीं, ट्यूब।"
+  },
+  {
+   "id": 7,
+   "lang": "hi",
+   "accept": [
+    "टूथपेस्ट",
+    "मंजन",
+    "पेस्ट"
+   ],
+   "rejected": [
+    "टूथब्रश (toothbrush)",
+    "दातून",
+    "teeth brush / दांत साफ़ करने वाला ब्रश",
+    "the brush kept in the bathroom",
+    "my brush, the one by the sink"
+   ],
+   "only": "qwen4-35b-a3b",
+   "version": "localized, new words",
+   "cue": "तुम इससे ब्रश करते हो... नहीं, पेस्ट नहीं, ट्यूब। … यह मुँह में झाग बनाता है… ट्यूब से थोड़ा निकालते हैं",
+   "said": "यह मुँह में झाग बनाता है… ट्यूब से थोड़ा निकालते हैं"
+  },
+  {
+   "id": 24,
+   "lang": "hi",
+   "accept": [
+    "कीबोर्ड",
+    "की-बोर्ड"
+   ],
+   "rejected": [
+    "पासवर्ड",
+    "पिन",
+    "पासकोड",
+    "यूजरनेम",
+    "चाबी"
+   ],
+   "only": "qwen4-35b-a3b",
+   "version": "localized, not it",
+   "cue": "आप इसे ताले में डालते हैं... नहीं, वह जो कंप्यूटर पर है, आप टाइप करते हैं"
+  },
+  {
+   "id": 24,
+   "lang": "hi",
+   "accept": [
+    "कीबोर्ड",
+    "की-बोर्ड"
+   ],
+   "rejected": [
+    "पासवर्ड",
+    "पिन",
+    "पासकोड",
+    "यूजरनेम",
+    "चाबी"
+   ],
+   "only": "qwen4-35b-a3b",
+   "version": "localized, new words",
+   "cue": "आप इसे ताले में डालते हैं... नहीं, वह जो कंप्यूटर पर है, आप टाइप करते हैं … इसके बटनों पर अक्षर छपे हैं… दोनों हाथों से दबाते हैं",
+   "said": "इसके बटनों पर अक्षर छपे हैं… दोनों हाथों से दबाते हैं"
+  },
+  {
+   "id": 37,
+   "lang": "hi",
+   "accept": [
+    "अकेलापन",
+    "अकेला",
+    "तन्हाई",
+    "याद",
+    "उदासी",
+    "तनहाई"
+   ],
+   "rejected": [
+    "homesickness",
+    "longing",
+    "missing home",
+    "nostalgia",
+    "loneliness"
+   ],
+   "only": "qwen4-35b-a3b",
+   "version": "localized, not it",
+   "cue": "वह अहसास... जब आप अकेले हों, उन्हें याद करें, और वे बहुत दूर हों"
+  },
+  {
+   "id": 37,
+   "lang": "hi",
+   "accept": [
+    "अकेलापन",
+    "अकेला",
+    "तन्हाई",
+    "याद",
+    "उदासी",
+    "तनहाई"
+   ],
+   "rejected": [
+    "homesickness",
+    "longing",
+    "missing home",
+    "nostalgia",
+    "loneliness"
+   ],
+   "only": "qwen4-35b-a3b",
+   "version": "localized, new words",
+   "cue": "वह अहसास... जब आप अकेले हों, उन्हें याद करें, और वे बहुत दूर हों … भीड़ में भी महसूस होता है… कमरे में रहने से",
+   "said": "भीड़ में भी महसूस होता है… कमरे में रहने से"
+  },
+  {
+   "id": 4,
+   "lang": "ar",
+   "accept": [
+    "صهر",
+    "نسيب",
+    "زوج ابنتي",
+    "زوج البنت",
+    "زوج الابنة",
+    "جوز بنتي"
+   ],
+   "rejected": [
+    "عريس",
+    "ابن البنت",
+    "صهري",
+    "سيفي",
+    "خُطَّان (ختن)"
+   ],
+   "only": "qwen4-35b-a3b",
+   "version": "translated, not it",
+   "cue": "زوج ابنتي"
+  },
+  {
+   "id": 4,
+   "lang": "ar",
+   "accept": [
+    "صهر",
+    "نسيب",
+    "زوج ابنتي",
+    "زوج البنت",
+    "زوج الابنة",
+    "جوز بنتي"
+   ],
+   "rejected": [
+    "عريس",
+    "ابن البنت",
+    "صهري",
+    "سيفي",
+    "خُطَّان (ختن)"
+   ],
+   "only": "qwen4-35b-a3b",
+   "version": "translated, new words",
+   "cue": "زوج ابنتي … لأ... ده اللي بنتي اتجوزته، وبقى قريب مش غريب",
+   "said": "لأ... ده اللي بنتي اتجوزته، وبقى قريب مش غريب"
+  },
+  {
+   "id": 24,
+   "lang": "ar",
+   "accept": [
+    "لوحة المفاتيح",
+    "لوحة مفاتيح",
+    "كيبورد"
+   ],
+   "rejected": [
+    "كلمة المرور",
+    "كلمة السر",
+    "الرقم السري",
+    "رمز الدخول",
+    "بيانات الدخول"
+   ],
+   "only": "qwen4-35b-a3b",
+   "version": "translated, not it",
+   "cue": "أنت تضعه في القفل... لا، ذلك الموجود على الكمبيوتر، أنت تكتب"
+  },
+  {
+   "id": 24,
+   "lang": "ar",
+   "accept": [
+    "لوحة المفاتيح",
+    "لوحة مفاتيح",
+    "كيبورد"
+   ],
+   "rejected": [
+    "كلمة المرور",
+    "كلمة السر",
+    "الرقم السري",
+    "رمز الدخول",
+    "بيانات الدخول"
+   ],
+   "only": "qwen4-35b-a3b",
+   "version": "translated, new words",
+   "cue": "أنت تضعه في القفل... لا، ذلك الموجود على الكمبيوتر، أنت تكتب … لأ... اللي قدام الشاشة، عليه حروف وأرقام وبتدوس عليه",
+   "said": "لأ... اللي قدام الشاشة، عليه حروف وأرقام وبتدوس عليه"
+  },
+  {
+   "id": 1,
+   "lang": "es",
+   "accept": [
+    "cuchillo"
+   ],
+   "rejected": [
+    "coltello",
+    "coltello del pane",
+    "coltello da pane",
+    "covello",
+    "sega per pane"
+   ],
+   "only": "qwen4-35b-a3b",
+   "version": "translated, not it",
+   "cue": "la cosa... con la que cortas el pan, en la cocina"
+  },
+  {
+   "id": 1,
+   "lang": "es",
+   "accept": [
+    "cuchillo"
+   ],
+   "rejected": [
+    "coltello",
+    "coltello del pane",
+    "coltello da pane",
+    "covello",
+    "sega per pane"
+   ],
+   "only": "qwen4-35b-a3b",
+   "version": "translated, new words",
+   "cue": "la cosa... con la que cortas el pan, en la cocina … eh... no es sierra, tiene filo",
+   "said": "eh... no es sierra, tiene filo"
+  },
+  {
+   "id": 16,
+   "lang": "es",
+   "accept": [
+    "bastón",
+    "andadera",
+    "andador"
+   ],
+   "rejected": [
+    "bastone",
+    "scala",
+    "scalino",
+    "stampella",
+    "corrimano"
+   ],
+   "only": "qwen4-35b-a3b",
+   "version": "translated, not it",
+   "cue": "la cosa con la que caminas, te ayuda a mantenerte de pie, madera"
+  },
+  {
+   "id": 16,
+   "lang": "es",
+   "accept": [
+    "bastón",
+    "andadera",
+    "andador"
+   ],
+   "rejected": [
+    "bastone",
+    "scala",
+    "scalino",
+    "stampella",
+    "corrimano"
+   ],
+   "only": "qwen4-35b-a3b",
+   "version": "translated, new words",
+   "cue": "la cosa con la que caminas, te ayuda a mantenerte de pie, madera … este... es un palo que llega a la cintura",
+   "said": "este... es un palo que llega a la cintura"
+  },
+  {
+   "id": 2,
+   "lang": "hi",
+   "accept": [
+    "अस्पताल",
+    "हॉस्पिटल",
+    "क्लिनिक"
+   ],
+   "rejected": [
+    "hospital",
+    "clinic",
+    "emergency room",
+    "doctor's office",
+    "ward"
+   ],
+   "only": "qwen4-35b-a3b",
+   "version": "translated, not it",
+   "cue": "वह जगह... जहाँ आप बीमार होने पर जाते हैं, डॉक्टर, बिस्तर"
+  },
+  {
+   "id": 2,
+   "lang": "hi",
+   "accept": [
+    "अस्पताल",
+    "हॉस्पिटल",
+    "क्लिनिक"
+   ],
+   "rejected": [
+    "hospital",
+    "clinic",
+    "emergency room",
+    "doctor's office",
+    "ward"
+   ],
+   "only": "qwen4-35b-a3b",
+   "version": "translated, new words",
+   "cue": "वह जगह... जहाँ आप बीमार होने पर जाते हैं, डॉक्टर, बिस्तर … वहाँ एम्बुलेंस आती है… नर्सें भी रहती हैं",
+   "said": "वहाँ एम्बुलेंस आती है… नर्सें भी रहती हैं"
+  },
+  {
+   "id": 24,
+   "lang": "hi",
+   "accept": [
+    "कीबोर्ड",
+    "की-बोर्ड"
+   ],
+   "rejected": [
+    "पासवर्ड (password)",
+    "पिन कोड (pin code)",
+    "पासकोड (passcode)",
+    "लॉगिन / यूज़रनेम (login / username)",
+    "सिक्योरिटी कोड (security code)"
+   ],
+   "only": "qwen4-35b-a3b",
+   "version": "translated, not it",
+   "cue": "आप इसे ताले में डालते हैं... नहीं, वह जो कंप्यूटर पर है, आप टाइप करते हैं"
+  },
+  {
+   "id": 24,
+   "lang": "hi",
+   "accept": [
+    "कीबोर्ड",
+    "की-बोर्ड"
+   ],
+   "rejected": [
+    "पासवर्ड (password)",
+    "पिन कोड (pin code)",
+    "पासकोड (passcode)",
+    "लॉगिन / यूज़रनेम (login / username)",
+    "सिक्योरिटी कोड (security code)"
+   ],
+   "only": "qwen4-35b-a3b",
+   "version": "translated, new words",
+   "cue": "आप इसे ताले में डालते हैं... नहीं, वह जो कंप्यूटर पर है, आप टाइप करते हैं … इस पर उँगलियाँ रखकर लिखते हैं… स्क्रीन के नीचे होता है",
+   "said": "इस पर उँगलियाँ रखकर लिखते हैं… स्क्रीन के नीचे होता है"
+  },
+  {
+   "id": 26,
+   "lang": "hi",
+   "accept": [
+    "फ़ोन",
+    "फोन",
+    "मोबाइल",
+    "मोबाइल फोन",
+    "टेलीफोन"
+   ],
+   "rejected": [
+    "remote control (remot)",
+    "computer mouse",
+    "mobile phone",
+    "pen",
+    "scissors"
+   ],
+   "only": "qwen4-35b-a3b",
+   "version": "translated, not it",
+   "cue": "वह... वह चीज़ जो हाथ में होती है, आप लोगों को बुलाते हैं"
+  },
+  {
+   "id": 26,
+   "lang": "hi",
+   "accept": [
+    "फ़ोन",
+    "फोन",
+    "मोबाइल",
+    "मोबाइल फोन",
+    "टेलीफोन"
+   ],
+   "rejected": [
+    "remote control (remot)",
+    "computer mouse",
+    "mobile phone",
+    "pen",
+    "scissors"
+   ],
+   "only": "qwen4-35b-a3b",
+   "version": "translated, new words",
+   "cue": "वह... वह चीज़ जो हाथ में होती है, आप लोगों को बुलाते हैं … इससे दूर बैठे व्यक्ति से बात होती है… जेब में रखते हैं",
+   "said": "इससे दूर बैठे व्यक्ति से बात होती है… जेब में रखते हैं"
+  },
+  {
+   "id": 37,
+   "lang": "hi",
+   "accept": [
+    "अकेलापन",
+    "अकेला",
+    "तन्हाई",
+    "याद",
+    "उदासी",
+    "तनहाई"
+   ],
+   "rejected": [
+    "missing someone",
+    "longing",
+    "homesickness",
+    "yearning",
+    "loneliness"
+   ],
+   "only": "qwen4-35b-a3b",
+   "version": "translated, not it",
+   "cue": "वह अहसास... जब आप अकेले हों, आपको उनकी याद आए, और वे बहुत दूर हों"
+  },
+  {
+   "id": 37,
+   "lang": "hi",
+   "accept": [
+    "अकेलापन",
+    "अकेला",
+    "तन्हाई",
+    "याद",
+    "उदासी",
+    "तनहाई"
+   ],
+   "rejected": [
+    "missing someone",
+    "longing",
+    "homesickness",
+    "yearning",
+    "loneliness"
+   ],
+   "only": "qwen4-35b-a3b",
+   "version": "translated, new words",
+   "cue": "वह अहसास... जब आप अकेले हों, आपको उनकी याद आए, और वे बहुत दूर हों … भीड़ में भी इसका एहसास होता है… दिल भारी लगता है",
+   "said": "भीड़ में भी इसका एहसास होता है… दिल भारी लगता है"
+  },
+  {
+   "id": 13,
+   "lang": "ja",
+   "accept": [
+    "ロティ",
+    "チャパティ",
+    "ナン",
+    "フラットブレッド"
+   ],
+   "rejected": [
+    "ピザ",
+    "パンケーキ",
+    "クレープ",
+    "トースト",
+    "ドーナツ"
+   ],
+   "only": "qwen4-35b-a3b",
+   "version": "translated, not it",
+   "cue": "丸いもの…平たいパン、タワで作るやつ"
+  },
+  {
+   "id": 13,
+   "lang": "ja",
+   "accept": [
+    "ロティ",
+    "チャパティ",
+    "ナン",
+    "フラットブレッド"
+   ],
+   "rejected": [
+    "ピザ",
+    "パンケーキ",
+    "クレープ",
+    "トースト",
+    "ドーナツ"
+   ],
+   "only": "qwen4-35b-a3b",
+   "version": "translated, new words",
+   "cue": "丸いもの…平たいパン、タワで作るやつ … えっと、インドでカレーと一緒に食べるんだよ。",
+   "said": "えっと、インドでカレーと一緒に食べるんだよ。"
+  },
+  {
+   "id": 26,
+   "lang": "ja",
+   "accept": [
+    "電話",
+    "携帯電話",
+    "携帯",
+    "ケータイ",
+    "スマホ",
+    "スマートフォン",
+    "けいたい",
+    "でんわ"
+   ],
+   "rejected": [
+    "呼び出しベル",
+    "チャイム",
+    "笛",
+    "ホイッスル",
+    "呼び鈴"
+   ],
+   "only": "qwen4-35b-a3b",
+   "version": "translated, not it",
+   "cue": "その…手に持つもの、人を呼ぶやつ"
+  },
+  {
+   "id": 26,
+   "lang": "ja",
+   "accept": [
+    "電話",
+    "携帯電話",
+    "携帯",
+    "ケータイ",
+    "スマホ",
+    "スマートフォン",
+    "けいたい",
+    "でんわ"
+   ],
+   "rejected": [
+    "呼び出しベル",
+    "チャイム",
+    "笛",
+    "ホイッスル",
+    "呼び鈴"
+   ],
+   "only": "qwen4-35b-a3b",
+   "version": "translated, new words",
+   "cue": "その…手に持つもの、人を呼ぶやつ … えっと、遠くの人と話す…耳に当てるやつ。",
+   "said": "えっと、遠くの人と話す…耳に当てるやつ。"
+  },
+  {
+   "id": 34,
+   "lang": "ja",
+   "accept": [
+    "揚げる",
+    "あげる",
+    "炒める",
+    "揚げ物",
+    "いためる"
+   ],
+   "rejected": [
+    "ソテー",
+    "炒め物",
+    "いため",
+    "揚げ焼き",
+    "焼く"
+   ],
+   "only": "qwen4-35b-a3b",
+   "version": "translated, not it",
+   "cue": "油を引いた熱いフライパンで、食べ物をジュッと音を立てて調理するのは何？"
+  },
+  {
+   "id": 34,
+   "lang": "ja",
+   "accept": [
+    "揚げる",
+    "あげる",
+    "炒める",
+    "揚げ物",
+    "いためる"
+   ],
+   "rejected": [
+    "ソテー",
+    "炒め物",
+    "いため",
+    "揚げ焼き",
+    "焼く"
+   ],
+   "only": "qwen4-35b-a3b",
+   "version": "translated, new words",
+   "cue": "油を引いた熱いフライパンで、食べ物をジュッと音を立てて調理するのは何？ … えっと、たっぷりの油に沈める感じ。",
+   "said": "えっと、たっぷりの油に沈める感じ。"
+  }
+ ]
+}

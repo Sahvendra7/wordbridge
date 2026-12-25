@@ -17,6 +17,7 @@ import FirebaseAppCheck
         AppCheck.setAppCheckProviderFactory(AppAttestFactory())
         #endif
         FirebaseApp.configure()
+        Font.registerAtkinson()
         _model = State(initialValue: AppModel())
     }
 

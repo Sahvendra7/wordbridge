@@ -1,0 +1,27 @@
+{
+ "dataset_id": "86bdce70-96ee-4489-a657-c1b3c4518d82",
+ "rows": 4624,
+ "adapt_estimate_credits": 47.0,
+ "adapt_run_id": "dataset-a8bff030-1f6c-4e93-8699-5539127efcac-1798153582786",
+ "recommended": {
+  "model": "Qwen/Qwen3.5-4B",
+  "hyperparams": {
+   "training_type": "lora",
+   "n_epochs": 4.0,
+   "learning_rate": 0.0002,
+   "batch_size": "max",
+   "lora_r": 32.0,
+   "lora_alpha": 64.0,
+   "lora_dropout": 0.0,
+   "lora_trainable_modules": "k_proj,up_proj,o_proj,q_proj,down_proj,v_proj,gate_proj",
+   "lr_scheduler_type": "cosine",
+   "min_lr_ratio": 0.1,
+   "scheduler_num_cycles": 0.5,
+   "warmup_ratio": 0.03,
+   "max_grad_norm": 1.0,
+   "weight_decay": 0.0,
+   "train_on_inputs": false
+  },
+  "recommendation_id": "5e010ac3-2617-46ab-9b03-23a82186b673"
+ }
+}

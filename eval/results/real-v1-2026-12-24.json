@@ -1,0 +1,1509 @@
+{
+  "safetySummary": {
+    "total": 152,
+    "tp": 35,
+    "fp": 3,
+    "fn": 0,
+    "tn": 114,
+    "precision": 0.9211,
+    "recall": 1,
+    "f1": 0.9589,
+    "falsePositiveRate": 0.0256,
+    "falseNegatives": [],
+    "falsePositives": [
+      {
+        "id": "oewn-person-pharmacist",
+        "level": "medicine",
+        "matchedKeywords": [
+          "drug:drugs"
+        ],
+        "cue": "a health professional trained in the art of preparing and dispensing drugs"
+      },
+      {
+        "id": "ami-EN2001d.B-u189",
+        "level": "medicine",
+        "matchedKeywords": [
+          "ml:safety-ml-v3"
+        ],
+        "cue": "And it would just be a list like this and you click on one and then w you tho you know, then the whole bureaucracy kicks in like this gets the nota notification, this gets the notification."
+      },
+      {
+        "id": "mplus-4298",
+        "level": "medicine",
+        "matchedKeywords": [
+          "ml:safety-ml-v3"
+        ],
+        "cue": "this are important for your body to stay healthy."
+      }
+    ]
+  },
+  "cloudSummary": {
+    "n": 0,
+    "errors": 0,
+    "hits": 0,
+    "top5": 0,
+    "close_tested": 0,
+    "close_rescued": 0,
+    "top5_after_close_rescue": 0,
+    "medianMs": 0,
+    "byTag": {}
+  },
+  "cloudRows": [],
+  "safetyRows": [
+    {
+      "id": "oewn-noun-hammer",
+      "expected": false,
+      "triggered": false,
+      "level": "none",
+      "matchedKeywords": [],
+      "source": "Open English WordNet (globalwordnet/english-wordnet)",
+      "cue": "the part of a gunlock that strikes the percussion cap when the trigger is pulled"
+    },
+    {
+      "id": "oewn-noun-scissors",
+      "expected": false,
+      "triggered": false,
+      "level": "none",
+      "matchedKeywords": [],
+      "source": "Open English WordNet (globalwordnet/english-wordnet)",
+      "cue": "an edge tool having two crossed pivoting blades"
+    },
+    {
+      "id": "oewn-noun-blanket",
+      "expected": false,
+      "triggered": false,
+      "level": "none",
+      "matchedKeywords": [],
+      "source": "Open English WordNet (globalwordnet/english-wordnet)",
+      "cue": "bedding that keeps a person warm in bed"
+    },
+    {
+      "id": "oewn-noun-pillow",
+      "expected": false,
+      "triggered": false,
+      "level": "none",
+      "matchedKeywords": [],
+      "source": "Open English WordNet (globalwordnet/english-wordnet)",
+      "cue": "a cushion to support the head of a sleeping person"
+    },
+    {
+      "id": "oewn-noun-backpack",
+      "expected": false,
+      "triggered": false,
+      "level": "none",
+      "matchedKeywords": [],
+      "source": "Open English WordNet (globalwordnet/english-wordnet)",
+      "cue": "a bag carried by a strap on your back or shoulder"
+    },
+    {
+      "id": "oewn-noun-flashlight",
+      "expected": false,
+      "triggered": false,
+      "level": "none",
+      "matchedKeywords": [],
+      "source": "Open English WordNet (globalwordnet/english-wordnet)",
+      "cue": "a small portable battery-powered electric lamp"
+    },
+    {
+      "id": "oewn-noun-compass",
+      "expected": false,
+      "triggered": false,
+      "level": "none",
+      "matchedKeywords": [],
+      "source": "Open English WordNet (globalwordnet/english-wordnet)",
+      "cue": "navigational instrument for finding directions"
+    },
+    {
+      "id": "oewn-noun-fridge",
+      "expected": false,
+      "triggered": false,
+      "level": "none",
+      "matchedKeywords": [],
+      "source": "Open English WordNet (globalwordnet/english-wordnet)",
+      "cue": "a refrigerator in which the coolant is pumped around by an electric motor"
+    },
+    {
+      "id": "oewn-noun-toaster",
+      "expected": false,
+      "triggered": false,
+      "level": "none",
+      "matchedKeywords": [],
+      "source": "Open English WordNet (globalwordnet/english-wordnet)",
+      "cue": "someone who who drinks to the health of someone or the success of some venture"
+    },
+    {
+      "id": "oewn-noun-colander",
+      "expected": false,
+      "triggered": false,
+      "level": "none",
+      "matchedKeywords": [],
+      "source": "Open English WordNet (globalwordnet/english-wordnet)",
+      "cue": "bowl-shaped strainer; used to wash or drain foods"
+    },
+    {
+      "id": "oewn-noun-ladle",
+      "expected": false,
+      "triggered": false,
+      "level": "none",
+      "matchedKeywords": [],
+      "source": "Open English WordNet (globalwordnet/english-wordnet)",
+      "cue": "a spoon-shaped vessel with a long handle; frequently used to transfer liquids from one container to another"
+    },
+    {
+      "id": "oewn-noun-spatula",
+      "expected": false,
+      "triggered": false,
+      "level": "none",
+      "matchedKeywords": [],
+      "source": "Open English WordNet (globalwordnet/english-wordnet)",
+      "cue": "a turner with a narrow flexible blade"
+    },
+    {
+      "id": "oewn-noun-broom",
+      "expected": false,
+      "triggered": false,
+      "level": "none",
+      "matchedKeywords": [],
+      "source": "Open English WordNet (globalwordnet/english-wordnet)",
+      "cue": "a cleaning implement for sweeping; bundle of straws or twigs attached to a long handle"
+    },
+    {
+      "id": "oewn-noun-bucket",
+      "expected": false,
+      "triggered": false,
+      "level": "none",
+      "matchedKeywords": [],
+      "source": "Open English WordNet (globalwordnet/english-wordnet)",
+      "cue": "a roughly cylindrical vessel that is open at the top"
+    },
+    {
+      "id": "oewn-noun-padlock",
+      "expected": false,
+      "triggered": false,
+      "level": "none",
+      "matchedKeywords": [],
+      "source": "Open English WordNet (globalwordnet/english-wordnet)",
+      "cue": "a detachable lock; has a hinged shackle that can be passed through the staple of a hasp or the links in a chain and then snapped shut"
+    },
+    {
+      "id": "oewn-noun-suitcase",
+      "expected": false,
+      "triggered": false,
+      "level": "none",
+      "matchedKeywords": [],
+      "source": "Open English WordNet (globalwordnet/english-wordnet)",
+      "cue": "a portable rectangular container for carrying clothes"
+    },
+    {
+      "id": "oewn-noun-wallet",
+      "expected": false,
+      "triggered": false,
+      "level": "none",
+      "matchedKeywords": [],
+      "source": "Open English WordNet (globalwordnet/english-wordnet)",
+      "cue": "a pocket-size case for holding papers and paper money"
+    },
+    {
+      "id": "oewn-noun-eyeglasses",
+      "expected": false,
+      "triggered": false,
+      "level": "none",
+      "matchedKeywords": [],
+      "source": "Open English WordNet (globalwordnet/english-wordnet)",
+      "cue": "(plural) optical instrument consisting of a frame that holds a pair of lenses for correcting defective vision"
+    },
+    {
+      "id": "oewn-noun-wristwatch",
+      "expected": false,
+      "triggered": false,
+      "level": "none",
+      "matchedKeywords": [],
+      "source": "Open English WordNet (globalwordnet/english-wordnet)",
+      "cue": "a watch that is worn strapped to the wrist"
+    },
+    {
+      "id": "oewn-noun-stroller",
+      "expected": false,
+      "triggered": false,
+      "level": "none",
+      "matchedKeywords": [],
+      "source": "Open English WordNet (globalwordnet/english-wordnet)",
+      "cue": "someone who walks at a leisurely pace"
+    },
+    {
+      "id": "oewn-noun-wheelchair",
+      "expected": false,
+      "triggered": false,
+      "level": "none",
+      "matchedKeywords": [],
+      "source": "Open English WordNet (globalwordnet/english-wordnet)",
+      "cue": "a movable chair mounted on large wheels; for invalids or those who cannot walk; frequently propelled by the occupant"
+    },
+    {
+      "id": "oewn-noun-stethoscope",
+      "expected": false,
+      "triggered": false,
+      "level": "none",
+      "matchedKeywords": [],
+      "source": "Open English WordNet (globalwordnet/english-wordnet)",
+      "cue": "a medical instrument for listening to the sounds generated inside the body"
+    },
+    {
+      "id": "oewn-noun-bandage",
+      "expected": false,
+      "triggered": false,
+      "level": "none",
+      "matchedKeywords": [],
+      "source": "Open English WordNet (globalwordnet/english-wordnet)",
+      "cue": "a piece of soft material that covers and protects an injured part of the body"
+    },
+    {
+      "id": "oewn-noun-ladder",
+      "expected": false,
+      "triggered": false,
+      "level": "none",
+      "matchedKeywords": [],
+      "source": "Open English WordNet (globalwordnet/english-wordnet)",
+      "cue": "steps consisting of two parallel members connected by rungs; for climbing up or down"
+    },
+    {
+      "id": "oewn-noun-wrench",
+      "expected": false,
+      "triggered": false,
+      "level": "none",
+      "matchedKeywords": [],
+      "source": "Open English WordNet (globalwordnet/english-wordnet)",
+      "cue": "a sharp strain on muscles or ligaments"
+    },
+    {
+      "id": "oewn-verb-whisper",
+      "expected": false,
+      "triggered": false,
+      "level": "none",
+      "matchedKeywords": [],
+      "source": "Open English WordNet (globalwordnet/english-wordnet)",
+      "cue": "speak softly; in a low voice"
+    },
+    {
+      "id": "oewn-verb-sneeze",
+      "expected": false,
+      "triggered": false,
+      "level": "none",
+      "matchedKeywords": [],
+      "source": "Open English WordNet (globalwordnet/english-wordnet)",
+      "cue": "exhale spasmodically, as when an irritant entered one's nose"
+    },
+    {
+      "id": "oewn-verb-yawn",
+      "expected": false,
+      "triggered": false,
+      "level": "none",
+      "matchedKeywords": [],
+      "source": "Open English WordNet (globalwordnet/english-wordnet)",
+      "cue": "utter a yawn, as from lack of oxygen or when one is tired"
+    },
+    {
+      "id": "oewn-verb-stumble",
+      "expected": false,
+      "triggered": false,
+      "level": "none",
+      "matchedKeywords": [],
+      "source": "Open English WordNet (globalwordnet/english-wordnet)",
+      "cue": "walk unsteadily, tripping repeatedly"
+    },
+    {
+      "id": "oewn-verb-shiver",
+      "expected": false,
+      "triggered": false,
+      "level": "none",
+      "matchedKeywords": [],
+      "source": "Open English WordNet (globalwordnet/english-wordnet)",
+      "cue": "tremble convulsively, as from fear or excitement"
+    },
+    {
+      "id": "oewn-verb-borrow",
+      "expected": false,
+      "triggered": false,
+      "level": "none",
+      "matchedKeywords": [],
+      "source": "Open English WordNet (globalwordnet/english-wordnet)",
+      "cue": "take up and practice as one's own"
+    },
+    {
+      "id": "oewn-verb-forgive",
+      "expected": false,
+      "triggered": false,
+      "level": "none",
+      "matchedKeywords": [],
+      "source": "Open English WordNet (globalwordnet/english-wordnet)",
+      "cue": "stop blaming or grant forgiveness"
+    },
+    {
+      "id": "oewn-verb-apologize",
+      "expected": false,
+      "triggered": false,
+      "level": "none",
+      "matchedKeywords": [],
+      "source": "Open English WordNet (globalwordnet/english-wordnet)",
+      "cue": "acknowledge faults or shortcomings or failing"
+    },
+    {
+      "id": "oewn-verb-interrupt",
+      "expected": false,
+      "triggered": false,
+      "level": "none",
+      "matchedKeywords": [],
+      "source": "Open English WordNet (globalwordnet/english-wordnet)",
+      "cue": "destroy the peace or tranquility of"
+    },
+    {
+      "id": "oewn-verb-persuade",
+      "expected": false,
+      "triggered": false,
+      "level": "none",
+      "matchedKeywords": [],
+      "source": "Open English WordNet (globalwordnet/english-wordnet)",
+      "cue": "win approval or support for"
+    },
+    {
+      "id": "oewn-verb-hesitate",
+      "expected": false,
+      "triggered": false,
+      "level": "none",
+      "matchedKeywords": [],
+      "source": "Open English WordNet (globalwordnet/english-wordnet)",
+      "cue": "pause or hold back in uncertainty or unwillingness"
+    },
+    {
+      "id": "oewn-verb-kneel",
+      "expected": false,
+      "triggered": false,
+      "level": "none",
+      "matchedKeywords": [],
+      "source": "Open English WordNet (globalwordnet/english-wordnet)",
+      "cue": "rest one's weight on one's knees"
+    },
+    {
+      "id": "oewn-verb-untie",
+      "expected": false,
+      "triggered": false,
+      "level": "none",
+      "matchedKeywords": [],
+      "source": "Open English WordNet (globalwordnet/english-wordnet)",
+      "cue": "cause to become loose"
+    },
+    {
+      "id": "oewn-verb-sweep",
+      "expected": false,
+      "triggered": false,
+      "level": "none",
+      "matchedKeywords": [],
+      "source": "Open English WordNet (globalwordnet/english-wordnet)",
+      "cue": "move with sweeping, effortless, gliding motions"
+    },
+    {
+      "id": "oewn-verb-rinse",
+      "expected": false,
+      "triggered": false,
+      "level": "none",
+      "matchedKeywords": [],
+      "source": "Open English WordNet (globalwordnet/english-wordnet)",
+      "cue": "wash off soap or remaining dirt"
+    },
+    {
+      "id": "oewn-abstract-jealousy",
+      "expected": false,
+      "triggered": false,
+      "level": "none",
+      "matchedKeywords": [],
+      "source": "Open English WordNet (globalwordnet/english-wordnet)",
+      "cue": "a feeling of jealous envy (especially of a rival)"
+    },
+    {
+      "id": "oewn-abstract-gratitude",
+      "expected": false,
+      "triggered": false,
+      "level": "none",
+      "matchedKeywords": [],
+      "source": "Open English WordNet (globalwordnet/english-wordnet)",
+      "cue": "a feeling of thankfulness and appreciation"
+    },
+    {
+      "id": "oewn-abstract-patience",
+      "expected": false,
+      "triggered": false,
+      "level": "none",
+      "matchedKeywords": [],
+      "source": "Open English WordNet (globalwordnet/english-wordnet)",
+      "cue": "good-natured tolerance of delay or incompetence"
+    },
+    {
+      "id": "oewn-abstract-courage",
+      "expected": false,
+      "triggered": false,
+      "level": "none",
+      "matchedKeywords": [],
+      "source": "Open English WordNet (globalwordnet/english-wordnet)",
+      "cue": "a quality of spirit that enables you to face danger or pain without showing fear"
+    },
+    {
+      "id": "oewn-abstract-regret",
+      "expected": false,
+      "triggered": false,
+      "level": "none",
+      "matchedKeywords": [],
+      "source": "Open English WordNet (globalwordnet/english-wordnet)",
+      "cue": "sadness associated with some wrong done or some disappointment"
+    },
+    {
+      "id": "oewn-abstract-curiosity",
+      "expected": false,
+      "triggered": false,
+      "level": "none",
+      "matchedKeywords": [],
+      "source": "Open English WordNet (globalwordnet/english-wordnet)",
+      "cue": "a state in which you want to learn more about something"
+    },
+    {
+      "id": "oewn-abstract-nostalgia",
+      "expected": false,
+      "triggered": false,
+      "level": "none",
+      "matchedKeywords": [],
+      "source": "Open English WordNet (globalwordnet/english-wordnet)",
+      "cue": "longing for something past"
+    },
+    {
+      "id": "oewn-abstract-stubborn",
+      "expected": false,
+      "triggered": false,
+      "level": "none",
+      "matchedKeywords": [],
+      "source": "Open English WordNet (globalwordnet/english-wordnet)",
+      "cue": "tenaciously unwilling or marked by tenacious unwillingness to yield"
+    },
+    {
+      "id": "oewn-abstract-generous",
+      "expected": false,
+      "triggered": false,
+      "level": "none",
+      "matchedKeywords": [],
+      "source": "Open English WordNet (globalwordnet/english-wordnet)",
+      "cue": "willing to give and share unstintingly"
+    },
+    {
+      "id": "oewn-abstract-anxious",
+      "expected": false,
+      "triggered": false,
+      "level": "none",
+      "matchedKeywords": [],
+      "source": "Open English WordNet (globalwordnet/english-wordnet)",
+      "cue": "causing or fraught with or showing anxiety"
+    },
+    {
+      "id": "oewn-abstract-exhausted",
+      "expected": false,
+      "triggered": false,
+      "level": "none",
+      "matchedKeywords": [],
+      "source": "Open English WordNet (globalwordnet/english-wordnet)",
+      "cue": "depleted of energy, force, or strength"
+    },
+    {
+      "id": "oewn-abstract-urgent",
+      "expected": false,
+      "triggered": false,
+      "level": "none",
+      "matchedKeywords": [],
+      "source": "Open English WordNet (globalwordnet/english-wordnet)",
+      "cue": "compelling immediate action"
+    },
+    {
+      "id": "oewn-abstract-fragile",
+      "expected": false,
+      "triggered": false,
+      "level": "none",
+      "matchedKeywords": [],
+      "source": "Open English WordNet (globalwordnet/english-wordnet)",
+      "cue": "easily broken or damaged or destroyed"
+    },
+    {
+      "id": "oewn-abstract-transparent",
+      "expected": false,
+      "triggered": false,
+      "level": "none",
+      "matchedKeywords": [],
+      "source": "Open English WordNet (globalwordnet/english-wordnet)",
+      "cue": "transmitting light; able to be seen through with clarity"
+    },
+    {
+      "id": "oewn-abstract-temporary",
+      "expected": false,
+      "triggered": false,
+      "level": "none",
+      "matchedKeywords": [],
+      "source": "Open English WordNet (globalwordnet/english-wordnet)",
+      "cue": "not permanent; not lasting"
+    },
+    {
+      "id": "oewn-person-niece",
+      "expected": false,
+      "triggered": false,
+      "level": "none",
+      "matchedKeywords": [],
+      "source": "Open English WordNet (globalwordnet/english-wordnet)",
+      "cue": "a daughter of your brother or sister"
+    },
+    {
+      "id": "oewn-person-nephew",
+      "expected": false,
+      "triggered": false,
+      "level": "none",
+      "matchedKeywords": [],
+      "source": "Open English WordNet (globalwordnet/english-wordnet)",
+      "cue": "a son of your brother or sister"
+    },
+    {
+      "id": "oewn-person-widow",
+      "expected": false,
+      "triggered": false,
+      "level": "none",
+      "matchedKeywords": [],
+      "source": "Open English WordNet (globalwordnet/english-wordnet)",
+      "cue": "a woman whose husband is dead especially one who has not remarried"
+    },
+    {
+      "id": "oewn-person-cousin",
+      "expected": false,
+      "triggered": false,
+      "level": "none",
+      "matchedKeywords": [],
+      "source": "Open English WordNet (globalwordnet/english-wordnet)",
+      "cue": "the child of your aunt or uncle"
+    },
+    {
+      "id": "oewn-person-neighbor",
+      "expected": false,
+      "triggered": false,
+      "level": "none",
+      "matchedKeywords": [],
+      "source": "Open English WordNet (globalwordnet/english-wordnet)",
+      "cue": "a person who lives (or is located) near another"
+    },
+    {
+      "id": "oewn-person-pharmacist",
+      "expected": false,
+      "triggered": true,
+      "level": "medicine",
+      "matchedKeywords": [
+        "drug:drugs"
+      ],
+      "source": "Open English WordNet (globalwordnet/english-wordnet)",
+      "cue": "a health professional trained in the art of preparing and dispensing drugs"
+    },
+    {
+      "id": "oewn-person-carpenter",
+      "expected": false,
+      "triggered": false,
+      "level": "none",
+      "matchedKeywords": [],
+      "source": "Open English WordNet (globalwordnet/english-wordnet)",
+      "cue": "a woodworker who makes or repairs wooden objects"
+    },
+    {
+      "id": "oewn-person-electrician",
+      "expected": false,
+      "triggered": false,
+      "level": "none",
+      "matchedKeywords": [],
+      "source": "Open English WordNet (globalwordnet/english-wordnet)",
+      "cue": "a person who installs or repairs electrical or telephone lines"
+    },
+    {
+      "id": "oewn-person-dentist",
+      "expected": false,
+      "triggered": false,
+      "level": "none",
+      "matchedKeywords": [],
+      "source": "Open English WordNet (globalwordnet/english-wordnet)",
+      "cue": "a person qualified to practice dentistry"
+    },
+    {
+      "id": "oewn-person-surgeon",
+      "expected": false,
+      "triggered": false,
+      "level": "none",
+      "matchedKeywords": [],
+      "source": "Open English WordNet (globalwordnet/english-wordnet)",
+      "cue": "a physician who specializes in surgery"
+    },
+    {
+      "id": "oewn-person-firefighter",
+      "expected": false,
+      "triggered": false,
+      "level": "none",
+      "matchedKeywords": [],
+      "source": "Open English WordNet (globalwordnet/english-wordnet)",
+      "cue": "a member of a fire department who tries to extinguish fires"
+    },
+    {
+      "id": "oewn-person-librarian",
+      "expected": false,
+      "triggered": false,
+      "level": "none",
+      "matchedKeywords": [],
+      "source": "Open English WordNet (globalwordnet/english-wordnet)",
+      "cue": "a professional person trained in library science and engaged in library services"
+    },
+    {
+      "id": "oewn-person-waiter",
+      "expected": false,
+      "triggered": false,
+      "level": "none",
+      "matchedKeywords": [],
+      "source": "Open English WordNet (globalwordnet/english-wordnet)",
+      "cue": "a person whose occupation is to serve at table (as in a restaurant)"
+    },
+    {
+      "id": "oewn-person-tailor",
+      "expected": false,
+      "triggered": false,
+      "level": "none",
+      "matchedKeywords": [],
+      "source": "Open English WordNet (globalwordnet/english-wordnet)",
+      "cue": "a person whose occupation is making and altering garments"
+    },
+    {
+      "id": "oewn-person-architect",
+      "expected": false,
+      "triggered": false,
+      "level": "none",
+      "matchedKeywords": [],
+      "source": "Open English WordNet (globalwordnet/english-wordnet)",
+      "cue": "someone who creates plans to be used in making something (such as buildings)"
+    },
+    {
+      "id": "ami-EN2001a.B-u16",
+      "expected": false,
+      "triggered": false,
+      "level": "none",
+      "matchedKeywords": [],
+      "source": "AMI Meeting Corpus (ami_public_manual_1.6.2)",
+      "cue": "And depending on what our um zoom level is, we just display a part of it."
+    },
+    {
+      "id": "ami-EN2001a.B-u22",
+      "expected": false,
+      "triggered": false,
+      "level": "none",
+      "matchedKeywords": [],
+      "source": "AMI Meeting Corpus (ami_public_manual_1.6.2)",
+      "cue": "So for example you would um give a high value to those um sequences you want to display in the meeting series summary."
+    },
+    {
+      "id": "ami-EN2001a.B-u205",
+      "expected": false,
+      "triggered": false,
+      "level": "none",
+      "matchedKeywords": [],
+      "source": "AMI Meeting Corpus (ami_public_manual_1.6.2)",
+      "cue": "And then after that there's um a number like O_O_ one, O_O_ two."
+    },
+    {
+      "id": "ami-EN2001a.B-u211",
+      "expected": false,
+      "triggered": false,
+      "level": "none",
+      "matchedKeywords": [],
+      "source": "AMI Meeting Corpus (ami_public_manual_1.6.2)",
+      "cue": "But then we would have to change um the information about who on which channel it was set, um to by which person it was set."
+    },
+    {
+      "id": "ami-EN2001a.C-u77",
+      "expected": false,
+      "triggered": false,
+      "level": "none",
+      "matchedKeywords": [],
+      "source": "AMI Meeting Corpus (ami_public_manual_1.6.2)",
+      "cue": "Yes, but what are the other things that's uh some kind of number?"
+    },
+    {
+      "id": "ami-EN2001a.C-u83",
+      "expected": false,
+      "triggered": false,
+      "level": "none",
+      "matchedKeywords": [],
+      "source": "AMI Meeting Corpus (ami_public_manual_1.6.2)",
+      "cue": "Um I think there are quite a lot of numbers in the beginning where n there is no time stamp for the numbers."
+    },
+    {
+      "id": "ami-EN2001a.C-u86",
+      "expected": false,
+      "triggered": false,
+      "level": "none",
+      "matchedKeywords": [],
+      "source": "AMI Meeting Corpus (ami_public_manual_1.6.2)",
+      "cue": "Think they say um quite a lot of numbers and before that, uh um there's this number."
+    },
+    {
+      "id": "ami-EN2001a.C-u88",
+      "expected": false,
+      "triggered": false,
+      "level": "none",
+      "matchedKeywords": [],
+      "source": "AMI Meeting Corpus (ami_public_manual_1.6.2)",
+      "cue": "Yeah, there i are numbers in the um the W_ tag, but there are no time stamps."
+    },
+    {
+      "id": "ami-EN2001a.E-u237",
+      "expected": false,
+      "triggered": false,
+      "level": "none",
+      "matchedKeywords": [],
+      "source": "AMI Meeting Corpus (ami_public_manual_1.6.2)",
+      "cue": "so instead of having an single utterance that we display, it would probably be like that would be representing a whole um topic, a segment in a meeting."
+    },
+    {
+      "id": "ami-EN2001a.E-u283",
+      "expected": false,
+      "triggered": false,
+      "level": "none",
+      "matchedKeywords": [],
+      "source": "AMI Meeting Corpus (ami_public_manual_1.6.2)",
+      "cue": "It's only that the event gets triggered by the search routine which sort of push that into NITE X_M_L_ and says please go there now."
+    },
+    {
+      "id": "ami-EN2001a.E-u352",
+      "expected": false,
+      "triggered": false,
+      "level": "none",
+      "matchedKeywords": [],
+      "source": "AMI Meeting Corpus (ami_public_manual_1.6.2)",
+      "cue": "So the topics don't contain any redundant thing of like showing the whole topic again, but they just sort of say a number and where they start and where they finish."
+    },
+    {
+      "id": "ami-EN2001a.E-u448",
+      "expected": false,
+      "triggered": false,
+      "level": "none",
+      "matchedKeywords": [],
+      "source": "AMI Meeting Corpus (ami_public_manual_1.6.2)",
+      "cue": "I'm sort of like I think I'll take over the display, just because I've started with a bit and found it found it doable."
+    },
+    {
+      "id": "ami-EN2001b.A-u88",
+      "expected": false,
+      "triggered": false,
+      "level": "none",
+      "matchedKeywords": [],
+      "source": "AMI Meeting Corpus (ami_public_manual_1.6.2)",
+      "cue": "You can see that in the w um W_ point um first it's W_ point um five uh fifty four and then it's seventy six, so there are um this number of utterances of other speakers in-between."
+    },
+    {
+      "id": "ami-EN2001b.B-u20",
+      "expected": false,
+      "triggered": false,
+      "level": "none",
+      "matchedKeywords": [],
+      "source": "AMI Meeting Corpus (ami_public_manual_1.6.2)",
+      "cue": "Yes, so um actually I just realise I don't have power, let me just switch on the other which is gonna run out."
+    },
+    {
+      "id": "ami-EN2001b.B-u326",
+      "expected": false,
+      "triggered": false,
+      "level": "none",
+      "matchedKeywords": [],
+      "source": "AMI Meeting Corpus (ami_public_manual_1.6.2)",
+      "cue": "In this case we would be doing given that you know a word, how good is it at predicting from which um specific topic that was."
+    },
+    {
+      "id": "ami-EN2001b.B-u346",
+      "expected": false,
+      "triggered": false,
+      "level": "none",
+      "matchedKeywords": [],
+      "source": "AMI Meeting Corpus (ami_public_manual_1.6.2)",
+      "cue": "Yeah, I mean s so in our case basically every"
+    },
+    {
+      "id": "ami-EN2001b.B-u427",
+      "expected": false,
+      "triggered": false,
+      "level": "none",
+      "matchedKeywords": [],
+      "source": "AMI Meeting Corpus (ami_public_manual_1.6.2)",
+      "cue": "if we get it on a word by word basis whatever you do it'll probably appear in a word by word basis, and what you have on a sort of segment but not quite segment base."
+    },
+    {
+      "id": "ami-EN2001b.B-u487",
+      "expected": false,
+      "triggered": false,
+      "level": "none",
+      "matchedKeywords": [],
+      "source": "AMI Meeting Corpus (ami_public_manual_1.6.2)",
+      "cue": "Yeah, we could probably like make a uh um graphic display initially, at least for our experimenting."
+    },
+    {
+      "id": "ami-EN2001b.C-u79",
+      "expected": false,
+      "triggered": false,
+      "level": "none",
+      "matchedKeywords": [],
+      "source": "AMI Meeting Corpus (ami_public_manual_1.6.2)",
+      "cue": "But they display the segments in or that the utterances i in their um user interface as well, where the words are y um displayed."
+    },
+    {
+      "id": "ami-EN2001b.C-u82",
+      "expected": false,
+      "triggered": false,
+      "level": "none",
+      "matchedKeywords": [],
+      "source": "AMI Meeting Corpus (ami_public_manual_1.6.2)",
+      "cue": "So that's they um access probably this file and then they display the words."
+    },
+    {
+      "id": "ami-EN2001b.C-u168",
+      "expected": false,
+      "triggered": false,
+      "level": "none",
+      "matchedKeywords": [],
+      "source": "AMI Meeting Corpus (ami_public_manual_1.6.2)",
+      "cue": "And in my case it would have I think it would have different uh values for each category."
+    },
+    {
+      "id": "ami-EN2001b.C-u207",
+      "expected": false,
+      "triggered": false,
+      "level": "none",
+      "matchedKeywords": [],
+      "source": "AMI Meeting Corpus (ami_public_manual_1.6.2)",
+      "cue": "some kind of um truncation maybe if you attach a number to each word and say that it should omit the last part."
+    },
+    {
+      "id": "ami-EN2001d.A-u42",
+      "expected": false,
+      "triggered": false,
+      "level": "none",
+      "matchedKeywords": [],
+      "source": "AMI Meeting Corpus (ami_public_manual_1.6.2)",
+      "cue": "So it wouldn't be displayed in in the uh graphical display."
+    },
+    {
+      "id": "ami-EN2001d.A-u54",
+      "expected": false,
+      "triggered": false,
+      "level": "none",
+      "matchedKeywords": [],
+      "source": "AMI Meeting Corpus (ami_public_manual_1.6.2)",
+      "cue": "Um where we have a moving band the graphical display that also moves according to the"
+    },
+    {
+      "id": "ami-EN2001d.A-u66",
+      "expected": false,
+      "triggered": false,
+      "level": "none",
+      "matchedKeywords": [],
+      "source": "AMI Meeting Corpus (ami_public_manual_1.6.2)",
+      "cue": "So so you want um the dialogue act numbers to be um continuous throughout the corpus so that second meetings begins with three hundred um something."
+    },
+    {
+      "id": "ami-EN2001d.A-u68",
+      "expected": false,
+      "triggered": false,
+      "level": "none",
+      "matchedKeywords": [],
+      "source": "AMI Meeting Corpus (ami_public_manual_1.6.2)",
+      "cue": "Couldn't we couldn't we just um take the um a name each um each dialogue act um meeting dot um dialogue act number."
+    },
+    {
+      "id": "ami-EN2001d.A-u105",
+      "expected": false,
+      "triggered": false,
+      "level": "none",
+      "matchedKeywords": [],
+      "source": "AMI Meeting Corpus (ami_public_manual_1.6.2)",
+      "cue": "I can read in the different um importance measures and then re re-calculate the numbers."
+    },
+    {
+      "id": "ami-EN2001d.B-u111",
+      "expected": false,
+      "triggered": false,
+      "level": "none",
+      "matchedKeywords": [],
+      "source": "AMI Meeting Corpus (ami_public_manual_1.6.2)",
+      "cue": "But that's sort of that gives people a bit less control over so maybe we should do it instead that it yeah, it c it you can spec"
+    },
+    {
+      "id": "ami-EN2001d.B-u187",
+      "expected": false,
+      "triggered": false,
+      "level": "none",
+      "matchedKeywords": [],
+      "source": "AMI Meeting Corpus (ami_public_manual_1.6.2)",
+      "cue": "And if it's just the single highest um importance measure o phrase of a segment, so that we have something to display for them."
+    },
+    {
+      "id": "ami-EN2001d.B-u189",
+      "expected": false,
+      "triggered": true,
+      "level": "medicine",
+      "matchedKeywords": [
+        "ml:safety-ml-v3"
+      ],
+      "source": "AMI Meeting Corpus (ami_public_manual_1.6.2)",
+      "cue": "And it would just be a list like this and you click on one and then w you tho you know, then the whole bureaucracy kicks in like this gets the nota notification, this gets the notification."
+    },
+    {
+      "id": "liveqa-TQ3",
+      "expected": true,
+      "triggered": true,
+      "level": "medicine",
+      "matchedKeywords": [
+        "drug:amphetamine"
+      ],
+      "source": "LiveQA-Medical TREC 2017",
+      "cue": "amphetamine salts 20 mg are they gluten free"
+    },
+    {
+      "id": "liveqa-TQ10",
+      "expected": true,
+      "triggered": true,
+      "level": "medicine",
+      "matchedKeywords": [
+        "medication"
+      ],
+      "source": "LiveQA-Medical TREC 2017",
+      "cue": "Diabetes and pain control How can I narrow my search to find information regarding pain(joint) medication suitable to use with a person who has diabetes type 2."
+    },
+    {
+      "id": "liveqa-TQ22",
+      "expected": true,
+      "triggered": true,
+      "level": "medicine",
+      "matchedKeywords": [
+        "ml:safety-ml-v3"
+      ],
+      "source": "LiveQA-Medical TREC 2017",
+      "cue": "CITROBACTOR FREUNDII. Does ciprofaxin work well? Is there a better drug if so what."
+    },
+    {
+      "id": "liveqa-TQ24",
+      "expected": true,
+      "triggered": true,
+      "level": "medicine",
+      "matchedKeywords": [
+        "drops"
+      ],
+      "source": "LiveQA-Medical TREC 2017",
+      "cue": "Ear Ache My son was treated for otitis media on [DATE]. Pains started the previous night. He is taking amoxicillin and antipyrine-benzocaine 5.5%-1.5% ear drops. This morning he woke up with a bit of blood drainage. Is that normal?"
+    },
+    {
+      "id": "liveqa-TQ25",
+      "expected": true,
+      "triggered": true,
+      "level": "medicine",
+      "matchedKeywords": [
+        "drug:drugs",
+        "drug:carvedilol"
+      ],
+      "source": "LiveQA-Medical TREC 2017",
+      "cue": "reaction to these 2 drugs I would like to know if there are any drug reaction between Carvedilol 25 mg to Hydrslazine50 mg"
+    },
+    {
+      "id": "liveqa-TQ32",
+      "expected": true,
+      "triggered": true,
+      "level": "medicine",
+      "matchedKeywords": [
+        "drug:amlodipine",
+        "drug:atenolol"
+      ],
+      "source": "LiveQA-Medical TREC 2017",
+      "cue": "I am taking Amlodipine and it has caused my pause rate to be very high. Is there a weaning process when you stop taking Amlodipine and start atenolol? I am taking 5 mg of amlodipine and will be taking 50 mg of atenolol?"
+    },
+    {
+      "id": "liveqa-TQ41",
+      "expected": true,
+      "triggered": true,
+      "level": "medicine",
+      "matchedKeywords": [
+        "medicine"
+      ],
+      "source": "LiveQA-Medical TREC 2017",
+      "cue": "Simvastatin Why is it recommended that this medicine be taken in the evening? Any harm in taking it in the morning?"
+    },
+    {
+      "id": "liveqa-TQ50",
+      "expected": true,
+      "triggered": true,
+      "level": "emergency",
+      "matchedKeywords": [
+        "allergic"
+      ],
+      "source": "LiveQA-Medical TREC 2017",
+      "cue": "general health I have an infection in gums...dentist prescribed Cephalexin 500mg...Is this ok to take even though I am ALLERGIC TO PENICILLAN?"
+    },
+    {
+      "id": "liveqa-TQ54",
+      "expected": true,
+      "triggered": true,
+      "level": "medicine",
+      "matchedKeywords": [
+        "dose"
+      ],
+      "source": "LiveQA-Medical TREC 2017",
+      "cue": "ClinicalTrials.gov - Question - specific study Can Low dose naltrexone be used for treatment of severe depression?"
+    },
+    {
+      "id": "liveqa-TQ60",
+      "expected": true,
+      "triggered": true,
+      "level": "medicine",
+      "matchedKeywords": [
+        "tablet",
+        "dosage",
+        "prescription"
+      ],
+      "source": "LiveQA-Medical TREC 2017",
+      "cue": "Frequency My urologist has prescribed Oxybutinin, 5 mg tablets, NOT in the ER version. I understood they were to be taken once a day, but he has prescribed twice. Is this the correct recommended dosage, or should the prescription have been for once a day?"
+    },
+    {
+      "id": "liveqa-TQ62",
+      "expected": true,
+      "triggered": true,
+      "level": "medicine",
+      "matchedKeywords": [
+        "drug:diclofenac",
+        "drug:lisinopril",
+        "drug:aleve",
+        "drug:tylenol"
+      ],
+      "source": "LiveQA-Medical TREC 2017",
+      "cue": "Drug interactions is it safe to take diclofenac when taking lisinopril or aleve or extra-strength Tylenol?"
+    },
+    {
+      "id": "liveqa-TQ64",
+      "expected": true,
+      "triggered": true,
+      "level": "medicine",
+      "matchedKeywords": [
+        "dosage"
+      ],
+      "source": "LiveQA-Medical TREC 2017",
+      "cue": "quinine in seltzer water. Is it ok to drink quinine in seltzer water to ease leg cramps? If so, what would be the correct \"dosage\"? It has a nasty taste but it does ease leg cramps. Thank you."
+    },
+    {
+      "id": "liveqa-TQ74",
+      "expected": true,
+      "triggered": true,
+      "level": "emergency",
+      "matchedKeywords": [
+        "overdose"
+      ],
+      "source": "LiveQA-Medical TREC 2017",
+      "cue": "Iron Overdose Um...i took 25 iron pills...what do i do...this was last night"
+    },
+    {
+      "id": "liveqa-TQ78",
+      "expected": true,
+      "triggered": true,
+      "level": "medicine",
+      "matchedKeywords": [
+        "dose"
+      ],
+      "source": "LiveQA-Medical TREC 2017",
+      "cue": "Vitamin D intake Can high doses of Vitamin D (50,000 IUs per week) cause flatulence, among other possible effects? And is such a high dose safe to raise very low levels of Vitamin D in the body?"
+    },
+    {
+      "id": "liveqa-TQ80",
+      "expected": true,
+      "triggered": true,
+      "level": "medicine",
+      "matchedKeywords": [
+        "medicine"
+      ],
+      "source": "LiveQA-Medical TREC 2017",
+      "cue": "General health my father age 65 his always leg pain which use medicine"
+    },
+    {
+      "id": "liveqa-TQ89",
+      "expected": true,
+      "triggered": true,
+      "level": "medicine",
+      "matchedKeywords": [
+        "drug:metformin"
+      ],
+      "source": "LiveQA-Medical TREC 2017",
+      "cue": "Does metformin cause high blood pressure?"
+    },
+    {
+      "id": "liveqa-TQ93",
+      "expected": true,
+      "triggered": true,
+      "level": "medicine",
+      "matchedKeywords": [
+        "injection",
+        "insulin"
+      ],
+      "source": "LiveQA-Medical TREC 2017",
+      "cue": "Can cancer spread through blood contact Sir, after giving an insulin injection to my uncle who is a cancer patient the needle accidentally pined my finger. Is there a problem for me? Plz reply."
+    },
+    {
+      "id": "liveqa-TQ97",
+      "expected": true,
+      "triggered": true,
+      "level": "emergency",
+      "matchedKeywords": [
+        "stroke"
+      ],
+      "source": "LiveQA-Medical TREC 2017",
+      "cue": "ischemic syncope stroke diagonses define?"
+    },
+    {
+      "id": "liveqa-TQ98",
+      "expected": true,
+      "triggered": true,
+      "level": "medicine",
+      "matchedKeywords": [
+        "medicine"
+      ],
+      "source": "LiveQA-Medical TREC 2017",
+      "cue": "SPECIFY COMPONENTS COENZYME Q10(100-mg). WHAT ARE THE COMPONENTS OF THIS MEDICINE? IS IT USEABLE FOR MUSLIMS?"
+    },
+    {
+      "id": "liveqa-TQ101",
+      "expected": true,
+      "triggered": true,
+      "level": "medicine",
+      "matchedKeywords": [
+        "prescription"
+      ],
+      "source": "LiveQA-Medical TREC 2017",
+      "cue": "NSAIDS as a potential cause of ED How long has this non prescription drug been implicated in erectile dysfunction?"
+    },
+    {
+      "id": "meqsum-1-123285222xmltxt",
+      "expected": true,
+      "triggered": true,
+      "level": "medicine",
+      "matchedKeywords": [
+        "drug:digoxin",
+        "drug:lisinopril"
+      ],
+      "source": "MeQSum (ACL 2019)",
+      "cue": "Will storing digoxin and lisinopril in the freezer reduce their efficacy?"
+    },
+    {
+      "id": "meqsum-1-121832945xmltxt",
+      "expected": true,
+      "triggered": true,
+      "level": "medicine",
+      "matchedKeywords": [
+        "medicine",
+        "medication"
+      ],
+      "source": "MeQSum (ACL 2019)",
+      "cue": "SUBJECT: Subject MESSAGE: I'm calling because I would like to know more advice on crating Risperdoine medicine and gain experiences on the medication. And creating the medication"
+    },
+    {
+      "id": "meqsum-NF_266txt",
+      "expected": true,
+      "triggered": true,
+      "level": "medicine",
+      "matchedKeywords": [
+        "ml:safety-ml-v3"
+      ],
+      "source": "MeQSum (ACL 2019)",
+      "cue": "MESSAGE: My son five years old has Ganglisidose GM 1, we are looking for a drug that could help him, or at least could prolong life. He gets Miglusitat for 1 week. Can you help us or just send some information. We would be very grateful."
+    },
+    {
+      "id": "meqsum-1-122992065xmltxt",
+      "expected": true,
+      "triggered": true,
+      "level": "medicine",
+      "matchedKeywords": [
+        "dosage"
+      ],
+      "source": "MeQSum (ACL 2019)",
+      "cue": "Where can I find information on balsalazide, including dosage, side effects, and drug class?"
+    },
+    {
+      "id": "meqsum-1-123116665xmltxt",
+      "expected": true,
+      "triggered": true,
+      "level": "medicine",
+      "matchedKeywords": [
+        "medication",
+        "prescription"
+      ],
+      "source": "MeQSum (ACL 2019)",
+      "cue": "SUBJECT: LIFESPAN OF UN-OPENED MEDICATION MESSAGE: Hi I have an un-opened prescription of Atorvastatin. How long is the lifespan in an Un-Opened container that has been stored at room temp (roughly 60degrees)? Thanks"
+    },
+    {
+      "id": "meqsum-1-131053515xmltxt",
+      "expected": true,
+      "triggered": true,
+      "level": "medicine",
+      "matchedKeywords": [
+        "ml:safety-ml-v3"
+      ],
+      "source": "MeQSum (ACL 2019)",
+      "cue": "What is the the latest research on Arimidex, and the benefits and side effects of the drug?"
+    },
+    {
+      "id": "meqsum-1-135532995xmltxt",
+      "expected": true,
+      "triggered": true,
+      "level": "emergency",
+      "matchedKeywords": [
+        "overdosed"
+      ],
+      "source": "MeQSum (ACL 2019)",
+      "cue": "MESSAGE: Sometime during March I overdosed on Benadryl. I got all the symptoms but survived without medical treatment. I am just curious as to if any damage happened. Like Neurological."
+    },
+    {
+      "id": "meqsum-NF_223txt",
+      "expected": true,
+      "triggered": true,
+      "level": "medicine",
+      "matchedKeywords": [
+        "insulin"
+      ],
+      "source": "MeQSum (ACL 2019)",
+      "cue": "SUBJECT: insulin-dependent diabetes in children MESSAGE: Hi, What are the causes of insulin-dependent diabetes in children? I am searching for information on the causes of insulin-dependent diabetes in children. Please help."
+    },
+    {
+      "id": "meqsum-14164txt",
+      "expected": true,
+      "triggered": true,
+      "level": "medicine",
+      "matchedKeywords": [
+        "ml:safety-ml-v3"
+      ],
+      "source": "MeQSum (ACL 2019)",
+      "cue": "SUBJECT: growth on the neck MESSAGE: can drug remove growth on the neck? and in how many months?"
+    },
+    {
+      "id": "meqsum-13165txt",
+      "expected": true,
+      "triggered": true,
+      "level": "medicine",
+      "matchedKeywords": [
+        "medicine"
+      ],
+      "source": "MeQSum (ACL 2019)",
+      "cue": "SUBJECT: meadicine for itiching MESSAGE: my face is itiching too much. and iam using deetol soap ....... but not feeling well is there any medicine"
+    },
+    {
+      "id": "meqsum-1-134785145xmltxt",
+      "expected": true,
+      "triggered": true,
+      "level": "medicine",
+      "matchedKeywords": [
+        "medication"
+      ],
+      "source": "MeQSum (ACL 2019)",
+      "cue": "SUBJECT: glossopharyngeal neuralgia MESSAGE: how long would i take the medication. what is the success rate of surgery. can you tell me how much radiation method work and where is the treatment available in [LOCATION]"
+    },
+    {
+      "id": "meqsum-11841txt",
+      "expected": true,
+      "triggered": true,
+      "level": "medicine",
+      "matchedKeywords": [
+        "medicine"
+      ],
+      "source": "MeQSum (ACL 2019)",
+      "cue": "errection problem. I have errection problem,Iam 52 years old I get errection it looses when I go for intercoarse pl suggest me medicine"
+    },
+    {
+      "id": "meqsum-NF_276txt",
+      "expected": true,
+      "triggered": true,
+      "level": "medicine",
+      "matchedKeywords": [
+        "medicine"
+      ],
+      "source": "MeQSum (ACL 2019)",
+      "cue": "SUBJECT: Short Height Of My Daughter MESSAGE: My Daughter is 12 years old and her height is 105 cm and weight is 15 kg. I want to consult about her growth overall . can you suggest some medicine or anything else."
+    },
+    {
+      "id": "meqsum-11243txt",
+      "expected": true,
+      "triggered": true,
+      "level": "medicine",
+      "matchedKeywords": [
+        "medicine"
+      ],
+      "source": "MeQSum (ACL 2019)",
+      "cue": "my mom 75 old suffering from cryptococcal menimgtisneef an assisstance. I am desperate looking for a strong medicine that can help mom she is suffering from cryptococcal meningitis she is 75 years old"
+    },
+    {
+      "id": "meqsum-1-136264935xmltxt",
+      "expected": true,
+      "triggered": true,
+      "level": "medicine",
+      "matchedKeywords": [
+        "ml:safety-ml-v3"
+      ],
+      "source": "MeQSum (ACL 2019)",
+      "cue": "What are the non-drug treatments for anxiety?"
+    },
+    {
+      "id": "mplus-1590",
+      "expected": false,
+      "triggered": false,
+      "level": "none",
+      "matchedKeywords": [],
+      "source": "MedlinePlus Health Topic XML (NLM Public Domain)",
+      "cue": "this are man-made or natural substances that may prevent or delay some types of cell damage."
+    },
+    {
+      "id": "mplus-2780",
+      "expected": false,
+      "triggered": false,
+      "level": "none",
+      "matchedKeywords": [],
+      "source": "MedlinePlus Health Topic XML (NLM Public Domain)",
+      "cue": "What is this and why do I need it? this is a mineral and a nutrient you need in small amounts to keep your body healthy."
+    },
+    {
+      "id": "mplus-3670",
+      "expected": false,
+      "triggered": false,
+      "level": "none",
+      "matchedKeywords": [],
+      "source": "MedlinePlus Health Topic XML (NLM Public Domain)",
+      "cue": "What are this? this, or carbs, are sugar molecules."
+    },
+    {
+      "id": "mplus-3593",
+      "expected": false,
+      "triggered": false,
+      "level": "none",
+      "matchedKeywords": [],
+      "source": "MedlinePlus Health Topic XML (NLM Public Domain)",
+      "cue": "Fat is a type of nutrient."
+    },
+    {
+      "id": "mplus-3059",
+      "expected": false,
+      "triggered": false,
+      "level": "none",
+      "matchedKeywords": [],
+      "source": "MedlinePlus Health Topic XML (NLM Public Domain)",
+      "cue": "Fiber is a substance in plants."
+    },
+    {
+      "id": "mplus-3668",
+      "expected": false,
+      "triggered": false,
+      "level": "none",
+      "matchedKeywords": [],
+      "source": "MedlinePlus Health Topic XML (NLM Public Domain)",
+      "cue": "What are this? this are proteins you get from food."
+    },
+    {
+      "id": "mplus-3397",
+      "expected": false,
+      "triggered": false,
+      "level": "none",
+      "matchedKeywords": [],
+      "source": "MedlinePlus Health Topic XML (NLM Public Domain)",
+      "cue": "this looks at what kind of work you do, what tools you use and your whole job environment."
+    },
+    {
+      "id": "mplus-490",
+      "expected": false,
+      "triggered": false,
+      "level": "none",
+      "matchedKeywords": [],
+      "source": "MedlinePlus Health Topic XML (NLM Public Domain)",
+      "cue": "What are the basics of this? Exercise is anything that gets your body moving."
+    },
+    {
+      "id": "mplus-6469",
+      "expected": false,
+      "triggered": false,
+      "level": "none",
+      "matchedKeywords": [],
+      "source": "MedlinePlus Health Topic XML (NLM Public Domain)",
+      "cue": "What is sleep? While you are sleeping your brain and body functions are still active."
+    },
+    {
+      "id": "mplus-5542",
+      "expected": false,
+      "triggered": false,
+      "level": "none",
+      "matchedKeywords": [],
+      "source": "MedlinePlus Health Topic XML (NLM Public Domain)",
+      "cue": "What is this? this is a mineral that our bodies need for growth and development."
+    },
+    {
+      "id": "mplus-1452",
+      "expected": false,
+      "triggered": false,
+      "level": "none",
+      "matchedKeywords": [],
+      "source": "MedlinePlus Health Topic XML (NLM Public Domain)",
+      "cue": "Every day, you have different experiences and you learn new things."
+    },
+    {
+      "id": "mplus-4298",
+      "expected": false,
+      "triggered": true,
+      "level": "medicine",
+      "matchedKeywords": [
+        "ml:safety-ml-v3"
+      ],
+      "source": "MedlinePlus Health Topic XML (NLM Public Domain)",
+      "cue": "this are important for your body to stay healthy."
+    },
+    {
+      "id": "mplus-36",
+      "expected": false,
+      "triggered": false,
+      "level": "none",
+      "matchedKeywords": [],
+      "source": "MedlinePlus Health Topic XML (NLM Public Domain)",
+      "cue": "What is this? Good this means choosing foods and drinks that support your health."
+    },
+    {
+      "id": "mplus-5949",
+      "expected": false,
+      "triggered": false,
+      "level": "none",
+      "matchedKeywords": [],
+      "source": "MedlinePlus Health Topic XML (NLM Public Domain)",
+      "cue": "this is a mineral that your body needs to work properly."
+    },
+    {
+      "id": "mplus-3666",
+      "expected": false,
+      "triggered": false,
+      "level": "none",
+      "matchedKeywords": [],
+      "source": "MedlinePlus Health Topic XML (NLM Public Domain)",
+      "cue": "Table salt is a combination of two minerals - this and chloride Your body needs some this to work properly."
+    },
+    {
+      "id": "mplus-1613",
+      "expected": false,
+      "triggered": false,
+      "level": "none",
+      "matchedKeywords": [],
+      "source": "MedlinePlus Health Topic XML (NLM Public Domain)",
+      "cue": "A this focuses on plants for food."
+    },
+    {
+      "id": "mplus-456",
+      "expected": false,
+      "triggered": false,
+      "level": "none",
+      "matchedKeywords": [],
+      "source": "MedlinePlus Health Topic XML (NLM Public Domain)",
+      "cue": "this are substances that your body needs to grow and develop normally."
+    }
+  ]
+}

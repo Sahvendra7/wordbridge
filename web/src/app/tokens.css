@@ -1,0 +1,295 @@
+/*
+ * Colours, type and spacing for every theme. Contrast ratios are against the surface each colour is used on.
+ * Light (default), dark, warm sepia (low glare) and high contrast.
+ */
+:root,
+html[data-theme="alabaster"] {
+  --bg: #F1F3F8;         /* cool paper, tinted from the indigo */
+  --surface: #FFFFFF;
+  --surface-2: #E3E7F0;
+  --fg: #1E2430;         /* 14.03:1 AAA / APCA Lc 95.4 */
+  --muted: #4A5263;      /* 7.08:1 AAA / APCA Lc 80.2 */
+  --line: rgb(30 36 48 / 0.16);
+  --line-control: rgb(30 36 48 / 0.54); /* >= 3:1 WCAG 2.2 SC 1.4.11 */
+  --line-strong: rgb(30 36 48 / 0.64);
+
+  --accent: #2B3A67;       /* 9.95:1 AAA / APCA Lc 88.3 */
+  --accent-hover: #1E2A4D;
+  --accent-fg: #FFFFFF;
+  --accent-soft: color-mix(in oklch, #2B3A67 10%, #FFFFFF);
+  --accent-ring: rgb(43 58 103 / 0.24);
+
+  --panel: #2B3A67;        /* the describe box: the one bold surface */
+  --panel-fg: #FFFFFF;
+  --find: #E8A631;
+  --find-fg: #1E2430;
+
+  --hybrid-fg: #145C63;    /* 6.69:1 AA / APCA Lc 77.0 — distinct teal for Cloud Hybrid */
+  --hybrid-bg: color-mix(in oklch, #145C63 10%, #FFFFFF);
+
+  /* One colour per tool, always beside its name. Amber stays reserved for "the word". */
+  --blue: #2459A8; --green: #1F6F4A; --plum: #87376F; --teal: #14646C; --violet: #5B49A8;
+  --tint: 13%;
+
+  --chosen: #E8A631;
+  --chosen-border: #A15C07; /* 4.68:1 AA / APCA Lc 68.2 */
+  --chosen-bg: #FCEFD2;
+  --chosen-fg: #5C3300;
+
+  --ok-bg: #E4F3EC;
+  --ok-fg: #1B6B4F;        /* 5.81:1 AA / APCA Lc 74.6 */
+  --ok-dot: #1B6B4F;
+  --warn-bg: #FDF2DC;
+  --warn-fg: #9A5B00;      /* 4.90:1 AA / APCA Lc 69.6 */
+  --warn-border: #A15C07;
+  --warn-dot: #A15C07;
+  --danger-bg: #FCEAEA;
+  --danger-fg: #A62B2B;    /* 6.31:1 AA / APCA Lc 75.9 */
+  --danger-line: #A62B2B;
+  --anchor-red: #DC2626;
+
+  /* GOV.UK-style dual-tone focus ring: clears >= 3:1 against every theme surface */
+  --focus-outer: #FFDD00;
+  --focus-inner: #1E2430;
+
+  --font: "Atkinson Hyperlegible Next Variable", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-system: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  /* Fluid clamp(rem + vw) type scale: always pairs rem + vw so 200% browser zoom scales cleanly */
+  --t-xs: clamp(0.875rem, 0.85rem + 0.12vw, 0.95rem);
+  --t-sm: clamp(0.975rem, 0.95rem + 0.15vw, 1.05rem);
+  --t-body: clamp(1.0625rem, 1.0rem + 0.28vw, 1.2rem);
+  --t-lg: clamp(1.25rem, 1.15rem + 0.45vw, 1.45rem);
+  --t-xl: clamp(1.45rem, 1.25rem + 0.75vw, 1.75rem);
+  --t-h1: clamp(1.85rem, 1.45rem + 1.6vw, 2.5rem);
+
+  --s1: 4px;
+  --s2: 8px;
+  --s3: 12px;
+  --s4: 16px;
+  --s5: 24px;
+  --s6: 32px;
+  --s7: 48px;
+
+  --r-pill: 999px;
+  --r-control: 14px;
+  --r-card: 18px;
+  --r-lg: 22px;
+
+  --shadow-xs: none;
+  --shadow-sm: none;
+  --shadow-md: 0 10px 26px -10px rgb(30 36 48 / 0.10), 0 2px 6px rgb(30 36 48 / 0.04);
+  --shadow-accent: none;
+  --shadow-bar: 0 -8px 24px rgb(30 36 48 / 0.08);
+
+  /* Calm, non-vestibular motion budget (Material 3 / Linear utility curve, zero spring bounce) */
+  --dur: 175ms;
+  --ease: cubic-bezier(0.2, 0, 0, 1);
+  --measure: 44rem;
+  color-scheme: light;
+}
+
+/* Tinted Obsidian Dark Mode — avoids pure #000000 / #FFFFFF halation and clears WCAG 2.2 AAA + APCA |Lc| >= 60 */
+@media (prefers-color-scheme: dark) {
+  html:not([data-theme="alabaster"]):not([data-theme="sepia"]):not([data-theme="high-contrast"]) {
+    --bg: #151821;         /* oklch(21.0% 0.018 270.4) */
+    --surface: #1E2330;    /* oklch(25.7% 0.026 268.2) */
+    --surface-2: #272D3D;
+    --fg: #E4E1D9;         /* 13.57:1 AAA / APCA Lc -87.4 */
+    --muted: #BDBAB0;      /* 9.13:1 AAA / APCA Lc -64.0 */
+    --line: rgb(228 225 217 / 0.16);
+    --line-control: rgb(228 225 217 / 0.44);
+    --line-strong: rgb(228 225 217 / 0.50);
+
+    --accent: #9DB4EE;       /* 8.61:1 AAA / APCA Lc -61.0 */
+    --accent-hover: #B8C9F5;
+    --accent-fg: #151821;
+    --accent-soft: color-mix(in oklch, #9DB4EE 14%, #1E2330);
+    --accent-ring: rgb(157 180 238 / 0.34);
+
+    --panel: #2A3864;
+  --hybrid-fg: #70B8C2;
+    --hybrid-bg: color-mix(in oklch, #70B8C2 14%, #1E2330);
+
+    --blue: #8DB8F5; --green: #7FD1A6; --plum: #EBA3D3; --teal: #7CCBD4; --violet: #BDAEF7;
+    --tint: 20%;
+    --chosen: #E8B35C;
+    --chosen-border: #E8B35C; /* 9.32:1 AAA / APCA Lc -65.2 */
+    --chosen-bg: rgb(232 179 92 / 0.16);
+    --chosen-fg: #F7D799;
+
+    --ok-bg: rgb(112 206 167 / 0.14);
+    --ok-fg: #70CEA7;        /* 9.35:1 AAA / APCA Lc -65.5 */
+    --ok-dot: #70CEA7;
+    --warn-bg: rgb(236 192 102 / 0.15);
+    --warn-fg: #ECC066;      /* 10.38:1 AAA / APCA Lc -71.1 */
+    --warn-border: #E8B35C;
+    --warn-dot: #ECC066;
+    --danger-bg: rgb(245 152 152 / 0.15);
+    --danger-fg: #F59898;    /* 8.30:1 AAA / APCA Lc -59.4 */
+    --danger-line: #F59898;
+    --anchor-red: #F87171;
+
+    --focus-outer: #FFDD00;
+    --focus-inner: #151821;
+
+    --shadow-xs: none;
+    --shadow-sm: none;
+    --shadow-md: 0 12px 28px -8px rgb(0 0 0 / 0.56);
+    --shadow-accent: none;
+    --shadow-bar: 0 -10px 28px rgb(0 0 0 / 0.52);
+    color-scheme: dark;
+  }
+}
+
+html[data-theme="obsidian"] {
+  --bg: #151821;
+  --surface: #1E2330;
+  --surface-2: #272D3D;
+  --fg: #E4E1D9;
+  --muted: #BDBAB0;
+  --line: rgb(228 225 217 / 0.16);
+  --line-control: rgb(228 225 217 / 0.44);
+  --line-strong: rgb(228 225 217 / 0.50);
+
+  --accent: #9DB4EE;
+  --accent-hover: #B8C9F5;
+  --accent-fg: #151821;
+  --accent-soft: color-mix(in oklch, #9DB4EE 14%, #1E2330);
+  --accent-ring: rgb(157 180 238 / 0.34);
+
+  --panel: #2A3864;
+  --hybrid-fg: #70B8C2;
+  --hybrid-bg: color-mix(in oklch, #70B8C2 14%, #1E2330);
+
+  --blue: #8DB8F5; --green: #7FD1A6; --plum: #EBA3D3; --teal: #7CCBD4; --violet: #BDAEF7;
+  --tint: 20%;
+  --chosen: #E8B35C;
+  --chosen-border: #E8B35C;
+  --chosen-bg: rgb(232 179 92 / 0.16);
+  --chosen-fg: #F7D799;
+
+  --ok-bg: rgb(112 206 167 / 0.14);
+  --ok-fg: #70CEA7;
+  --ok-dot: #70CEA7;
+  --warn-bg: rgb(236 192 102 / 0.15);
+  --warn-fg: #ECC066;
+  --warn-border: #E8B35C;
+  --warn-dot: #ECC066;
+  --danger-bg: rgb(245 152 152 / 0.15);
+  --danger-fg: #F59898;
+  --danger-line: #F59898;
+  --anchor-red: #F87171;
+
+  --focus-outer: #FFDD00;
+  --focus-inner: #151821;
+
+  --shadow-xs: none;
+  --shadow-sm: none;
+  --shadow-md: 0 12px 28px -8px rgb(0 0 0 / 0.56);
+  --shadow-accent: none;
+  --shadow-bar: 0 -10px 28px rgb(0 0 0 / 0.52);
+  color-scheme: dark;
+}
+
+/* Photophobia Warm Sepia Theme — reduced luminance positive polarity for light-sensitive post-stroke/TBI users */
+html[data-theme="sepia"] {
+  --bg: #ECE1CD;         /* oklch(91.3% 0.029 82.6) */
+  --surface: #F4ECDC;    /* oklch(94.5% 0.023 84.6) */
+  --surface-2: #E2D4BA;
+  --fg: #241D14;         /* 12.86:1 AAA / APCA Lc 86.5 */
+  --muted: #534737;      /* 6.98:1 AA+ / APCA Lc 73.7 */
+  --line: rgb(36 29 20 / 0.18);
+  --line-control: rgb(36 29 20 / 0.60);
+  --line-strong: rgb(36 29 20 / 0.68);
+
+  --accent: #254C6E;       /* 6.94:1 AA+ / APCA Lc 73.4 */
+  --accent-hover: #1B3954;
+  --accent-fg: #F4ECDC;
+  --accent-soft: color-mix(in oklch, #254C6E 12%, #F4ECDC);
+  --accent-ring: rgb(37 76 110 / 0.26);
+
+  --panel: #254C6E;
+  --hybrid-fg: #1B5E42;
+  --hybrid-bg: color-mix(in oklch, #1B5E42 12%, #F4ECDC);
+
+  --chosen: #D9922B;
+  --chosen-border: #8E4B10; /* 5.13:1 AA / APCA Lc 65.3 */
+  --chosen-bg: #F6E2BE;
+  --chosen-fg: #4D2705;
+
+  --ok-bg: #DFEDE4;
+  --ok-fg: #1B5E42;        /* 5.95:1 AA / APCA Lc 69.4 */
+  --ok-dot: #1B5E42;
+  --warn-bg: #F6E5C1;
+  --warn-fg: #7F4D00;      /* 5.47:1 AA / APCA Lc 67.2 */
+  --warn-border: #8E4B10;
+  --warn-dot: #8E4B10;
+  --danger-bg: #F5DDDD;
+  --danger-fg: #962828;    /* 6.16:1 AA / APCA Lc 69.5 */
+  --danger-line: #962828;
+  --anchor-red: #B91C1C;
+
+  --focus-outer: #FFDD00;
+  --focus-inner: #241D14;
+
+  --shadow-xs: none;
+  --shadow-sm: none;
+  --shadow-md: 0 10px 24px -10px rgb(36 29 20 / 0.14);
+  --shadow-accent: none;
+  --shadow-bar: 0 -8px 22px rgb(36 29 20 / 0.10);
+  color-scheme: light;
+}
+
+/* High-Contrast Accessibility Theme — strongest CVD separation + low-vision charcoal/yellow */
+html[data-theme="high-contrast"] {
+  --bg: #1A1A1A;         /* oklch(21.8% 0 0) — charcoal avoids pure #000000 halation */
+  --surface: #262626;
+  --surface-2: #333333;
+  --fg: #F5D742;         /* 12.17:1 AAA / APCA Lc -81.6 */
+  --muted: #E5E5E0;      /* 13.77:1 AAA / APCA Lc -89.5 */
+  --line: #E5E5E0;
+  --line-control: #F5D742;
+  --line-strong: #F5D742;
+
+  --accent: #8CC7FF;
+  --accent-hover: #B5DBFF;
+  --accent-fg: #1A1A1A;
+  --accent-soft: #1F2F42;
+  --accent-ring: rgb(140 199 255 / 0.45);
+
+  --panel: #262626;
+  --panel-fg: #F5D742;
+  --hybrid-fg: #8CC7FF;
+  --hybrid-bg: #1F2F42;
+
+  --blue: #8DB8F5; --green: #7FD1A6; --plum: #EBA3D3; --teal: #7CCBD4; --violet: #BDAEF7;
+  --tint: 0%;
+  --chosen: #FFBE42;
+  --chosen-border: #FFBE42; /* 10.52:1 AAA / APCA Lc -72.9 */
+  --chosen-bg: #3B2E0D;
+  --chosen-fg: #FFD970;
+
+  --ok-bg: #143629;
+  --ok-fg: #52D6A0;        /* 9.52:1 AAA / APCA Lc -67.4 */
+  --ok-dot: #52D6A0;
+  --warn-bg: #3B2E0D;
+  --warn-fg: #FFD24D;      /* 12.08:1 AAA / APCA Lc -81.1 */
+  --warn-border: #FFD24D;
+  --warn-dot: #FFD24D;
+  --danger-bg: #3D1616;
+  --danger-fg: #FFA3A3;    /* 7:1 or more on every ground, see contrast.test.ts */
+  --danger-line: #FF6B6B;
+  --anchor-red: #FF4D4D;
+
+  --focus-outer: #FFFFFF;
+  --focus-inner: #1A1A1A;
+
+  --shadow-xs: none;
+  --shadow-sm: none;
+  --shadow-md: none;
+  --shadow-accent: none;
+  --shadow-bar: none;
+  color-scheme: dark;
+}

@@ -9,7 +9,7 @@ import WordbridgeCore
     static let cloudModelName = "gemini-3.5-flash-lite"
 
     enum Route: String { case deviceOnly, hybrid, cloudOnly }
-    struct Answer { let candidates: [String]; let source: Source; let modelVersion: String; let ms: Int }
+    struct Answer { let text: String; let candidates: [String]; let source: Source; let modelVersion: String; let ms: Int }
     enum Failure: Error, Equatable { case busy, offline, appCheck, refused, other(String) }
 
     private(set) var online = true
@@ -49,7 +49,7 @@ import WordbridgeCore
             let version = r.rawResponse.modelVersion
             Self.trace(route, "modelVersion=\(version)", t0)
             if source(modelVersion: version) == .onDevice { deviceResponding = true } // a refused warm-up mustn't stick
-            return .success(Answer(candidates: parseCandidates(r.content), source: source(modelVersion: version),
+            return .success(Answer(text: r.content, candidates: parseCandidates(r.content), source: source(modelVersion: version),
                                    modelVersion: version, ms: Int(Date().timeIntervalSince(t0) * 1000)))
         } catch {
             let f = Self.classify(error, online: online)
@@ -59,7 +59,7 @@ import WordbridgeCore
                 try? await Task.sleep(for: .seconds(5))
                 if stillWanted(), let r = try? await ai.generativeModelSession(model: model(route)).respond(to: prompt) {
                     let version = r.rawResponse.modelVersion
-                    return .success(Answer(candidates: parseCandidates(r.content), source: source(modelVersion: version),
+                    return .success(Answer(text: r.content, candidates: parseCandidates(r.content), source: source(modelVersion: version),
                                            modelVersion: version, ms: Int(Date().timeIntervalSince(t0) * 1000)))
                 }
             }

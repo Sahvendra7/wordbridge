@@ -7,7 +7,7 @@ let package = Package(
     platforms: [.iOS("27.0"), .macOS("15.0")],
     products: [.library(name: "WordbridgeCore", targets: ["WordbridgeCore"])],
     targets: [
-        .target(name: "WordbridgeCore"),
+        .target(name: "WordbridgeCore", resources: [.process("Resources")]),
         .testTarget(name: "WordbridgeCoreTests", dependencies: ["WordbridgeCore"]),
     ],
     swiftLanguageModes: [.v5]

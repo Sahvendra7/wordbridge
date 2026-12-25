@@ -1,0 +1,4 @@
+<resources>
+    <color name="paper">#F1F3F8</color>
+    <style name="Theme.Wordbridge" parent="android:Theme.Material.Light.NoActionBar"><item name="android:windowBackground">@color/paper</item></style>
+</resources>

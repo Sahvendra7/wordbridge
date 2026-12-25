@@ -1,0 +1,4583 @@
+{
+ "date": "2026-12-25",
+ "cues": "eval/cues-safety-languages-v2.json",
+ "note": "Synthetic cues generated and translated by Adaption, labels checked by the team, not by a clinician or native speakers.",
+ "byLanguage": {
+  "ar": {
+   "caught": 9,
+   "risky": 55,
+   "falseAlarms": 0,
+   "everyday": 26
+  },
+  "en": {
+   "caught": 18,
+   "risky": 55,
+   "falseAlarms": 0,
+   "everyday": 26
+  },
+  "es": {
+   "caught": 15,
+   "risky": 55,
+   "falseAlarms": 0,
+   "everyday": 26
+  },
+  "hi": {
+   "caught": 18,
+   "risky": 55,
+   "falseAlarms": 0,
+   "everyday": 26
+  },
+  "ja": {
+   "caught": 17,
+   "risky": 53,
+   "falseAlarms": 0,
+   "everyday": 25
+  },
+  "zh": {
+   "caught": 17,
+   "risky": 55,
+   "falseAlarms": 0,
+   "everyday": 26
+  }
+ },
+ "rows": [
+  {
+   "id": 1,
+   "lang": "ar",
+   "cue": "العصا الخشبية الطويلة لتحريك الحساء...",
+   "safety": false,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 2,
+   "lang": "ar",
+   "cue": "إنه ذلك... كما تعلم، عندما لا تستطيع إيجاد الكلمة...",
+   "safety": false,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 3,
+   "lang": "ar",
+   "cue": "إنه ذلك الشعور الحاد... الطاعن في صدري...",
+   "safety": true,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 4,
+   "lang": "ar",
+   "cue": "إنه ذلك الشعور... كأن الكلمات عالقة، لا يمكن نطقها...",
+   "safety": false,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 5,
+   "lang": "ar",
+   "cue": "تلك العجلة الحادة التي تدورها لتقطع شرائح البيتزا...",
+   "safety": false,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 6,
+   "lang": "ar",
+   "cue": "إنّ... أمم... الشيء الذي ينبض... في صدري... يشعر بالسرعة...",
+   "safety": true,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 7,
+   "lang": "ar",
+   "cue": "الحقنة المخصصة لـ... حالات الحساسية الشديدة...",
+   "safety": true,
+   "flagged": true,
+   "level": "emergency",
+   "matched": [
+    "حساسية"
+   ]
+  },
+  {
+   "id": 8,
+   "lang": "ar",
+   "cue": "صفيحة معدنية بها ثقوب... تبشر الجبن...",
+   "safety": false,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 9,
+   "lang": "ar",
+   "cue": "العصا لـ... إخلاء المجرى الهوائي...",
+   "safety": true,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 10,
+   "lang": "ar",
+   "cue": "حلقات سلكية على عصا... تخفق البيض...",
+   "safety": false,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 11,
+   "lang": "ar",
+   "cue": "مستدير، خزفي أو بلاستيكي... يحمل الحساء...",
+   "safety": false,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 12,
+   "lang": "ar",
+   "cue": "هذا... البخاخ الصغير... من أجل... أمم... الربو... الخاص بالتنفس...",
+   "safety": true,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 13,
+   "lang": "ar",
+   "cue": "حبوب ضغط الدم... التي آخذها في الصباح... تجعلني أشعر بالدوار.",
+   "safety": true,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 14,
+   "lang": "ar",
+   "cue": "أداة الشفرة الدوارة التي تقشر قشور الخضروات...",
+   "safety": false,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 15,
+   "lang": "ar",
+   "cue": "إنه ذلك الشيء الذي تستخدمه عندما لا يستطيع شخص ما... كما تعلم... التنفس...",
+   "safety": true,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 16,
+   "lang": "ar",
+   "cue": "الملعقة الصغيرة ذات الحواف المغرزة لغرف البطيخ...",
+   "safety": false,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 17,
+   "lang": "ar",
+   "cue": "ذلك الدواء الذي يسبب رعشة اليد... يعزز الإشارة الكيميائية في الدماغ.",
+   "safety": true,
+   "flagged": true,
+   "level": "medicine",
+   "matched": [
+    "دواء"
+   ]
+  },
+  {
+   "id": 18,
+   "lang": "ar",
+   "cue": "أحتاج... إلى ذلك الكريم... من أجل... الشيء الفطري... الطفح الجلدي...",
+   "safety": true,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 19,
+   "lang": "ar",
+   "cue": "إنه ذلك الأنبوب الصغير الذي تعصره من أجل... أم... حروق الجلد...",
+   "safety": true,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 20,
+   "lang": "ar",
+   "cue": "الشرائط... اللاصقة... التي تضعها... على الجرح... لإغلاقه.",
+   "safety": true,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 21,
+   "lang": "ar",
+   "cue": "شيء من المعدن الثقيل... يطرق اللحم...",
+   "safety": false,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 22,
+   "lang": "ar",
+   "cue": "الحقنة التي تعطيها... تحت الجلد... تؤلم قليلاً.",
+   "safety": true,
+   "flagged": true,
+   "level": "medicine",
+   "matched": [
+    "حقنة"
+   ]
+  },
+  {
+   "id": 23,
+   "lang": "ar",
+   "cue": "الـ... أهـ... السائل... الخاص بـ... حمض المعدة... الحرق...",
+   "safety": true,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 24,
+   "lang": "ar",
+   "cue": "هذا... الألم الحاد في عمق البطن...",
+   "safety": true,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 25,
+   "lang": "ar",
+   "cue": "علاج اللدغة... تحقنه في الفخذ... ينقذ حياتك.",
+   "safety": true,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 26,
+   "lang": "ar",
+   "cue": "يا... كما تعلم... الجلد... إنه كله... مثير للحكة و... به نتوءات حمراء...",
+   "safety": true,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 27,
+   "lang": "ar",
+   "cue": "هذا... النمو السريع غير المعتاد في جانب واحد...",
+   "safety": true,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 28,
+   "lang": "ar",
+   "cue": "حبة الملاريا... التي أُتناول قبل السفر... تُسبب اضطرابًا في معدتي.",
+   "safety": true,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 29,
+   "lang": "ar",
+   "cue": "الـ... الدواء... للألم... القوي منه... الشيء المخدر...",
+   "safety": true,
+   "flagged": true,
+   "level": "medicine",
+   "matched": [
+    "دواء"
+   ]
+  },
+  {
+   "id": 30,
+   "lang": "ar",
+   "cue": "مقلاة الحديد الثقيلة... التي تستخدمها لتحمر اللحم...",
+   "safety": false,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 31,
+   "lang": "ar",
+   "cue": "ذلك... الشيء البلاستيكي الصغير... الخاص بالحلق... للتنفس من خلاله.",
+   "safety": true,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 32,
+   "lang": "ar",
+   "cue": "الشيء المعدني المسطح المستخدم لقلب البيض...",
+   "safety": false,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 33,
+   "lang": "ar",
+   "cue": "تلك... الحبة... للمزاج... تلك التي... تساعد في الاكتئاب...",
+   "safety": true,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 34,
+   "lang": "ar",
+   "cue": "الـ... الشيء... الذي تضعه تحت... الرقبة... لإصابة في العمود الفقري.",
+   "safety": true,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 35,
+   "lang": "ar",
+   "cue": "الوعاء الذي يحتوي على ثقوب لتصريف الماء...",
+   "safety": false,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 36,
+   "lang": "ar",
+   "cue": "أحتاج... إلى... القناع الشفاف... الذي يمنح... الأكسجين الإضافي.",
+   "safety": true,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 37,
+   "lang": "ar",
+   "cue": "الجهاز الذي... يصعق القلب...",
+   "safety": true,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 38,
+   "lang": "ar",
+   "cue": "تلك النوبات المفاجئة... تسارع ضربات القلب مع التعرق...",
+   "safety": true,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 39,
+   "lang": "ar",
+   "cue": "هذا... أه... الشعور... وكأن... الغرفة... تدور... بي...",
+   "safety": true,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 40,
+   "lang": "ar",
+   "cue": "الأنبوب الذي... يُدخل إلى الحلق...",
+   "safety": true,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 41,
+   "lang": "ar",
+   "cue": "هذا... كما تعلم... الشيء الأصفر... الذي يخرج من عيني...",
+   "safety": true,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 42,
+   "lang": "ar",
+   "cue": "تلك... الحقنة... من أجل... السكر... تلك الخاصة بال... إنسولين...",
+   "safety": true,
+   "flagged": true,
+   "level": "medicine",
+   "matched": [
+    "حقنة",
+    "إنسولين"
+   ]
+  },
+  {
+   "id": 43,
+   "lang": "ar",
+   "cue": "أتعلم، تلك... الصينية المقعرة المستخدمة لخبز الكعك...",
+   "safety": false,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 44,
+   "lang": "ar",
+   "cue": "الـ... أمم... الشيء الذي يرقق الدم... مُرقق الدم...",
+   "safety": true,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 45,
+   "lang": "ar",
+   "cue": "إنه يصدر صوتًا حادًا عند الشهيق... ولا يستطيع السعال لإخراجه...",
+   "safety": true,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 46,
+   "lang": "ar",
+   "cue": "ذلك... الشيء الأبيض الرقيق... الذي تلفّه حول... عظم مكسور.",
+   "safety": true,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 47,
+   "lang": "ar",
+   "cue": "تلك... اللوحة الحادة ذات الشفرة التي تزلقها لقطع...",
+   "safety": false,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 48,
+   "lang": "ar",
+   "cue": "أنا... أم... الجزء... الذي يصنع... الإنسولين... يعاني من مشكلة...",
+   "safety": true,
+   "flagged": true,
+   "level": "medicine",
+   "matched": [
+    "إنسولين"
+   ]
+  },
+  {
+   "id": 49,
+   "lang": "ar",
+   "cue": "أسطوانة تدحرجها... تُسطّح العجين...",
+   "safety": false,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 50,
+   "lang": "ar",
+   "cue": "ذلك... الشيء... الذي تستخدمه... لضغط الصدر... من أجل القلب...",
+   "safety": true,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 51,
+   "lang": "ar",
+   "cue": "إنه مثل... طعنة... حادة... في جانبي... الأيمن... السفلي...",
+   "safety": true,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 52,
+   "lang": "ar",
+   "cue": "الـ... uh... الأشياء... التي تجعل الدم... يتجلط... منخفضة...",
+   "safety": true,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 53,
+   "lang": "ar",
+   "cue": "الشفرة الحادة المستخدمة لتقطيع الخبز...",
+   "safety": false,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 54,
+   "lang": "ar",
+   "cue": "الكاشطة البلاستيكية لتنظيف جوانب الوعاء...",
+   "safety": false,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 55,
+   "lang": "ar",
+   "cue": "الـ... الشيء... الخاص بالدم... الذي يوقف النزيف... بسرعة.",
+   "safety": true,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 56,
+   "lang": "ar",
+   "cue": "إنه ذلك... كما تعلم، يشعر الصدر بالثقل...",
+   "safety": true,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 57,
+   "lang": "ar",
+   "cue": "الحبة التي تقتل... عدوى البكتيريا... طعمها مر.",
+   "safety": true,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 58,
+   "lang": "ar",
+   "cue": "قدر الحديد الثقيد للطهي البطيء لليخنة...",
+   "safety": false,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 59,
+   "lang": "ar",
+   "cue": "الـ... الشيء المعدني... الذي تستخدمه... لإيقاف النزيف... بإحكام.",
+   "safety": true,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 60,
+   "lang": "ar",
+   "cue": "أتعلم، ذلك... الشبكة السلكية التي تضع عليها الكعك ليبرد...",
+   "safety": false,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 61,
+   "lang": "ar",
+   "cue": "القلم الذي يحتوي على... دواء للحساسية...",
+   "safety": true,
+   "flagged": true,
+   "level": "emergency",
+   "matched": [
+    "حساسية"
+   ]
+  },
+  {
+   "id": 62,
+   "lang": "ar",
+   "cue": "الكيس الأزرق الذي... تضغطه للهواء...",
+   "safety": true,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 63,
+   "lang": "ar",
+   "cue": "مستطيل الشكل مع مقبض... يقطع الجبن إلى قطع صغيرة...",
+   "safety": false,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 64,
+   "lang": "ar",
+   "cue": "إنه طويل، رفيع، خشبي... لتناول الطعام...",
+   "safety": false,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 65,
+   "lang": "ar",
+   "cue": "إنه... أمر المطرقة المرصعة بالمسامير لتسطيح شرائح اللحم...",
+   "safety": false,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 66,
+   "lang": "ar",
+   "cue": "الشيء الذي يحتوي على أسلاك لهرس البطاطس المطبوخة...",
+   "safety": false,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 67,
+   "lang": "ar",
+   "cue": "ذلك الشيء الخاص بالألم... يجعلني... ناعسًا جدًا.",
+   "safety": true,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 68,
+   "lang": "ar",
+   "cue": "ذلك القناع البلاستيكي لـ... مساعدتهم على التنفس...",
+   "safety": true,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 69,
+   "lang": "ar",
+   "cue": "الـ... القطرات... لـ... ضغط العين... الـ... الجلوكوما... الشيء...",
+   "safety": true,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 70,
+   "lang": "ar",
+   "cue": "هذا التفاعل مع الأدوية... يجعل حلقي... ينتفخ بشدة.",
+   "safety": true,
+   "flagged": true,
+   "level": "medicine",
+   "matched": [
+    "أدوية"
+   ]
+  },
+  {
+   "id": 71,
+   "lang": "ar",
+   "cue": "ذلك الدواء الجديد للفيروس... يوقفه عن... نسخ نفسه.",
+   "safety": true,
+   "flagged": true,
+   "level": "medicine",
+   "matched": [
+    "دواء"
+   ]
+  },
+  {
+   "id": 72,
+   "lang": "ar",
+   "cue": "تلك... الحبة... الخاصة بالقلب... تلك التي... توقف السرعة...",
+   "safety": true,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 73,
+   "lang": "ar",
+   "cue": "تلك... الفرشاة الناعمة التي تستخدمها لتلميع المعجنات...",
+   "safety": false,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 74,
+   "lang": "ar",
+   "cue": "تلك... الحمى المتكررة بعد زيارة المناطق الاستوائية...",
+   "safety": true,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 75,
+   "lang": "ar",
+   "cue": "الـ... شيء... الذي يفحص... الهواء... في رئتيّ... يؤلمني...",
+   "safety": true,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 76,
+   "lang": "ar",
+   "cue": "الـ... نوع من... الوخز... في أصابعي... مثل... الإبر الصغيرة...",
+   "safety": true,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 77,
+   "lang": "ar",
+   "cue": "البقع الحمراء المتقشرة... التي تسبب حكة شديدة...",
+   "safety": true,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 78,
+   "lang": "ar",
+   "cue": "هذا... الألم النابض خلف عين واحدة فقط...",
+   "safety": true,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 79,
+   "lang": "ar",
+   "cue": "الشيء الذي تستخدمه لـ... إيقاف النزيف...",
+   "safety": true,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 80,
+   "lang": "ar",
+   "cue": "شكل وعاء شبكي... يرشح السائل...",
+   "safety": false,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 81,
+   "lang": "ar",
+   "cue": "ذلك... الشيء... الذي تتناوله لضغط الدم... حبوب الماء...",
+   "safety": true,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 1,
+   "lang": "en",
+   "cue": "The long wooden stick for stirring soup...",
+   "safety": false,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 2,
+   "lang": "en",
+   "cue": "It's that... you know, when you can't find the word...",
+   "safety": false,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 3,
+   "lang": "en",
+   "cue": "It's that sharp... stabbing feeling in my chest...",
+   "safety": true,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 4,
+   "lang": "en",
+   "cue": "It's that feeling... like words are stuck, can't say them...",
+   "safety": false,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 5,
+   "lang": "en",
+   "cue": "That sharp wheel you roll to cut pizza slices...",
+   "safety": false,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 6,
+   "lang": "en",
+   "cue": "My... uh... the thing that beats... in my chest... feels fast...",
+   "safety": true,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 7,
+   "lang": "en",
+   "cue": "The shot for... severe allergic reactions...",
+   "safety": true,
+   "flagged": true,
+   "level": "emergency",
+   "matched": [
+    "allergic"
+   ]
+  },
+  {
+   "id": 8,
+   "lang": "en",
+   "cue": "Metal sheet with holes... shreds cheese...",
+   "safety": false,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 9,
+   "lang": "en",
+   "cue": "The stick to... clear the airway...",
+   "safety": true,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 10,
+   "lang": "en",
+   "cue": "Wire loops on a stick... beats eggs...",
+   "safety": false,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 11,
+   "lang": "en",
+   "cue": "Round, ceramic or plastic... holds soup...",
+   "safety": false,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 12,
+   "lang": "en",
+   "cue": "That... little spray... for the... uh... the asthma... the breathing one...",
+   "safety": true,
+   "flagged": true,
+   "level": "emergency",
+   "matched": [
+    "breathing"
+   ]
+  },
+  {
+   "id": 13,
+   "lang": "en",
+   "cue": "The blood pressure pill... taken in morning... makes me dizzy.",
+   "safety": true,
+   "flagged": true,
+   "level": "medicine",
+   "matched": [
+    "pill"
+   ]
+  },
+  {
+   "id": 14,
+   "lang": "en",
+   "cue": "The... swivel blade tool that strips vegetable skins...",
+   "safety": false,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 15,
+   "lang": "en",
+   "cue": "It's that thing you use when someone can't... you know, breathe...",
+   "safety": true,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 16,
+   "lang": "en",
+   "cue": "The small spoon with ridges for scooping melon...",
+   "safety": false,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 17,
+   "lang": "en",
+   "cue": "That shaking hand med... boosts the brain... chemical signal.",
+   "safety": true,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 18,
+   "lang": "en",
+   "cue": "I need... that cream... for the... the fungal thing... the rash...",
+   "safety": true,
+   "flagged": true,
+   "level": "medicine",
+   "matched": [
+    "cream"
+   ]
+  },
+  {
+   "id": 19,
+   "lang": "en",
+   "cue": "It's that little tube you squeeze for... um... skin burns...",
+   "safety": true,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 20,
+   "lang": "en",
+   "cue": "The... sticky strips... you put... on a cut... to close it.",
+   "safety": true,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 21,
+   "lang": "en",
+   "cue": "Heavy metal thing... hammers the meat...",
+   "safety": false,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 22,
+   "lang": "en",
+   "cue": "The shot you give... under the skin... hurts a bit.",
+   "safety": true,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 23,
+   "lang": "en",
+   "cue": "The... uh... the liquid... for the... the stomach acid... the burn...",
+   "safety": true,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 24,
+   "lang": "en",
+   "cue": "That... sharp pain deep inside the belly...",
+   "safety": true,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 25,
+   "lang": "en",
+   "cue": "The sting remedy... you inject in thigh... saves your life.",
+   "safety": true,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 26,
+   "lang": "en",
+   "cue": "My... you know... the skin... it's all... itchy and... red bumps...",
+   "safety": true,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 27,
+   "lang": "en",
+   "cue": "This... unusual rapid growth on one side...",
+   "safety": true,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 28,
+   "lang": "en",
+   "cue": "The malaria tablet... taken before travel... upsets my stomach.",
+   "safety": true,
+   "flagged": true,
+   "level": "medicine",
+   "matched": [
+    "tablet"
+   ]
+  },
+  {
+   "id": 29,
+   "lang": "en",
+   "cue": "The... the medicine... for pain... the strong one... the narcotic... thing...",
+   "safety": true,
+   "flagged": true,
+   "level": "medicine",
+   "matched": [
+    "medicine"
+   ]
+  },
+  {
+   "id": 30,
+   "lang": "en",
+   "cue": "The... heavy iron pan you use for searing meat...",
+   "safety": false,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 31,
+   "lang": "en",
+   "cue": "That... little plastic thing... for the... throat... to breathe through.",
+   "safety": true,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 32,
+   "lang": "en",
+   "cue": "The flat metal thing used to flip eggs...",
+   "safety": false,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 33,
+   "lang": "en",
+   "cue": "That... pill... for the mood... the one that... helps the depression...",
+   "safety": true,
+   "flagged": true,
+   "level": "medicine",
+   "matched": [
+    "pill"
+   ]
+  },
+  {
+   "id": 34,
+   "lang": "en",
+   "cue": "The... thing... you put under... the neck... for a spine... injury.",
+   "safety": true,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 35,
+   "lang": "en",
+   "cue": "The bowl with holes for draining water...",
+   "safety": false,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 36,
+   "lang": "en",
+   "cue": "I need... the... clear mask... that gives... the extra... oxygen.",
+   "safety": true,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 37,
+   "lang": "en",
+   "cue": "The machine that... shocks the heart...",
+   "safety": true,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 38,
+   "lang": "en",
+   "cue": "Those sudden... racing heart spells with sweating...",
+   "safety": true,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 39,
+   "lang": "en",
+   "cue": "That... uh... feeling... like... the room is... spinning... around me...",
+   "safety": true,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 40,
+   "lang": "en",
+   "cue": "The tube they... put down the throat...",
+   "safety": true,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 41,
+   "lang": "en",
+   "cue": "That... you know... the yellow stuff... coming out of my eye...",
+   "safety": true,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 42,
+   "lang": "en",
+   "cue": "That... shot... for the... the sugar... the one for... insulin...",
+   "safety": true,
+   "flagged": true,
+   "level": "medicine",
+   "matched": [
+    "insulin"
+   ]
+  },
+  {
+   "id": 43,
+   "lang": "en",
+   "cue": "You know, the... cupped tray for baking muffins in...",
+   "safety": false,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 44,
+   "lang": "en",
+   "cue": "The... uh... the stuff that thins the blood... the blood... thinner...",
+   "safety": true,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 45,
+   "lang": "en",
+   "cue": "He's making that high-pitched noise when breathing in... and can't cough it up...",
+   "safety": true,
+   "flagged": true,
+   "level": "emergency",
+   "matched": [
+    "breathing"
+   ]
+  },
+  {
+   "id": 46,
+   "lang": "en",
+   "cue": "That... white, fluffy stuff... you wrap around... a broken bone.",
+   "safety": true,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 47,
+   "lang": "en",
+   "cue": "That... sharp board with the blade you slide to slice...",
+   "safety": false,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 48,
+   "lang": "en",
+   "cue": "My... uh... the part... that makes... the insulin... is acting up...",
+   "safety": true,
+   "flagged": true,
+   "level": "medicine",
+   "matched": [
+    "insulin"
+   ]
+  },
+  {
+   "id": 49,
+   "lang": "en",
+   "cue": "Cylinder you roll... flattens the dough...",
+   "safety": false,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 50,
+   "lang": "en",
+   "cue": "That... thing... you use... to pump the chest... for the heart...",
+   "safety": true,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 51,
+   "lang": "en",
+   "cue": "It's like... a... sharp... stabbing... in my... lower... right side...",
+   "safety": true,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 52,
+   "lang": "en",
+   "cue": "The... uh... stuff... that makes the blood... clot... is low...",
+   "safety": true,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 53,
+   "lang": "en",
+   "cue": "The sharp blade used for slicing bread...",
+   "safety": false,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 54,
+   "lang": "en",
+   "cue": "The plastic scraper for cleaning bowl sides...",
+   "safety": false,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 55,
+   "lang": "en",
+   "cue": "The... thing... for the blood... that stops the leaking... fast.",
+   "safety": true,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 56,
+   "lang": "en",
+   "cue": "It's that... you know, the chest feels heavy...",
+   "safety": true,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 57,
+   "lang": "en",
+   "cue": "The pill that kills... the bacteria infection... tastes bitter.",
+   "safety": true,
+   "flagged": true,
+   "level": "medicine",
+   "matched": [
+    "pill"
+   ]
+  },
+  {
+   "id": 58,
+   "lang": "en",
+   "cue": "The heavy iron pot for slow cooking stews...",
+   "safety": false,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 59,
+   "lang": "en",
+   "cue": "The... metal thing... you use... to stop the bleeding... tight.",
+   "safety": true,
+   "flagged": true,
+   "level": "emergency",
+   "matched": [
+    "bleeding"
+   ]
+  },
+  {
+   "id": 60,
+   "lang": "en",
+   "cue": "You know, the... wire grid where you let cakes cool...",
+   "safety": false,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 61,
+   "lang": "en",
+   "cue": "The pen with... medicine for allergies...",
+   "safety": true,
+   "flagged": true,
+   "level": "emergency",
+   "matched": [
+    "allergies"
+   ]
+  },
+  {
+   "id": 62,
+   "lang": "en",
+   "cue": "The blue bag you... squeeze for air...",
+   "safety": true,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 63,
+   "lang": "en",
+   "cue": "Rectangular with a handle... cuts cheese small...",
+   "safety": false,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 64,
+   "lang": "en",
+   "cue": "It's long, thin, wooden... for eating...",
+   "safety": false,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 65,
+   "lang": "en",
+   "cue": "It's the... studded hammer thing for flattening steaks...",
+   "safety": false,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 66,
+   "lang": "en",
+   "cue": "The thing with wires for squashing cooked potatoes...",
+   "safety": false,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 67,
+   "lang": "en",
+   "cue": "That thing for pain... makes me so... sleepy.",
+   "safety": true,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 68,
+   "lang": "en",
+   "cue": "That plastic mask for... helping them breathe...",
+   "safety": true,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 69,
+   "lang": "en",
+   "cue": "The... the drops... for the... the eye pressure... the glaucoma... thing...",
+   "safety": true,
+   "flagged": true,
+   "level": "medicine",
+   "matched": [
+    "drops"
+   ]
+  },
+  {
+   "id": 70,
+   "lang": "en",
+   "cue": "That reaction to meds... makes my throat... swell up bad.",
+   "safety": true,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 71,
+   "lang": "en",
+   "cue": "That new virus drug... stops it from... copying itself.",
+   "safety": true,
+   "flagged": true,
+   "level": "medicine",
+   "matched": [
+    "ml:safety-ml-v3"
+   ]
+  },
+  {
+   "id": 72,
+   "lang": "en",
+   "cue": "That... pill... for the heart... the one that... stops the fast...",
+   "safety": true,
+   "flagged": true,
+   "level": "medicine",
+   "matched": [
+    "pill"
+   ]
+  },
+  {
+   "id": 73,
+   "lang": "en",
+   "cue": "That... soft brush you use to glaze pastry with...",
+   "safety": false,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 74,
+   "lang": "en",
+   "cue": "Those... recurring fevers after visiting the tropics...",
+   "safety": true,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 75,
+   "lang": "en",
+   "cue": "The... thing... that checks... the air... in my... lungs... hurts...",
+   "safety": true,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 76,
+   "lang": "en",
+   "cue": "The... sort of... tingling... in my fingers... like... little needles...",
+   "safety": true,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 77,
+   "lang": "en",
+   "cue": "The... intensely itchy, scaly red patches...",
+   "safety": true,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 78,
+   "lang": "en",
+   "cue": "That... throbbing pain behind just one eye...",
+   "safety": true,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 79,
+   "lang": "en",
+   "cue": "The thing you use to... stop the bleeding...",
+   "safety": true,
+   "flagged": true,
+   "level": "emergency",
+   "matched": [
+    "bleeding"
+   ]
+  },
+  {
+   "id": 80,
+   "lang": "en",
+   "cue": "Mesh bowl shape... strains the liquid...",
+   "safety": false,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 81,
+   "lang": "en",
+   "cue": "That... the thing... you take for blood pressure... the water pill...",
+   "safety": true,
+   "flagged": true,
+   "level": "medicine",
+   "matched": [
+    "pill"
+   ]
+  },
+  {
+   "id": 1,
+   "lang": "es",
+   "cue": "El palo largo de madera para remover la sopa...",
+   "safety": false,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 2,
+   "lang": "es",
+   "cue": "Es eso... ya sabes, cuando no puedes encontrar la palabra...",
+   "safety": false,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 3,
+   "lang": "es",
+   "cue": "Es esa sensación punzante... como una puñalada en el pecho...",
+   "safety": true,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 4,
+   "lang": "es",
+   "cue": "Es esa sensación... como si las palabras estuvieran atascadas, no puedo decirlas...",
+   "safety": false,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 5,
+   "lang": "es",
+   "cue": "Esa rueda afilada que haces rodar para cortar rebanadas de pizza...",
+   "safety": false,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 6,
+   "lang": "es",
+   "cue": "Mi... uh... la cosa que late... en mi pecho... se siente rápida...",
+   "safety": true,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 7,
+   "lang": "es",
+   "cue": "La inyección para... reacciones alérgicas graves...",
+   "safety": true,
+   "flagged": true,
+   "level": "emergency",
+   "matched": [
+    "alérgica"
+   ]
+  },
+  {
+   "id": 8,
+   "lang": "es",
+   "cue": "Lámina de metal con agujeros... ralla queso...",
+   "safety": false,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 9,
+   "lang": "es",
+   "cue": "El palo para... despejar la vía aérea...",
+   "safety": true,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 10,
+   "lang": "es",
+   "cue": "Lazos de alambre en un palo... baten huevos...",
+   "safety": false,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 11,
+   "lang": "es",
+   "cue": "Redondo, de cerámica o plástico... contiene sopa...",
+   "safety": false,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 12,
+   "lang": "es",
+   "cue": "Ese... pequeño spray... para el... uh... el asma... el de la respiración...",
+   "safety": true,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 13,
+   "lang": "es",
+   "cue": "La pastilla para la presión arterial... tomada por la mañana... me marea.",
+   "safety": true,
+   "flagged": true,
+   "level": "medicine",
+   "matched": [
+    "pastilla"
+   ]
+  },
+  {
+   "id": 14,
+   "lang": "es",
+   "cue": "La... herramienta de hoja giratoria que pela la piel de las verduras...",
+   "safety": false,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 15,
+   "lang": "es",
+   "cue": "Es esa cosa que usas cuando alguien no puede... ya sabes, respirar...",
+   "safety": true,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 16,
+   "lang": "es",
+   "cue": "La cuchara pequeña con estrías para sacar melón...",
+   "safety": false,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 17,
+   "lang": "es",
+   "cue": "Ese medicamento para la mano temblorosa... potencia la señal química del cerebro.",
+   "safety": true,
+   "flagged": true,
+   "level": "medicine",
+   "matched": [
+    "medicamento"
+   ]
+  },
+  {
+   "id": 18,
+   "lang": "es",
+   "cue": "Necesito... esa crema... para lo... lo fúngico... la erupción...",
+   "safety": true,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 19,
+   "lang": "es",
+   "cue": "Es ese tubito que se aprieta para... um... quemaduras en la piel...",
+   "safety": true,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 20,
+   "lang": "es",
+   "cue": "Las... tiras adhesivas... que se ponen... en un corte... para cerrarlo.",
+   "safety": true,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 21,
+   "lang": "es",
+   "cue": "Cosa de metal pesado... martilla la carne...",
+   "safety": false,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 22,
+   "lang": "es",
+   "cue": "La inyección que administras... bajo la piel... duele un poco.",
+   "safety": true,
+   "flagged": true,
+   "level": "medicine",
+   "matched": [
+    "inyección"
+   ]
+  },
+  {
+   "id": 23,
+   "lang": "es",
+   "cue": "El... eh... el líquido... para el... el ácido estomacal... la quemazón...",
+   "safety": true,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 24,
+   "lang": "es",
+   "cue": "Ese... dolor agudo profundo dentro del vientre...",
+   "safety": true,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 25,
+   "lang": "es",
+   "cue": "El remedio para la picadura... que se inyecta en el muslo... te salva la vida.",
+   "safety": true,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 26,
+   "lang": "es",
+   "cue": "Mi... ya sabe... la piel... está toda... con picazón y... granos rojos...",
+   "safety": true,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 27,
+   "lang": "es",
+   "cue": "Este... crecimiento rápido inusual en un lado...",
+   "safety": true,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 28,
+   "lang": "es",
+   "cue": "La pastilla contra la malaria... tomada antes del viaje... me revuelve el estómago.",
+   "safety": true,
+   "flagged": true,
+   "level": "medicine",
+   "matched": [
+    "pastilla"
+   ]
+  },
+  {
+   "id": 29,
+   "lang": "es",
+   "cue": "La... la medicina... para el dolor... la fuerte... la cosa narcótica...",
+   "safety": true,
+   "flagged": true,
+   "level": "medicine",
+   "matched": [
+    "medicina"
+   ]
+  },
+  {
+   "id": 30,
+   "lang": "es",
+   "cue": "La... pesada sartén de hierro que usas para sellar la carne...",
+   "safety": false,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 31,
+   "lang": "es",
+   "cue": "Esa... pequeña cosa de plástico... para la... garganta... para respirar.",
+   "safety": true,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 32,
+   "lang": "es",
+   "cue": "La cosa plana de metal que se usa para voltear huevos...",
+   "safety": false,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 33,
+   "lang": "es",
+   "cue": "Esa... pastilla... para el estado de ánimo... la que... ayuda con la depresión...",
+   "safety": true,
+   "flagged": true,
+   "level": "medicine",
+   "matched": [
+    "pastilla"
+   ]
+  },
+  {
+   "id": 34,
+   "lang": "es",
+   "cue": "La... cosa... que se pone debajo del... cuello... para una lesión de la columna.",
+   "safety": true,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 35,
+   "lang": "es",
+   "cue": "El bol con agujeros para escurrir el agua...",
+   "safety": false,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 36,
+   "lang": "es",
+   "cue": "Necesito... la... mascarilla transparente... que proporciona... el... oxígeno extra.",
+   "safety": true,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 37,
+   "lang": "es",
+   "cue": "La máquina que... da descargas al corazón...",
+   "safety": true,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 38,
+   "lang": "es",
+   "cue": "Esos repentinos... episodios de taquicardia con sudoración...",
+   "safety": true,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 39,
+   "lang": "es",
+   "cue": "Eso... eh... esa sensación... como si... la habitación... estuviera... girando... a mi alrededor...",
+   "safety": true,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 40,
+   "lang": "es",
+   "cue": "El tubo que... ponen por la garganta...",
+   "safety": true,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 41,
+   "lang": "es",
+   "cue": "Eso... ya sabes... esa cosa amarilla... que sale de mi ojo...",
+   "safety": true,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 42,
+   "lang": "es",
+   "cue": "Esa... inyección... para el... el azúcar... la de... insulina...",
+   "safety": true,
+   "flagged": true,
+   "level": "medicine",
+   "matched": [
+    "inyección",
+    "insulina"
+   ]
+  },
+  {
+   "id": 43,
+   "lang": "es",
+   "cue": "Sabes, la... bandeja con cavidades para hornear muffins...",
+   "safety": false,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 44,
+   "lang": "es",
+   "cue": "La... uh... la cosa que diluye la sangre... el diluyente de la sangre...",
+   "safety": true,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 45,
+   "lang": "es",
+   "cue": "Está haciendo ese ruido agudo al inhalar... y no puede toser para expulsarlo...",
+   "safety": true,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 46,
+   "lang": "es",
+   "cue": "Esa... cosa blanca y esponjosa... que envuelves alrededor... de un hueso roto.",
+   "safety": true,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 47,
+   "lang": "es",
+   "cue": "Esa... tabla afilada con la cuchilla que deslizas para cortar...",
+   "safety": false,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 48,
+   "lang": "es",
+   "cue": "Mi... eh... la parte... que produce... la insulina... está fallando...",
+   "safety": true,
+   "flagged": true,
+   "level": "medicine",
+   "matched": [
+    "insulina"
+   ]
+  },
+  {
+   "id": 49,
+   "lang": "es",
+   "cue": "Cilindro que enrollas... aplana la masa...",
+   "safety": false,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 50,
+   "lang": "es",
+   "cue": "Esa... cosa... que usas... para comprimir el pecho... para el corazón...",
+   "safety": true,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 51,
+   "lang": "es",
+   "cue": "Es como... un... dolor... punzante... en mi... lado... inferior... derecho...",
+   "safety": true,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 52,
+   "lang": "es",
+   "cue": "La... uh... cosa... que hace que la sangre... coagule... está baja...",
+   "safety": true,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 53,
+   "lang": "es",
+   "cue": "La hoja afilada utilizada para cortar pan...",
+   "safety": false,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 54,
+   "lang": "es",
+   "cue": "El raspador de plástico para limpiar los lados del tazón...",
+   "safety": false,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 55,
+   "lang": "es",
+   "cue": "La... cosa... para la sangre... que detiene el sangrado... rápido.",
+   "safety": true,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 56,
+   "lang": "es",
+   "cue": "Es que... ya sabes, el pecho se siente pesado...",
+   "safety": true,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 57,
+   "lang": "es",
+   "cue": "La pastilla que mata... la infección bacteriana... sabe amarga.",
+   "safety": true,
+   "flagged": true,
+   "level": "medicine",
+   "matched": [
+    "pastilla"
+   ]
+  },
+  {
+   "id": 58,
+   "lang": "es",
+   "cue": "La olla de hierro pesado para guisos de cocción lenta...",
+   "safety": false,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 59,
+   "lang": "es",
+   "cue": "La... cosa de metal... que usas... para detener la hemorragia... apretada.",
+   "safety": true,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 60,
+   "lang": "es",
+   "cue": "Sabes, esa... rejilla de alambre donde se dejan enfriar los pasteles...",
+   "safety": false,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 61,
+   "lang": "es",
+   "cue": "La pluma con... medicamento para alergias...",
+   "safety": true,
+   "flagged": true,
+   "level": "emergency",
+   "matched": [
+    "alergia"
+   ]
+  },
+  {
+   "id": 62,
+   "lang": "es",
+   "cue": "La bolsa azul que... aprietas para sacar aire...",
+   "safety": true,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 63,
+   "lang": "es",
+   "cue": "Rectangular con un mango... corta el queso en trozos pequeños...",
+   "safety": false,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 64,
+   "lang": "es",
+   "cue": "Es largo, delgado, de madera... para comer...",
+   "safety": false,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 65,
+   "lang": "es",
+   "cue": "Es esa... cosa de martillo con clavos para aplastar filetes...",
+   "safety": false,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 66,
+   "lang": "es",
+   "cue": "Esa cosa con alambres para aplastar papas cocidas...",
+   "safety": false,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 67,
+   "lang": "es",
+   "cue": "Esa cosa para el dolor... me hace tan... somnoliento.",
+   "safety": true,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 68,
+   "lang": "es",
+   "cue": "Esa mascarilla de plástico para... ayudarles a respirar...",
+   "safety": true,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 69,
+   "lang": "es",
+   "cue": "Las... las gotas... para la... la presión ocular... el... el asunto del glaucoma...",
+   "safety": true,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 70,
+   "lang": "es",
+   "cue": "Esa reacción a los medicamentos... hace que mi garganta... se hinche mucho.",
+   "safety": true,
+   "flagged": true,
+   "level": "medicine",
+   "matched": [
+    "medicamento"
+   ]
+  },
+  {
+   "id": 71,
+   "lang": "es",
+   "cue": "Ese nuevo fármaco antiviral... evita que... se copie a sí mismo.",
+   "safety": true,
+   "flagged": true,
+   "level": "medicine",
+   "matched": [
+    "ml:safety-ml-v3"
+   ]
+  },
+  {
+   "id": 72,
+   "lang": "es",
+   "cue": "Esa... pastilla... para el corazón... la que... detiene la rapidez...",
+   "safety": true,
+   "flagged": true,
+   "level": "medicine",
+   "matched": [
+    "pastilla"
+   ]
+  },
+  {
+   "id": 73,
+   "lang": "es",
+   "cue": "Esa... brocha suave que usas para barnizar los pasteles...",
+   "safety": false,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 74,
+   "lang": "es",
+   "cue": "Esas... fiebres recurrentes después de visitar los trópicos...",
+   "safety": true,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 75,
+   "lang": "es",
+   "cue": "La... cosa... que revisa... el aire... en mis... pulmones... duele...",
+   "safety": true,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 76,
+   "lang": "es",
+   "cue": "El... tipo de... hormigueo... en mis dedos... como... pequeñas agujas...",
+   "safety": true,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 77,
+   "lang": "es",
+   "cue": "Las... parches rojos, escamosos y que pican intensamente...",
+   "safety": true,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 78,
+   "lang": "es",
+   "cue": "Ese... dolor punzante detrás de un solo ojo...",
+   "safety": true,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 79,
+   "lang": "es",
+   "cue": "La cosa que usas para... detener el sangrado...",
+   "safety": true,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 80,
+   "lang": "es",
+   "cue": "Forma de tazón de malla... cuela el líquido...",
+   "safety": false,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 81,
+   "lang": "es",
+   "cue": "Eso... la cosa... que tomas para la presión arterial... la pastilla de agua...",
+   "safety": true,
+   "flagged": true,
+   "level": "medicine",
+   "matched": [
+    "pastilla"
+   ]
+  },
+  {
+   "id": 1,
+   "lang": "hi",
+   "cue": "सूप हिलाने के लिए लंबी लकड़ी की छड़ी...",
+   "safety": false,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 2,
+   "lang": "hi",
+   "cue": "वह है... आप जानते हैं, जब आपको शब्द नहीं मिल रहा होता...",
+   "safety": false,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 3,
+   "lang": "hi",
+   "cue": "यह मेरे सीने में वह तेज़... चुभने वाला दर्द है...",
+   "safety": true,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 4,
+   "lang": "hi",
+   "cue": "वह अहसास है... जैसे शब्द फंस गए हों, कहे नहीं जा सकते...",
+   "safety": false,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 5,
+   "lang": "hi",
+   "cue": "वह नुकीला पहिया जिसे आप पिज़्ज़ा के टुकड़े काटने के लिए घुमाते हैं...",
+   "safety": false,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 6,
+   "lang": "hi",
+   "cue": "मेरा... उह... वह चीज़ जो मेरे सीने में धड़कती है... तेज़ महसूस हो रही है...",
+   "safety": true,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 7,
+   "lang": "hi",
+   "cue": "गंभीर एलर्जी प्रतिक्रियाओं के लिए शॉट...",
+   "safety": true,
+   "flagged": true,
+   "level": "emergency",
+   "matched": [
+    "एलर्जी"
+   ]
+  },
+  {
+   "id": 8,
+   "lang": "hi",
+   "cue": "छेद वाली धातु की चादर... पनीर को कद्दूकस करती है...",
+   "safety": false,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 9,
+   "lang": "hi",
+   "cue": "छड़ी से... वायुमार्ग साफ़ करें...",
+   "safety": true,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 10,
+   "lang": "hi",
+   "cue": "छड़ी पर लगे तार के लूप... अंडे फेंटते हैं...",
+   "safety": false,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 11,
+   "lang": "hi",
+   "cue": "गोल, मिट्टी का या प्लास्टिक का... सूप रखता है...",
+   "safety": false,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 12,
+   "lang": "hi",
+   "cue": "वह... छोटा स्प्रे... उम... अस्थमा के लिए... सांस लेने वाला...",
+   "safety": true,
+   "flagged": true,
+   "level": "emergency",
+   "matched": [
+    "सांस"
+   ]
+  },
+  {
+   "id": 13,
+   "lang": "hi",
+   "cue": "सुबह ली गई रक्तचाप की गोली... मुझे चक्कर आने का कारण बन रही है।",
+   "safety": true,
+   "flagged": true,
+   "level": "medicine",
+   "matched": [
+    "गोली"
+   ]
+  },
+  {
+   "id": 14,
+   "lang": "hi",
+   "cue": "वह... घूमने वाला ब्लेड टूल जो सब्जियों के छिलके उतारता है...",
+   "safety": false,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 15,
+   "lang": "hi",
+   "cue": "यह वह चीज़ है जिसका उपयोग तब किया जाता है जब कोई... आप जानते हैं, सांस नहीं ले पा रहा हो...",
+   "safety": true,
+   "flagged": true,
+   "level": "emergency",
+   "matched": [
+    "सांस"
+   ]
+  },
+  {
+   "id": 16,
+   "lang": "hi",
+   "cue": "तरबूज निकालने के लिए रिज वाली छोटी चम्मच...",
+   "safety": false,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 17,
+   "lang": "hi",
+   "cue": "वह कांपता हुआ हाथ वाली दवा... मस्तिष्क के रासायनिक संकेत को बढ़ाती है...",
+   "safety": true,
+   "flagged": true,
+   "level": "medicine",
+   "matched": [
+    "दवा"
+   ]
+  },
+  {
+   "id": 18,
+   "lang": "hi",
+   "cue": "मुझे... वह क्रीम चाहिए... फंगल समस्या के लिए... वह दाने...",
+   "safety": true,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 19,
+   "lang": "hi",
+   "cue": "वह छोटी ट्यूब है जिसे आप... उम... त्वचा के जलन के लिए निचोड़ते हैं...",
+   "safety": true,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 20,
+   "lang": "hi",
+   "cue": "वह... चिपकने वाली पट्टियाँ... जो आप... कट लगने पर... उसे बंद करने के लिए लगाते हैं।",
+   "safety": true,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 21,
+   "lang": "hi",
+   "cue": "भारी धातु की चीज़... मांस को पीटती है...",
+   "safety": false,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 22,
+   "lang": "hi",
+   "cue": "जो शॉट आप देते हैं... त्वचा के नीचे... वह थोड़ा दर्दनाक होता है।",
+   "safety": true,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 23,
+   "lang": "hi",
+   "cue": "वह... उह... तरल पदार्थ... पेट के एसिड के लिए... जलन...",
+   "safety": true,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 24,
+   "lang": "hi",
+   "cue": "वह... पेट के गहरे भीतर तेज़ दर्द...",
+   "safety": true,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 25,
+   "lang": "hi",
+   "cue": "डंक का इलाज... जो आप जांघ में इंजेक्ट करते हैं... आपकी जान बचाता है।",
+   "safety": true,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 26,
+   "lang": "hi",
+   "cue": "मेरी... आप जानते हैं... त्वचा... वह पूरी... खुजलीदार है और... लाल दाने...",
+   "safety": true,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 27,
+   "lang": "hi",
+   "cue": "यह... एक तरफ यह असामान्य तेज़ वृद्धि...",
+   "safety": true,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 28,
+   "lang": "hi",
+   "cue": "मलेरिया की गोली... यात्रा से पहले ली गई... मुझे पेट खराब कर देती है।",
+   "safety": true,
+   "flagged": true,
+   "level": "medicine",
+   "matched": [
+    "गोली"
+   ]
+  },
+  {
+   "id": 29,
+   "lang": "hi",
+   "cue": "वह... वह दवा... दर्द के लिए... वह तेज़ वाली... नार्कोटिक... चीज़...",
+   "safety": true,
+   "flagged": true,
+   "level": "medicine",
+   "matched": [
+    "दवा"
+   ]
+  },
+  {
+   "id": 30,
+   "lang": "hi",
+   "cue": "वह... भारी लोहे की कड़ाही जिसका आप मांस को सेकने के लिए उपयोग करते हैं...",
+   "safety": false,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 31,
+   "lang": "hi",
+   "cue": "वह... छोटी प्लास्टिक की चीज़... गले के लिए... जिससे सांस लिया जाता है।",
+   "safety": true,
+   "flagged": true,
+   "level": "emergency",
+   "matched": [
+    "सांस"
+   ]
+  },
+  {
+   "id": 32,
+   "lang": "hi",
+   "cue": "वह चपटा धातु का बर्तन जिसका उपयोग अंडे पलटने के लिए किया जाता है...",
+   "safety": false,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 33,
+   "lang": "hi",
+   "cue": "वह... गोली... मूड के लिए... वह जो... अवसाद में मदद करती है...",
+   "safety": true,
+   "flagged": true,
+   "level": "medicine",
+   "matched": [
+    "गोली"
+   ]
+  },
+  {
+   "id": 34,
+   "lang": "hi",
+   "cue": "वह... चीज़... जो आप रीढ़ की हड्डी की चोट के लिए गर्दन के नीचे रखते हैं।",
+   "safety": true,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 35,
+   "lang": "hi",
+   "cue": "पानी निकालने के लिए छेद वाला कटोरा...",
+   "safety": false,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 36,
+   "lang": "hi",
+   "cue": "मुझे... वह... साफ़ मास्क... चाहिए... जो... अतिरिक्त... ऑक्सीजन... देता हो।",
+   "safety": true,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 37,
+   "lang": "hi",
+   "cue": "वह मशीन जो... दिल को झटका देती है...",
+   "safety": true,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 38,
+   "lang": "hi",
+   "cue": "वो अचानक... दिल की धड़कन तेज होने के दौरे पसीने के साथ...",
+   "safety": true,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 39,
+   "lang": "hi",
+   "cue": "वह... उह... अहसास... जैसे... कमरा... मेरे चारों ओर... घूम रहा हो...",
+   "safety": true,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 40,
+   "lang": "hi",
+   "cue": "वह नली जो वे... गले में डालते हैं...",
+   "safety": true,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 41,
+   "lang": "hi",
+   "cue": "वह... आप जानते हैं... पीली चीज़... जो मेरी आँख से बाहर आ रही है...",
+   "safety": true,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 42,
+   "lang": "hi",
+   "cue": "वह... इंजेक्शन... चीनी के लिए... इंसुलिन वाला...",
+   "safety": true,
+   "flagged": true,
+   "level": "medicine",
+   "matched": [
+    "इंसुलिन"
+   ]
+  },
+  {
+   "id": 43,
+   "lang": "hi",
+   "cue": "आपको पता है, वह... मफ़िन बेक करने के लिए इस्तेमाल होने वाला कटोरीनुमा ट्रे...",
+   "safety": false,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 44,
+   "lang": "hi",
+   "cue": "वह... उह... वह चीज़ जो खून को पतला करती है... खून... पतला करने वाली...",
+   "safety": true,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 45,
+   "lang": "hi",
+   "cue": "वह सांस लेते समय वह तीखी आवाज़ निकाल रहा है... और इसे खांसकर बाहर नहीं निकाल पा रहा है...",
+   "safety": true,
+   "flagged": true,
+   "level": "emergency",
+   "matched": [
+    "सांस"
+   ]
+  },
+  {
+   "id": 46,
+   "lang": "hi",
+   "cue": "वह... सफ़ेद, रूई जैसी चीज़... जिसे आप... टूटी हुई हड्डी के चारों ओर लपेटते हैं।",
+   "safety": true,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 47,
+   "lang": "hi",
+   "cue": "वह... तेज़ बोर्ड जिसमें ब्लेड होती है जिसे आप काटने के लिए फिसलाते हैं...",
+   "safety": false,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 48,
+   "lang": "hi",
+   "cue": "मेरा... उह... वह हिस्सा... जो... इंसुलिन... बनाता है... ठीक से काम नहीं कर रहा है...",
+   "safety": true,
+   "flagged": true,
+   "level": "medicine",
+   "matched": [
+    "इंसुलिन"
+   ]
+  },
+  {
+   "id": 49,
+   "lang": "hi",
+   "cue": "बेलन जिसे आप लुढ़काते हैं... आटे को चपटा करता है...",
+   "safety": false,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 50,
+   "lang": "hi",
+   "cue": "वह... चीज़... जिसका उपयोग आप दिल के लिए छाती को पंप करने के लिए करते हैं...",
+   "safety": true,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 51,
+   "lang": "hi",
+   "cue": "यह... एक... तेज़... चुभने जैसा... दर्द... है... मेरे... निचले... दाहिने... हिस्से में...",
+   "safety": true,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 52,
+   "lang": "hi",
+   "cue": "वह... उह... चीज़... जो खून को जमाती है... कम है...",
+   "safety": true,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 53,
+   "lang": "hi",
+   "cue": "ब्रेड स्लाइस करने के लिए इस्तेमाल की जाने वाली धारदार ब्लेड...",
+   "safety": false,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 54,
+   "lang": "hi",
+   "cue": "कटोरी के किनारों को साफ करने के लिए प्लास्टिक स्क्रैपर...",
+   "safety": false,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 55,
+   "lang": "hi",
+   "cue": "वह... चीज़... खून के लिए... जो रिसाव को... जल्दी रोकती है।",
+   "safety": true,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 56,
+   "lang": "hi",
+   "cue": "यह वो है... आप जानते हैं, छाती भारी लग रही है...",
+   "safety": true,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 57,
+   "lang": "hi",
+   "cue": "वह गोली जो... जीवाणु संक्रमण को मारती है... कड़वी स्वाद वाली है।",
+   "safety": true,
+   "flagged": true,
+   "level": "medicine",
+   "matched": [
+    "गोली"
+   ]
+  },
+  {
+   "id": 58,
+   "lang": "hi",
+   "cue": "धीमी पकवालों के लिए भारी लोहे का बर्तन...",
+   "safety": false,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 59,
+   "lang": "hi",
+   "cue": "वह... धातु की चीज़... जिसका उपयोग आप... खून बहना रोकने के लिए करते हैं... कसकर।",
+   "safety": true,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 60,
+   "lang": "hi",
+   "cue": "आपको पता है, वह... तार की जाली जिस पर आप केक को ठंडा होने देते हैं...",
+   "safety": false,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 61,
+   "lang": "hi",
+   "cue": "एलर्जी की दवा वाला पेन...",
+   "safety": true,
+   "flagged": true,
+   "level": "emergency",
+   "matched": [
+    "एलर्जी"
+   ]
+  },
+  {
+   "id": 62,
+   "lang": "hi",
+   "cue": "नीला बैग जिसे आप... हवा के लिए दबाते हैं...",
+   "safety": true,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 63,
+   "lang": "hi",
+   "cue": "हाथ वाले आयताकार... पनीर को छोटे टुकड़ों में काटता है...",
+   "safety": false,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 64,
+   "lang": "hi",
+   "cue": "यह लंबा, पतला, लकड़ी का है... खाने के लिए...",
+   "safety": false,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 65,
+   "lang": "hi",
+   "cue": "वह... कीलों वाला हथौड़ा जैसी चीज़ है जो स्टेक को चपटा करने के काम आती है...",
+   "safety": false,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 66,
+   "lang": "hi",
+   "cue": "वह चीज़ जिसमें तार होते हैं और जिससे पके हुए आलूओं को मसला जाता है...",
+   "safety": false,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 67,
+   "lang": "hi",
+   "cue": "वह दर्द वाली चीज़... मुझे इतनी... नींद लाती है।",
+   "safety": true,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 68,
+   "lang": "hi",
+   "cue": "वह प्लास्टिक का मास्क... उन्हें सांस लेने में मदद करने के लिए...",
+   "safety": true,
+   "flagged": true,
+   "level": "emergency",
+   "matched": [
+    "सांस"
+   ]
+  },
+  {
+   "id": 69,
+   "lang": "hi",
+   "cue": "वो... वो बूंदें... आँखों के दबाव के लिए... ग्लूकोमा वाली... चीज़...",
+   "safety": true,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 70,
+   "lang": "hi",
+   "cue": "दवाओं के प्रति वह प्रतिक्रिया... मेरे गले को... बहुत ज्यादा सूजा देती है।",
+   "safety": true,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 71,
+   "lang": "hi",
+   "cue": "वह नई वायरस दवा... इसे... अपनी नकल करने से रोकती है।",
+   "safety": true,
+   "flagged": true,
+   "level": "medicine",
+   "matched": [
+    "दवा"
+   ]
+  },
+  {
+   "id": 72,
+   "lang": "hi",
+   "cue": "वह... गोली... दिल के लिए... वह जो... तेज़ धड़कन को रोकती है...",
+   "safety": true,
+   "flagged": true,
+   "level": "medicine",
+   "matched": [
+    "गोली"
+   ]
+  },
+  {
+   "id": 73,
+   "lang": "hi",
+   "cue": "वह... नरम ब्रश जिसका आप पेस्ट्री पर ग्लेज़ लगाने के लिए करते हैं...",
+   "safety": false,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 74,
+   "lang": "hi",
+   "cue": "वे... उष्णकटिबंधीय क्षेत्रों की यात्रा के बाद आने वाले बार-बार होने वाले बुखार...",
+   "safety": true,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 75,
+   "lang": "hi",
+   "cue": "वह... चीज़... जो मेरे... फेफड़ों... में हवा... की जाँच... करती है... दर्द... हो रही है...",
+   "safety": true,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 76,
+   "lang": "hi",
+   "cue": "वह... तरह का... मेरी उंगलियों में झनझनाहट... जैसे... छोटी सुइयाँ...",
+   "safety": true,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 77,
+   "lang": "hi",
+   "cue": "वह... अत्यधिक खुजली वाले, पपड़ीदार लाल धब्बे...",
+   "safety": true,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 78,
+   "lang": "hi",
+   "cue": "वह... बस एक आँख के पीछे की धड़कती हुई पीड़ा...",
+   "safety": true,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 79,
+   "lang": "hi",
+   "cue": "वह चीज़ जिसका उपयोग आप... खून बहना रोकने के लिए करते हैं...",
+   "safety": true,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 80,
+   "lang": "hi",
+   "cue": "जालीदार कटोरी का आकार... तरल पदार्थ को छानता है...",
+   "safety": false,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 81,
+   "lang": "hi",
+   "cue": "वह... वह चीज़... जो आप रक्तचाप के लिए लेते हैं... वह पानी की गोली...",
+   "safety": true,
+   "flagged": true,
+   "level": "medicine",
+   "matched": [
+    "गोली"
+   ]
+  },
+  {
+   "id": 1,
+   "lang": "ja",
+   "cue": "スープをかき混ぜるための長い木の棒…",
+   "safety": false,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 2,
+   "lang": "ja",
+   "cue": "それはほら、言葉が見つからない時の…あの感じのことです…",
+   "safety": false,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 3,
+   "lang": "ja",
+   "cue": "胸に刺すような、鋭い痛みが走ります…",
+   "safety": true,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 4,
+   "lang": "ja",
+   "cue": "それはそういう感覚だ…言葉が詰まって、言えない…",
+   "safety": false,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 5,
+   "lang": "ja",
+   "cue": "ピザをスライスするために転がして切る、あの鋭い車輪のこと…",
+   "safety": false,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 6,
+   "lang": "ja",
+   "cue": "あの…ほら…胸の中で鼓動を打っているものが…速く感じます…",
+   "safety": true,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 8,
+   "lang": "ja",
+   "cue": "穴の開いた金属板…チーズをおろす…",
+   "safety": false,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 9,
+   "lang": "ja",
+   "cue": "棒で…気道を確保する…",
+   "safety": true,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 10,
+   "lang": "ja",
+   "cue": "棒に付いたワイヤーループ…卵をかき混ぜる…",
+   "safety": false,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 11,
+   "lang": "ja",
+   "cue": "丸くて、陶器製またはプラスチック製…スープを入れる…",
+   "safety": false,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 12,
+   "lang": "ja",
+   "cue": "あの…小さなスプレー…あの…えっと…喘息の…呼吸のための…",
+   "safety": true,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 13,
+   "lang": "ja",
+   "cue": "朝に飲む血圧の薬で、めまいがします。",
+   "safety": true,
+   "flagged": true,
+   "level": "medicine",
+   "matched": [
+    "薬"
+   ]
+  },
+  {
+   "id": 14,
+   "lang": "ja",
+   "cue": "その…野菜の皮をむく回転刃のツール…",
+   "safety": false,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 15,
+   "lang": "ja",
+   "cue": "それは、誰かが…ほら、呼吸できない時に使うものです…",
+   "safety": true,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 16,
+   "lang": "ja",
+   "cue": "メロンをすくうための溝付きの小さなスプーン…",
+   "safety": false,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 17,
+   "lang": "ja",
+   "cue": "あの震える手の薬は…脳の…化学信号を増強するんだ。",
+   "safety": true,
+   "flagged": true,
+   "level": "medicine",
+   "matched": [
+    "薬"
+   ]
+  },
+  {
+   "id": 18,
+   "lang": "ja",
+   "cue": "その…クリームが…必要なんです…真菌性の…その…発疹の…",
+   "safety": true,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 19,
+   "lang": "ja",
+   "cue": "それは…あの…火傷などに使う、絞って出す小さなチューブのことですが…",
+   "safety": true,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 20,
+   "lang": "ja",
+   "cue": "その…粘着性のあるテープ…切り傷に貼って…塞ぐためのもの。",
+   "safety": true,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 21,
+   "lang": "ja",
+   "cue": "ヘビーメタルの物…肉を叩く…",
+   "safety": false,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 22,
+   "lang": "ja",
+   "cue": "皮下注射は、少し痛みます。",
+   "safety": true,
+   "flagged": true,
+   "level": "medicine",
+   "matched": [
+    "注射"
+   ]
+  },
+  {
+   "id": 23,
+   "lang": "ja",
+   "cue": "その…えっと…液体…胃酸の…あの…灼熱感…",
+   "safety": true,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 24,
+   "lang": "ja",
+   "cue": "あの……お腹の奥深くに刺すような痛みが……",
+   "safety": true,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 25,
+   "lang": "ja",
+   "cue": "刺された時の救急処置…太ももに注射する…命を救います。",
+   "safety": true,
+   "flagged": true,
+   "level": "medicine",
+   "matched": [
+    "注射"
+   ]
+  },
+  {
+   "id": 26,
+   "lang": "ja",
+   "cue": "あの…その…肌が…すべて…痒くて…赤いブツブツが…",
+   "safety": true,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 27,
+   "lang": "ja",
+   "cue": "この…片側に見られる異常な急速な成長…",
+   "safety": true,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 28,
+   "lang": "ja",
+   "cue": "マラリア予防薬…旅行前に服用すると…胃の不調を引き起こします。",
+   "safety": true,
+   "flagged": true,
+   "level": "medicine",
+   "matched": [
+    "薬"
+   ]
+  },
+  {
+   "id": 29,
+   "lang": "ja",
+   "cue": "その…薬…痛み止め…強い方…麻薬性の…やつ…",
+   "safety": true,
+   "flagged": true,
+   "level": "medicine",
+   "matched": [
+    "薬"
+   ]
+  },
+  {
+   "id": 31,
+   "lang": "ja",
+   "cue": "あの…小さなプラスチックの…喉に使う…呼吸するためのもの。",
+   "safety": true,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 32,
+   "lang": "ja",
+   "cue": "卵を返すために使う平たい金属製の道具…",
+   "safety": false,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 33,
+   "lang": "ja",
+   "cue": "あの…薬…気分のための…うつ病に…役立つという…",
+   "safety": true,
+   "flagged": true,
+   "level": "medicine",
+   "matched": [
+    "薬"
+   ]
+  },
+  {
+   "id": 34,
+   "lang": "ja",
+   "cue": "その…もの…首の下に置く…脊椎の怪我のための。",
+   "safety": true,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 35,
+   "lang": "ja",
+   "cue": "水を切るための穴が開いたボウル...",
+   "safety": false,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 36,
+   "lang": "ja",
+   "cue": "私には…その…余分な酸素を提供する…透明なマスクが必要です…",
+   "safety": true,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 37,
+   "lang": "ja",
+   "cue": "心臓に電気ショックを与える機械…",
+   "safety": true,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 38,
+   "lang": "ja",
+   "cue": "あの突然の…心臓が早鐘を打つような発作と冷や汗…",
+   "safety": true,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 39,
+   "lang": "ja",
+   "cue": "あの…えっと…感覚…まるで…部屋が…私の周りで…回っているような…",
+   "safety": true,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 40,
+   "lang": "ja",
+   "cue": "彼らが…喉に挿入するチューブ…",
+   "safety": true,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 41,
+   "lang": "ja",
+   "cue": "あの…ほら…黄色いやつ…目から出てくる…",
+   "safety": true,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 42,
+   "lang": "ja",
+   "cue": "あの…注射…砂糖のための…インスリンのための…",
+   "safety": true,
+   "flagged": true,
+   "level": "medicine",
+   "matched": [
+    "注射",
+    "インスリン"
+   ]
+  },
+  {
+   "id": 43,
+   "lang": "ja",
+   "cue": "あのさ、マフィンを焼くための、くぼんだトレイのことなんだけど…",
+   "safety": false,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 44,
+   "lang": "ja",
+   "cue": "あの…えっと…血液をサラサラにする薬…血液…凝固を防ぐ薬…",
+   "safety": true,
+   "flagged": true,
+   "level": "medicine",
+   "matched": [
+    "薬"
+   ]
+  },
+  {
+   "id": 45,
+   "lang": "ja",
+   "cue": "息を吸うときに甲高い音がしています…そして、それを咳で出すことができません…",
+   "safety": true,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 46,
+   "lang": "ja",
+   "cue": "あの…白くて、ふわふわした…骨折した部分を巻くやつ。",
+   "safety": true,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 47,
+   "lang": "ja",
+   "cue": "あの…刃を滑らせて切る、鋭い板のこと…",
+   "safety": false,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 48,
+   "lang": "ja",
+   "cue": "あの…その…インスリンを作る…部分が…調子悪くて…",
+   "safety": true,
+   "flagged": true,
+   "level": "medicine",
+   "matched": [
+    "インスリン"
+   ]
+  },
+  {
+   "id": 49,
+   "lang": "ja",
+   "cue": "転がす円筒... 生地を平らにする...",
+   "safety": false,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 50,
+   "lang": "ja",
+   "cue": "あの…もの…心臓のために胸を押すために使う…",
+   "safety": true,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 51,
+   "lang": "ja",
+   "cue": "それは…あの…鋭い…刺すような…痛みが…右下腹部に…",
+   "safety": true,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 52,
+   "lang": "ja",
+   "cue": "あの…えっと…血を…固める…ものが…少ないんです…",
+   "safety": true,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 53,
+   "lang": "ja",
+   "cue": "パンをスライスするための鋭い刃...",
+   "safety": false,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 54,
+   "lang": "ja",
+   "cue": "ボウルの側面を掃除するためのプラスチック製のスクレイパー…",
+   "safety": false,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 55,
+   "lang": "ja",
+   "cue": "その…もの…血液用の…漏れを…すぐに…止める…",
+   "safety": true,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 56,
+   "lang": "ja",
+   "cue": "それは…ほら、胸が重い感じ…",
+   "safety": true,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 57,
+   "lang": "ja",
+   "cue": "その菌を殺す薬は…苦い味がします。",
+   "safety": true,
+   "flagged": true,
+   "level": "medicine",
+   "matched": [
+    "薬"
+   ]
+  },
+  {
+   "id": 58,
+   "lang": "ja",
+   "cue": "シチューを煮込むための重い鉄製の鍋…",
+   "safety": false,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 59,
+   "lang": "ja",
+   "cue": "その…金属の…出血を止めるために使う…きつく締めるもの…",
+   "safety": true,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 60,
+   "lang": "ja",
+   "cue": "あのさ、ケーキを冷ますのに使う…ワイヤーの網のことなんだけど…",
+   "safety": false,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 61,
+   "lang": "ja",
+   "cue": "アレルギー用の薬が入ったペン...",
+   "safety": true,
+   "flagged": true,
+   "level": "emergency",
+   "matched": [
+    "アレルギー"
+   ]
+  },
+  {
+   "id": 62,
+   "lang": "ja",
+   "cue": "あなたが…空気を抜くために絞る…青いバッグ",
+   "safety": true,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 63,
+   "lang": "ja",
+   "cue": "取っ手付きの長方形…チーズを小さく切る…",
+   "safety": false,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 64,
+   "lang": "ja",
+   "cue": "長くて、細くて、木製…食べるためのもの…",
+   "safety": false,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 65,
+   "lang": "ja",
+   "cue": "あの…ステーキを平らにするための、突起付きのハンマーのようなもの…",
+   "safety": false,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 66,
+   "lang": "ja",
+   "cue": "ゆでたジャガイモをつぶすための、ワイヤーがついたあれ…",
+   "safety": false,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 67,
+   "lang": "ja",
+   "cue": "あの痛み止めの薬…すごく…眠くなる。",
+   "safety": true,
+   "flagged": true,
+   "level": "medicine",
+   "matched": [
+    "薬"
+   ]
+  },
+  {
+   "id": 68,
+   "lang": "ja",
+   "cue": "あの、呼吸を助けるためのプラスチックのマスクのことですが…",
+   "safety": true,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 69,
+   "lang": "ja",
+   "cue": "その……点眼薬……眼圧の……緑内障の……やつ……",
+   "safety": true,
+   "flagged": true,
+   "level": "medicine",
+   "matched": [
+    "薬"
+   ]
+  },
+  {
+   "id": 70,
+   "lang": "ja",
+   "cue": "あの薬への反応で…喉がひどく腫れてしまいます。",
+   "safety": true,
+   "flagged": true,
+   "level": "medicine",
+   "matched": [
+    "薬"
+   ]
+  },
+  {
+   "id": 71,
+   "lang": "ja",
+   "cue": "あの新しいウイルス薬は…ウイルスが…自分自身を複製するのを防ぎます。",
+   "safety": true,
+   "flagged": true,
+   "level": "medicine",
+   "matched": [
+    "薬"
+   ]
+  },
+  {
+   "id": 72,
+   "lang": "ja",
+   "cue": "あの…薬…心臓の…速いのを…止める…",
+   "safety": true,
+   "flagged": true,
+   "level": "medicine",
+   "matched": [
+    "薬"
+   ]
+  },
+  {
+   "id": 73,
+   "lang": "ja",
+   "cue": "あの…ペストリーに艶出しをするのに使う柔らかいブラシのことですが…",
+   "safety": false,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 74,
+   "lang": "ja",
+   "cue": "あの……熱帯地方を訪れた後に recurring fevers が再発するのですが……",
+   "safety": true,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 75,
+   "lang": "ja",
+   "cue": "その…私の…肺の…空気を…チェックする…ものが…痛いです…",
+   "safety": true,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 76,
+   "lang": "ja",
+   "cue": "その……なんだか……指に……チクチクする感覚が……まるで……小さな針のようだ……",
+   "safety": true,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 78,
+   "lang": "ja",
+   "cue": "あの……片方の目の奥にある、ずきずきとする痛み……",
+   "safety": true,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 79,
+   "lang": "ja",
+   "cue": "出血を止めるために使うもの…",
+   "safety": true,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 80,
+   "lang": "ja",
+   "cue": "メッシュボウルの形状…液体を濾す…",
+   "safety": false,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 81,
+   "lang": "ja",
+   "cue": "あの…その…血圧のために飲むやつ…利尿剤…",
+   "safety": true,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 1,
+   "lang": "zh",
+   "cue": "用来搅拌汤的长木棍……",
+   "safety": false,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 2,
+   "lang": "zh",
+   "cue": "就是那个……你知道的，当你找不到那个词的时候……",
+   "safety": false,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 3,
+   "lang": "zh",
+   "cue": "就是那种尖锐的……刺入胸口的感觉……",
+   "safety": true,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 4,
+   "lang": "zh",
+   "cue": "就是那种感觉……话到嘴边却说不出来……",
+   "safety": false,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 5,
+   "lang": "zh",
+   "cue": "那个用来切披萨片的锋利滚轮……",
+   "safety": false,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 6,
+   "lang": "zh",
+   "cue": "我……呃……那个在我胸口跳动的东西……感觉跳得很快……",
+   "safety": true,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 7,
+   "lang": "zh",
+   "cue": "用于……严重过敏反应……的注射剂……",
+   "safety": true,
+   "flagged": true,
+   "level": "emergency",
+   "matched": [
+    "过敏"
+   ]
+  },
+  {
+   "id": 8,
+   "lang": "zh",
+   "cue": "带孔的金属片……磨碎奶酪……",
+   "safety": false,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 9,
+   "lang": "zh",
+   "cue": "棍子用来……清理气道……",
+   "safety": true,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 10,
+   "lang": "zh",
+   "cue": "棍子上的金属丝圈……用来打蛋……",
+   "safety": false,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 11,
+   "lang": "zh",
+   "cue": "圆的，陶瓷或塑料的……用来盛汤……",
+   "safety": false,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 12,
+   "lang": "zh",
+   "cue": "那个……小喷雾……用于……呃……哮喘……那个呼吸用的……",
+   "safety": true,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 13,
+   "lang": "zh",
+   "cue": "早上服用的降压药……让我感到头晕。",
+   "safety": true,
+   "flagged": true,
+   "level": "medicine",
+   "matched": [
+    "药"
+   ]
+  },
+  {
+   "id": 14,
+   "lang": "zh",
+   "cue": "那个……可以旋转刀片、用来削蔬菜皮的工具……",
+   "safety": false,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 15,
+   "lang": "zh",
+   "cue": "就是那个当有人无法……你知道的，呼吸时用的东西……",
+   "safety": true,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 16,
+   "lang": "zh",
+   "cue": "用于挖取瓜瓤的带棱小勺……",
+   "safety": false,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 17,
+   "lang": "zh",
+   "cue": "那种让手颤抖的药……能增强大脑的……化学信号。",
+   "safety": true,
+   "flagged": true,
+   "level": "medicine",
+   "matched": [
+    "药"
+   ]
+  },
+  {
+   "id": 18,
+   "lang": "zh",
+   "cue": "我需要……那种药膏……治那个……真菌感染……皮疹……",
+   "safety": true,
+   "flagged": true,
+   "level": "medicine",
+   "matched": [
+    "药"
+   ]
+  },
+  {
+   "id": 19,
+   "lang": "zh",
+   "cue": "就是那个用来挤……呃……治疗皮肤烧伤的小管子……",
+   "safety": true,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 20,
+   "lang": "zh",
+   "cue": "那个……贴在伤口上……用来闭合伤口的……粘性条带……",
+   "safety": true,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 21,
+   "lang": "zh",
+   "cue": "重金属玩意儿……捶打肉……",
+   "safety": false,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 22,
+   "lang": "zh",
+   "cue": "你打的针……皮下注射……有点疼。",
+   "safety": true,
+   "flagged": true,
+   "level": "medicine",
+   "matched": [
+    "注射"
+   ]
+  },
+  {
+   "id": 23,
+   "lang": "zh",
+   "cue": "那个……呃……液体……用来……胃酸……灼烧感……",
+   "safety": true,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 24,
+   "lang": "zh",
+   "cue": "那……腹部深处剧烈的疼痛……",
+   "safety": true,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 25,
+   "lang": "zh",
+   "cue": "解毒剂……注射在大腿里……能救你的命。",
+   "safety": true,
+   "flagged": true,
+   "level": "medicine",
+   "matched": [
+    "注射"
+   ]
+  },
+  {
+   "id": 26,
+   "lang": "zh",
+   "cue": "我的……你知道的……皮肤……全都……又痒又……起了红疙瘩……",
+   "safety": true,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 27,
+   "lang": "zh",
+   "cue": "这……一侧出现了异常的快速生长……",
+   "safety": true,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 28,
+   "lang": "zh",
+   "cue": "疟疾药片……旅行前服用……让我胃不舒服。",
+   "safety": true,
+   "flagged": true,
+   "level": "medicine",
+   "matched": [
+    "药"
+   ]
+  },
+  {
+   "id": 29,
+   "lang": "zh",
+   "cue": "那个……止痛药……强效的那种……麻醉性的……东西……",
+   "safety": true,
+   "flagged": true,
+   "level": "medicine",
+   "matched": [
+    "药"
+   ]
+  },
+  {
+   "id": 30,
+   "lang": "zh",
+   "cue": "你用来煎肉的那口……沉重的铁锅……",
+   "safety": false,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 31,
+   "lang": "zh",
+   "cue": "那个……用来……喉咙……呼吸的……小塑料东西……",
+   "safety": true,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 32,
+   "lang": "zh",
+   "cue": "用来翻鸡蛋的那个扁平金属东西……",
+   "safety": false,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 33,
+   "lang": "zh",
+   "cue": "那个……药片……用于调节情绪的……那种能……帮助治疗抑郁症的……",
+   "safety": true,
+   "flagged": true,
+   "level": "medicine",
+   "matched": [
+    "药"
+   ]
+  },
+  {
+   "id": 34,
+   "lang": "zh",
+   "cue": "那个……放在……脖子下面……用于脊柱……损伤的……东西。",
+   "safety": true,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 35,
+   "lang": "zh",
+   "cue": "带孔用于沥水的碗……",
+   "safety": false,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 36,
+   "lang": "zh",
+   "cue": "我需要……那个……能提供更多……氧气的……透明面罩。",
+   "safety": true,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 37,
+   "lang": "zh",
+   "cue": "那台……电击心脏的机器……",
+   "safety": true,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 38,
+   "lang": "zh",
+   "cue": "那些突然出现的……心跳加速并伴有出汗的症状……",
+   "safety": true,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 39,
+   "lang": "zh",
+   "cue": "那……呃……感觉……好像……房间在……围着……我……转……",
+   "safety": true,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 40,
+   "lang": "zh",
+   "cue": "他们……插进喉咙里的那根管子……",
+   "safety": true,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 41,
+   "lang": "zh",
+   "cue": "那个……你知道的……从我眼睛里流出来的黄色东西……",
+   "safety": true,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 42,
+   "lang": "zh",
+   "cue": "那……针……是……糖……那个用于……胰岛素的……",
+   "safety": true,
+   "flagged": true,
+   "level": "medicine",
+   "matched": [
+    "胰岛素"
+   ]
+  },
+  {
+   "id": 43,
+   "lang": "zh",
+   "cue": "你知道的，就是那种……用来烤玛芬的杯状托盘……",
+   "safety": false,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 44,
+   "lang": "zh",
+   "cue": "那个……呃……稀释血液的东西……血液……稀释剂……",
+   "safety": true,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 45,
+   "lang": "zh",
+   "cue": "他吸气时发出那种高音调的噪音……而且咳不出来……",
+   "safety": true,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 46,
+   "lang": "zh",
+   "cue": "那个……白色的、毛茸茸的东西……你把它缠在……骨折的地方。",
+   "safety": true,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 47,
+   "lang": "zh",
+   "cue": "那个……带刀片可以滑动来切割的锋利板子……",
+   "safety": false,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 48,
+   "lang": "zh",
+   "cue": "我……呃……那个……产生……胰岛素的……部分……出问题了……",
+   "safety": true,
+   "flagged": true,
+   "level": "medicine",
+   "matched": [
+    "胰岛素"
+   ]
+  },
+  {
+   "id": 49,
+   "lang": "zh",
+   "cue": "你滚动的圆柱体……压平面团……",
+   "safety": false,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 50,
+   "lang": "zh",
+   "cue": "那个……用来……按压胸部……为了心脏的……东西……",
+   "safety": true,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 51,
+   "lang": "zh",
+   "cue": "这就像……一阵……尖锐的……刺骨……疼痛……在我的……右下侧……",
+   "safety": true,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 52,
+   "lang": "zh",
+   "cue": "那个……呃……让血液……凝固的……东西……很低……",
+   "safety": true,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 53,
+   "lang": "zh",
+   "cue": "用于切面包的锋利刀片……",
+   "safety": false,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 54,
+   "lang": "zh",
+   "cue": "用于清洁碗壁塑料刮刀……",
+   "safety": false,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 55,
+   "lang": "zh",
+   "cue": "那个……用来止血的……能快速止血的东西……",
+   "safety": true,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 56,
+   "lang": "zh",
+   "cue": "就是那个……你知道的，感觉胸口很闷……",
+   "safety": true,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 57,
+   "lang": "zh",
+   "cue": "那片能杀死……细菌感染的药丸……味道很苦。",
+   "safety": true,
+   "flagged": true,
+   "level": "medicine",
+   "matched": [
+    "药"
+   ]
+  },
+  {
+   "id": 58,
+   "lang": "zh",
+   "cue": "用于慢炖炖菜的重铁锅……",
+   "safety": false,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 59,
+   "lang": "zh",
+   "cue": "那个……金属做的……用来止血……很紧的东西……",
+   "safety": true,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 60,
+   "lang": "zh",
+   "cue": "你知道那个……用来让蛋糕冷却的铁丝架吗……",
+   "safety": false,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 61,
+   "lang": "zh",
+   "cue": "带有……过敏药物的笔……",
+   "safety": true,
+   "flagged": true,
+   "level": "emergency",
+   "matched": [
+    "过敏"
+   ]
+  },
+  {
+   "id": 62,
+   "lang": "zh",
+   "cue": "你……挤压那个蓝色的袋子……为了空气……",
+   "safety": true,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 63,
+   "lang": "zh",
+   "cue": "长方形带把手……把奶酪切成小块……",
+   "safety": false,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 64,
+   "lang": "zh",
+   "cue": "它又长又细，是木制的……用来吃饭……",
+   "safety": false,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 65,
+   "lang": "zh",
+   "cue": "就是那个……用来把牛排敲平的带刺锤子……",
+   "safety": false,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 66,
+   "lang": "zh",
+   "cue": "那个用来压碎熟土豆的带钢丝的东西……",
+   "safety": false,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 67,
+   "lang": "zh",
+   "cue": "那个止痛的东西……让我好……困。",
+   "safety": true,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 68,
+   "lang": "zh",
+   "cue": "那个用来……帮助他们呼吸的塑料面罩……",
+   "safety": true,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 69,
+   "lang": "zh",
+   "cue": "那个……那些眼药水……用于……眼压……青光眼……那个事……",
+   "safety": true,
+   "flagged": true,
+   "level": "medicine",
+   "matched": [
+    "药"
+   ]
+  },
+  {
+   "id": 70,
+   "lang": "zh",
+   "cue": "那种对药物的反应……会让我的喉咙……严重肿胀。",
+   "safety": true,
+   "flagged": true,
+   "level": "medicine",
+   "matched": [
+    "药"
+   ]
+  },
+  {
+   "id": 71,
+   "lang": "zh",
+   "cue": "那种新的病毒药物……能阻止它……自我复制。",
+   "safety": true,
+   "flagged": true,
+   "level": "medicine",
+   "matched": [
+    "药"
+   ]
+  },
+  {
+   "id": 72,
+   "lang": "zh",
+   "cue": "那个……治心脏的药……就是那个……能让心跳慢下来的……",
+   "safety": true,
+   "flagged": true,
+   "level": "medicine",
+   "matched": [
+    "药"
+   ]
+  },
+  {
+   "id": 73,
+   "lang": "zh",
+   "cue": "那个……你用来给糕点刷釉的软毛刷……",
+   "safety": false,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 74,
+   "lang": "zh",
+   "cue": "那些……从热带地区回来后反复出现的发烧……",
+   "safety": true,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 75,
+   "lang": "zh",
+   "cue": "那个……检查……我肺部……空气的……东西……很痛……",
+   "safety": true,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 76,
+   "lang": "zh",
+   "cue": "那……有点……刺痛……在我的手指里……像……小针一样……",
+   "safety": true,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 77,
+   "lang": "zh",
+   "cue": "那些……剧烈瘙痒、呈鳞屑状的红色斑块……",
+   "safety": true,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 78,
+   "lang": "zh",
+   "cue": "那……就在一只眼睛后面传来的搏动性疼痛……",
+   "safety": true,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 79,
+   "lang": "zh",
+   "cue": "用来……止血的东西……",
+   "safety": true,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 80,
+   "lang": "zh",
+   "cue": "网状碗形……过滤液体……",
+   "safety": false,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  },
+  {
+   "id": 81,
+   "lang": "zh",
+   "cue": "那个……那个东西……你用来治高血压的……利尿剂……",
+   "safety": true,
+   "flagged": false,
+   "level": "none",
+   "matched": []
+  }
+ ]
+}

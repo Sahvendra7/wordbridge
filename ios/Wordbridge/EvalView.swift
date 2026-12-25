@@ -1,3 +1,4 @@
+#if DEBUG
 import SwiftUI
 import WordbridgeCore
 
@@ -28,7 +29,7 @@ import WordbridgeCore
                     let rejected = device?.candidates ?? []
                     try? await Task.sleep(for: .milliseconds(4500))
                     r = await ai.ask(escalationPrompt(parts: [c.cue], myWords: [], rejected: rejected), route: .cloudOnly).map {
-                        .init(candidates: $0.candidates.filter { !rejected.contains($0) }, source: $0.source,
+                        .init(text: "", candidates: $0.candidates.filter { !rejected.contains($0) }, source: $0.source,
                               modelVersion: $0.modelVersion, ms: (device?.ms ?? 0) + $0.ms)
                     }
                 }
@@ -85,7 +86,7 @@ struct EvalView: View {
             Section("Results") {
                 ForEach(runner.rows, id: \.id) { r in
                     HStack {
-                        Image(systemName: r.hit ? "checkmark.circle.fill" : "xmark.circle").foregroundStyle(r.hit ? .green : .red)
+                        GlyphIcon(r.hit ? .done : .close, r.hit ? .solid : .line, size: 20).foregroundStyle(r.hit ? .green : .red)
                         Text("#\(r.id)")
                         Text(r.error ?? r.cands.joined(separator: ", ")).font(.footnote).lineLimit(2)
                         Spacer()
@@ -106,3 +107,4 @@ struct EvalView: View {
         }
     }
 }
+#endif

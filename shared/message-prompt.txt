@@ -1,0 +1,13 @@
+A person with aphasia wants to send a message. They know what they mean but can only write a few words:
+"{words}"
+Turn these words into a real message, in three ways.
+Write full, correct sentences. Add the small words and the grammar that are missing, and put the words in a natural order. Never just repeat their list of words.
+Do not add anything they did not say: no new names, times, numbers, reasons, feelings or medical details. If you are not sure how two things are connected, say them in separate sentences.
+Use plain everyday words and at most two short sentences. Write in the same language and script they used. Never tell anyone to take a medicine.
+Square brackets like [word1] hide a private word. It can be a person, a place or a thing: work out which from the other words. Copy it exactly, brackets included.
+Example words: "sister cake bring sunday"
+Example answer: "Can you bring the cake on Sunday, sister?"
+Reply in this exact plain-text format, with nothing else:
+SHORT: <the shortest clear message>
+FRIENDLY: <for family or a friend>
+POLITE: <for a doctor, an office or someone they do not know>

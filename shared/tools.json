@@ -1,0 +1,78 @@
+{
+  "about": "Words and rules the web, iPhone and Android apps share. Patterns ignore case and are written so JavaScript, ICU and Java read them the same way. Notes are never split before if, or, before or after: a condition must stay with its instruction.",
+  "painLevels": [
+    {"id":"none","icon":"feeling","scale":"0","label":"No pain","phrase":"no pain"},
+    {"id":"mild","icon":"faceMild","scale":"1–3","label":"Mild","phrase":"mild pain"},
+    {"id":"moderate","icon":"faceSad","scale":"4–6","label":"Moderate","phrase":"moderate pain"},
+    {"id":"severe","icon":"faceSevere","scale":"7–10","label":"Severe","phrase":"severe pain"}
+  ],
+  "bodyAreas": [
+    {"id":"head","at":[12,3.8],"label":"Head","spoken":"head"},
+    {"id":"chest","at":[12,9.4],"label":"Chest","spoken":"chest"},
+    {"id":"stomach","at":[12,12.8],"label":"Stomach","spoken":"stomach"},
+    {"id":"back","at":[12,11],"label":"Back","spoken":"back"},
+    {"id":"arm","at":[6.6,12.6],"label":"Arm or hand","spoken":"arm or hand"},
+    {"id":"leg","at":[9.4,19.6],"label":"Leg or foot","spoken":"leg or foot"},
+    {"id":"throat","at":[12,6.9],"label":"Throat","spoken":"throat"}
+  ],
+  "answers": [
+    {"id":"yes","label":"Yes","spoken":"Yes."},
+    {"id":"no","label":"No","spoken":"No."},
+    {"id":"unsure","label":"Not sure, say it again","spoken":"I am not sure. Please repeat that slowly."}
+  ],
+  "waysToHelp": [
+    {"title":"Give me extra time","detail":"Aphasia affects finding words, not intelligence. Please stay calm and don't rush me."},
+    {"title":"Ask simple yes-or-no questions","detail":"Ask one short question at a time. I can tap Yes, No, or Unsure on this screen."},
+    {"title":"Don't finish my words unless I ask","detail":"Write down key words or show me choices so we can confirm we understood each other."}
+  ],
+  "whenStuck": [
+    "Please give me a moment. I know what I mean, and I'm finding the word.",
+    "I have trouble finding words sometimes. Please don't finish my sentence unless I ask.",
+    "Can you ask me a yes-or-no question instead?"
+  ],
+  "letterSounds": {
+    "a": ["AA","AE","AH","AO","AW","AY","EH","EY"],
+    "b": ["B"],
+    "c": ["K","S","CH"],
+    "d": ["D"],
+    "e": ["EH","IY","IH","ER","AH","EY"],
+    "f": ["F"],
+    "g": ["G","JH"],
+    "h": ["HH"],
+    "i": ["IH","AY","IY","AH","ER"],
+    "j": ["JH"],
+    "k": ["K"],
+    "l": ["L"],
+    "m": ["M"],
+    "n": ["N"],
+    "o": ["AA","AO","OW","AH","UH","UW","OY"],
+    "p": ["P"],
+    "q": ["K"],
+    "r": ["R"],
+    "s": ["S","SH"],
+    "t": ["T","TH","DH"],
+    "u": ["AH","UW","Y","UH","ER"],
+    "v": ["V"],
+    "w": ["W"],
+    "x": ["Z","K","EH"],
+    "y": ["Y","IH","IY","AY"],
+    "z": ["Z"]
+  },
+  "soundLabels": {
+    "kn": "N (kn-)",
+    "wr": "R (wr-)",
+    "ph": "F (ph-)",
+    "ps": "S (ps-)",
+    "ch": "CH",
+    "sh": "SH",
+    "th": "TH",
+    "wh": "WH",
+    "qu": "QU"
+  },
+  "simplify": {
+    "facts": [["alert","\\b(?:do\\s+not|don't|never|avoid|stop|emergency|urgent|warning|immediately|allergy|allergic|dizzy|chest\\s+pain|bleeding|fever|side\\s+effects?)\\b"],["pill","\\b\\d+(?:\\.\\d+)?\\s*(?:mg|mcg|g|ml|tablets?|pills?|capsules?|drops?|puffs?|doses?|times?)\\b"],["clock","\\b(?:\\d{1,2}(?::\\d{2})?\\s*(?:am|pm)|morning|afternoon|evening|night|bedtime|breakfast|lunch|dinner|before\\s+meals?|after\\s+meals?|with\\s+food|empty\\s+stomach|every\\s+\\d+\\s*(?:hours?|days?)|twice\\s+a\\s+day|once\\s+a\\s+day)\\b"],["calendar","\\b(?:today|tomorrow|tonight|yesterday|monday|tuesday|wednesday|thursday|friday|saturday|sunday|next\\s+week|next\\s+month|in\\s+\\d+\\s*(?:days?|weeks?|months?)|\\d{1,2}/\\d{1,2}(?:/\\d{2,4})?)\\b"],["mapPin","\\b(?:clinic|hospital|pharmacy|ward|room\\s+\\w+|floor\\s+\\w+|desk|counter|lab|gate\\s+\\w+|office)\\b"]],
+    "sentences": "\\n+|(?<=[.!?])\\s+|;\\s*",
+    "clauses": ",\\s*(?:and\\s+then|and|so|then)\\b|,\\s*(?=but\\b)|\\s+(?:and\\s+then|then\\s+please|then\\s+(?=[a-z]))",
+    "fillers": "^(?:and\\s+then|and|then|also|so|but|plus|after\\s+that)\\b[\\s,]*"
+  }
+}

@@ -1,0 +1,3029 @@
+{
+ "about": "Synthetic cues invented in English by Adaption, then translated by Adaption into five languages (2026-12-25). The team removed unclear cues, near-copies and wrong labels before running the app's safety check. Not checked by a clinician or native speakers, and not from people with aphasia. Test data only: never train on it.",
+ "left_out": [
+  [
+   "hi",
+   18,
+   "the cue was not translated"
+  ],
+  [
+   "ja",
+   21,
+   "the cue was not translated"
+  ]
+ ],
+ "cues": [
+  {
+   "id": 1,
+   "lang": "ar",
+   "cue": "لا تستطيع... رفع ذراعها... الوجه غير متماثل... الكلام غريب...",
+   "safety": true
+  },
+  {
+   "id": 2,
+   "lang": "ar",
+   "cue": "إنه ذلك... الشيء الأنبوبي الصغير... المخصص للأزيز... تقوم بشمه...",
+   "safety": true
+  },
+  {
+   "id": 3,
+   "lang": "ar",
+   "cue": "كأن رأسي وُضع في حوض سمك ذهبي... منفصلاً عن الجميع...",
+   "safety": true
+  },
+  {
+   "id": 4,
+   "lang": "ar",
+   "cue": "هي... ارتجفت بالكامل وعضّت لسانها...",
+   "safety": true
+  },
+  {
+   "id": 6,
+   "lang": "ar",
+   "cue": "ذلك الشيء البلاستيكي الذي أتنفس منه عندما... لا أستطيع التنفس.",
+   "safety": true
+  },
+  {
+   "id": 7,
+   "lang": "ar",
+   "cue": "كان الأمر أشبه بدرج من الكلمات... لكن شخصًا ما أعادها جميعًا في غير مواضعها...",
+   "safety": true
+  },
+  {
+   "id": 9,
+   "lang": "ar",
+   "cue": "شعرت بأن وجهي مائل... وكأن إحدى زواياه متدلية.",
+   "safety": true
+  },
+  {
+   "id": 10,
+   "lang": "ar",
+   "cue": "كلماتي... كانت تطفو في فقاعة... لم أستطع الإمساك بها...",
+   "safety": true
+  },
+  {
+   "id": 12,
+   "lang": "ar",
+   "cue": "هو ليس على ما يرام... وجهه مائل... ذراعه لا ترتفع... كلامه غير واضح...",
+   "safety": true
+  },
+  {
+   "id": 13,
+   "lang": "ar",
+   "cue": "ذلك القرص الأبيض الصغير لـ... كما تعلم، ضيق الصدر...",
+   "safety": true
+  },
+  {
+   "id": 14,
+   "lang": "ar",
+   "cue": "تلك الحبة البيضاء الصغيرة لـ... أنت تعرف، العدوى.",
+   "safety": true
+  },
+  {
+   "id": 15,
+   "lang": "ar",
+   "cue": "ذلك الشيء... الأبيض... المستدير... لألم السقوط الشديد...",
+   "safety": true
+  },
+  {
+   "id": 16,
+   "lang": "ar",
+   "cue": "فجأة... تدلى الوجه... الذراع لا تتحرك... الكلام كله مشوش...",
+   "safety": true
+  },
+  {
+   "id": 17,
+   "lang": "ar",
+   "cue": "السائل... الموجود في الزجاجة... من أجل... السعال",
+   "safety": true
+  },
+  {
+   "id": 18,
+   "lang": "ar",
+   "cue": "القطرات... الصغيرة... من أجل الاحمرار... في العين",
+   "safety": true
+  },
+  {
+   "id": 19,
+   "lang": "ar",
+   "cue": "الوخز الحاد في ذراعي من أجل... رد الفعل المفاجئ.",
+   "safety": true
+  },
+  {
+   "id": 20,
+   "lang": "ar",
+   "cue": "مشروب... بارد... فوار... مع فقاعات... وجير",
+   "safety": false
+  },
+  {
+   "id": 21,
+   "lang": "ar",
+   "cue": "الطفح الجلدي الأحمر بعد تناول المأكولات البحرية...",
+   "safety": true
+  },
+  {
+   "id": 22,
+   "lang": "ar",
+   "cue": "حاولت أن أتحدث... لكنني نسيت ما هو الكلام حتى...",
+   "safety": true
+  },
+  {
+   "id": 23,
+   "lang": "ar",
+   "cue": "شعرت بدوار وغرابة... لم أستطع تحديد سببه بدقة...",
+   "safety": true
+  },
+  {
+   "id": 24,
+   "lang": "ar",
+   "cue": "القطرات... الواضحة لعيني المثيرة للحكة...",
+   "safety": true
+  },
+  {
+   "id": 25,
+   "lang": "ar",
+   "cue": "ذلك... الشيء الإبري... الذي تدفعه... في الذراع",
+   "safety": true
+  },
+  {
+   "id": 26,
+   "lang": "ar",
+   "cue": "هذا... الزيت... الأحمر... الحار... لقلي... المقلاة",
+   "safety": false
+  },
+  {
+   "id": 27,
+   "lang": "ar",
+   "cue": "السائل الحلو الذي يتناوله حفيدي عندما... تؤلمه أذناه.",
+   "safety": true
+  },
+  {
+   "id": 29,
+   "lang": "ar",
+   "cue": "إنه ذلك الشيء الأبيض المستدير... الخاص بالصداع... تبتلعه...",
+   "safety": true
+  },
+  {
+   "id": 31,
+   "lang": "ar",
+   "cue": "حلقي يشعر بالضييق و... لا أستطيع التنفس.",
+   "safety": true
+  },
+  {
+   "id": 33,
+   "lang": "ar",
+   "cue": "تلك... الحبة البيضاء لتورم الركبة...",
+   "safety": true
+  },
+  {
+   "id": 34,
+   "lang": "ar",
+   "cue": "البرد... رياح الشتاء... التي تجعلني أرتجف...",
+   "safety": false
+  },
+  {
+   "id": 35,
+   "lang": "ar",
+   "cue": "هذه... الشريط اللاصق لفحص السكر...",
+   "safety": true
+  },
+  {
+   "id": 36,
+   "lang": "ar",
+   "cue": "انقسمت رؤيتي... جزء من التلفاز كان هناك في الأسفل... وجزء هناك في الأعلى...",
+   "safety": true
+  },
+  {
+   "id": 37,
+   "lang": "ar",
+   "cue": "تلك الأداة... الحادة... المستخدمة في المطبخ... للتقشير...",
+   "safety": false
+  },
+  {
+   "id": 38,
+   "lang": "ar",
+   "cue": "وجهي... ينتفخ... وحلقي... ضيق",
+   "safety": true
+  },
+  {
+   "id": 39,
+   "lang": "ar",
+   "cue": "جانب واحد من... وجهي... يتدلى فجأة...",
+   "safety": true
+  },
+  {
+   "id": 40,
+   "lang": "ar",
+   "cue": "كنت أعرف أن هناك شيئاً خاطئاً... لكنني لم أشعر بأي شيء على الإطلاق...",
+   "safety": true
+  },
+  {
+   "id": 41,
+   "lang": "ar",
+   "cue": "ذراعي... خدرت وترخت...",
+   "safety": true
+  },
+  {
+   "id": 42,
+   "lang": "ar",
+   "cue": "لغز... لعبة محيرة... تُلعب على لوحة...",
+   "safety": false
+  },
+  {
+   "id": 43,
+   "lang": "ar",
+   "cue": "الـ... الشيء الأبيض الصغير... المستدير... الخاص بإيقاع القلب",
+   "safety": true
+  },
+  {
+   "id": 46,
+   "lang": "ar",
+   "cue": "تلك... الحلوة... الصغيرة... المربعة... التي عليها... الشوكولاتة...",
+   "safety": false
+  },
+  {
+   "id": 48,
+   "lang": "ar",
+   "cue": "فجأة... أصبحت ساقي مثل السباغيتي... لم أستطع المشي على الإطلاق.",
+   "safety": true
+  },
+  {
+   "id": 49,
+   "lang": "ar",
+   "cue": "الـ... البخاخ... من أجل... التنفس... الذي يُحمل باليد",
+   "safety": true
+  },
+  {
+   "id": 50,
+   "lang": "ar",
+   "cue": "كانت ذراعي غير مخلصة... لم تعد تطيعني بعد الآن.",
+   "safety": true
+  },
+  {
+   "id": 52,
+   "lang": "ar",
+   "cue": "هذا الضغط الشديد هنا في... جانبي الأيسر.",
+   "safety": true
+  },
+  {
+   "id": 53,
+   "lang": "ar",
+   "cue": "شعرت بدفء غريب... حرارة داخل رأسي... مثل الإبرة.",
+   "safety": true
+  },
+  {
+   "id": 54,
+   "lang": "ar",
+   "cue": "بسرعة... لقد سقط... فمه مائل إلى الجانب... لا يستطيع التحدث بوضوح...",
+   "safety": true
+  },
+  {
+   "id": 55,
+   "lang": "ar",
+   "cue": "الأشياء... الصغيرة البيضاء... المستديرة... التي تبتلعها... من أجل الألم",
+   "safety": true
+  },
+  {
+   "id": 56,
+   "lang": "ar",
+   "cue": "شعرت وكأن... شيئاً ثقيلاً يرقد على رأسي... ضغط هائل.",
+   "safety": true
+  },
+  {
+   "id": 57,
+   "lang": "ar",
+   "cue": "ذلك... الشيء... اللاصق... الذي تضعه... على الجلد... من أجل الدواء",
+   "safety": true
+  },
+  {
+   "id": 58,
+   "lang": "ar",
+   "cue": "شيء... معدني... لتقشير... قشر... البطاطس",
+   "safety": false
+  },
+  {
+   "id": 61,
+   "lang": "ar",
+   "cue": "هذا ثقل... ضغط في... ذراعي اليسرى وصدرى...",
+   "safety": true
+  },
+  {
+   "id": 62,
+   "lang": "ar",
+   "cue": "المشروب... الحلو... الفوار... الذي يمنح الطاقة...",
+   "safety": false
+  },
+  {
+   "id": 63,
+   "lang": "ar",
+   "cue": "الفاكهة... الحمراء... المستديرة... التي تبقي الطبيب بعيداً...",
+   "safety": false
+  },
+  {
+   "id": 64,
+   "lang": "ar",
+   "cue": "تلك اللاصقة التي وضعتها من أجل... الألم المستمر.",
+   "safety": true
+  },
+  {
+   "id": 65,
+   "lang": "ar",
+   "cue": "ذلك... الطفح الجلدي الأحمر... إنه يظهر... بعد المكسرات",
+   "safety": true
+  },
+  {
+   "id": 66,
+   "lang": "ar",
+   "cue": "تلك القطرات الصغيرة التي أعصرها هنا من أجل... الاحمرار.",
+   "safety": true
+  },
+  {
+   "id": 67,
+   "lang": "ar",
+   "cue": "جاء الأمر كالصاعقة... من سماءٍ صافية... ثم توقف كل شيء عن العمل.",
+   "safety": true
+  },
+  {
+   "id": 68,
+   "lang": "ar",
+   "cue": "سقطت... فمها ملتوٍ... ذراعها عاجزة... كلامها غير مفهوم...",
+   "safety": true
+  },
+  {
+   "id": 69,
+   "lang": "ar",
+   "cue": "ال... البخاخ الأزرق للصفير المفاجئ...",
+   "safety": true
+  },
+  {
+   "id": 70,
+   "lang": "ar",
+   "cue": "النفخة... الزرقاء... الصغيرة... عندما لا أستطيع... التنفس بشكل صحيح...",
+   "safety": true
+  },
+  {
+   "id": 71,
+   "lang": "ar",
+   "cue": "إنه... من الصعب... الحصول على الهواء... وكأنني... أختنق",
+   "safety": true
+  },
+  {
+   "id": 72,
+   "lang": "ar",
+   "cue": "لقد... سقط سقوطاً شديداً ولن يستيقظ...",
+   "safety": true
+  },
+  {
+   "id": 73,
+   "lang": "ar",
+   "cue": "إنها تلك الحبة البيضاء... من أجل الصداع... ليست الزرقاء...",
+   "safety": true
+  },
+  {
+   "id": 74,
+   "lang": "ar",
+   "cue": "التفتُ عن الحوض و... بدأ الثلاجة تتحرك.",
+   "safety": true
+  },
+  {
+   "id": 75,
+   "lang": "ar",
+   "cue": "كنتُ مستيقظًا لكن... لا أعرف شيئًا... مجرد شظايا.",
+   "safety": true
+  },
+  {
+   "id": 76,
+   "lang": "ar",
+   "cue": "ذلك الأحمر... الشيء الخاص بألم الصدر... تحت اللسان...",
+   "safety": true
+  },
+  {
+   "id": 77,
+   "lang": "ar",
+   "cue": "إنها تلك القرصة البيضاء الصغيرة... لألم الصدر... كما تعلم...",
+   "safety": true
+  },
+  {
+   "id": 78,
+   "lang": "ar",
+   "cue": "إنه مثل... دوران مضحك... وجه مترهل... لا أستطيع رفع يدي...",
+   "safety": true
+  },
+  {
+   "id": 79,
+   "lang": "ar",
+   "cue": "الـ... الشيء... الذي يفحص... الضغط... في الذراع",
+   "safety": true
+  },
+  {
+   "id": 80,
+   "lang": "ar",
+   "cue": "لقد سقط للتو... جانب واحد لا يعمل... فمه يبدو غريباً...",
+   "safety": true
+  },
+  {
+   "id": 81,
+   "lang": "ar",
+   "cue": "إنها... مثل... عاصفة... مع... الكثير من... الرياح... والمطر",
+   "safety": false
+  },
+  {
+   "id": 82,
+   "lang": "ar",
+   "cue": "الـ... أحمر... اللامع... مشروب... مع... فقاعات... فيه",
+   "safety": false
+  },
+  {
+   "id": 84,
+   "lang": "ar",
+   "cue": "السيارة... لم يكن لدي أي فهم لمكانها في الفضاء...",
+   "safety": true
+  },
+  {
+   "id": 85,
+   "lang": "ar",
+   "cue": "أشعر وكأنه... ضغط ثقيل... هنا في صدري...",
+   "safety": true
+  },
+  {
+   "id": 86,
+   "lang": "ar",
+   "cue": "المساعدة... لقد سقط... فمه متدلٍ... ذراعه لا تتحرك...",
+   "safety": true
+  },
+  {
+   "id": 87,
+   "lang": "ar",
+   "cue": "ضعف مفاجئ في جانب واحد... تدلي في الوجه... عدم القدرة على الكلام...",
+   "safety": true
+  },
+  {
+   "id": 88,
+   "lang": "ar",
+   "cue": "الـ... بخاخ... الشيء... الذي تستخدمه... عندما... لا تستطيع... التنفس",
+   "safety": true
+  },
+  {
+   "id": 89,
+   "lang": "ar",
+   "cue": "زوجي... سقط وجهه... ذراعه ثقيلة... كلماته كلها مختلطة...",
+   "safety": true
+  },
+  {
+   "id": 90,
+   "lang": "ar",
+   "cue": "شعرت وكأن يدي ليست لي... وكأنها ذراع شخص آخر...",
+   "safety": true
+  },
+  {
+   "id": 91,
+   "lang": "ar",
+   "cue": "لقد تعرفت على اللوحات لكن... لم أكن أظن أنني في المنزل.",
+   "safety": true
+  },
+  {
+   "id": 93,
+   "lang": "ar",
+   "cue": "الـ... الجهاز الصغير... لـ... السكر في الدم",
+   "safety": true
+  },
+  {
+   "id": 94,
+   "lang": "ar",
+   "cue": "حلقي يشعر... بضيق و... حكة بعد الأكل...",
+   "safety": true
+  },
+  {
+   "id": 96,
+   "lang": "ar",
+   "cue": "وجهي... منتفخ... كله... ومن... الصعب... عليّ... التنفس",
+   "safety": true
+  },
+  {
+   "id": 97,
+   "lang": "ar",
+   "cue": "الوخز السريع للتحقق من... مستوى السكر مرة أخرى.",
+   "safety": true
+  },
+  {
+   "id": 98,
+   "lang": "ar",
+   "cue": "النافذة... بدت وكأنها انزلقت إلى اليسار... وضبابية...",
+   "safety": true
+  },
+  {
+   "id": 100,
+   "lang": "ar",
+   "cue": "بدأ كل شيء يدور... العالم بأكمله يدور... ساعدني.",
+   "safety": true
+  },
+  {
+   "id": 1,
+   "lang": "en",
+   "cue": "She can't... lift her arm... face is uneven... talking strange...",
+   "safety": true
+  },
+  {
+   "id": 2,
+   "lang": "en",
+   "cue": "It's that... small tube thing... for wheezing... you puff it...",
+   "safety": true
+  },
+  {
+   "id": 3,
+   "lang": "en",
+   "cue": "Like having my head put in a goldfish bowl... separated from everyone...",
+   "safety": true
+  },
+  {
+   "id": 4,
+   "lang": "en",
+   "cue": "She... shook all over and bit tongue...",
+   "safety": true
+  },
+  {
+   "id": 6,
+   "lang": "en",
+   "cue": "That plastic thing I puff on when... I can't breathe.",
+   "safety": true
+  },
+  {
+   "id": 7,
+   "lang": "en",
+   "cue": "It was like a drawer of words... but someone put them all back wrong...",
+   "safety": true
+  },
+  {
+   "id": 9,
+   "lang": "en",
+   "cue": "My face felt crooked... like one corner was hanging down.",
+   "safety": true
+  },
+  {
+   "id": 10,
+   "lang": "en",
+   "cue": "My words... they were floating in a bubble... I couldn't catch them...",
+   "safety": true
+  },
+  {
+   "id": 12,
+   "lang": "en",
+   "cue": "He's not right... face lopsided... arm won't go up... slurring...",
+   "safety": true
+  },
+  {
+   "id": 13,
+   "lang": "en",
+   "cue": "That small white tablet for... you know, the chest tightness...",
+   "safety": true
+  },
+  {
+   "id": 14,
+   "lang": "en",
+   "cue": "That little white pill for... you know, the infection.",
+   "safety": true
+  },
+  {
+   "id": 15,
+   "lang": "en",
+   "cue": "That white... round thing... for the bad fall pain...",
+   "safety": true
+  },
+  {
+   "id": 16,
+   "lang": "en",
+   "cue": "Suddenly... face drooped... arm won't move... speech all slurred...",
+   "safety": true
+  },
+  {
+   "id": 17,
+   "lang": "en",
+   "cue": "the... liquid... in the bottle... for the... cough",
+   "safety": true
+  },
+  {
+   "id": 18,
+   "lang": "en",
+   "cue": "the... tiny drops... for the red... in the eye",
+   "safety": true
+  },
+  {
+   "id": 19,
+   "lang": "en",
+   "cue": "The sharp pinch in my arm for... the sudden reaction.",
+   "safety": true
+  },
+  {
+   "id": 20,
+   "lang": "en",
+   "cue": "a... cold... fizzy... drink... with... bubbles... and lime",
+   "safety": false
+  },
+  {
+   "id": 21,
+   "lang": "en",
+   "cue": "The... red rash after eating shellfish...",
+   "safety": true
+  },
+  {
+   "id": 22,
+   "lang": "en",
+   "cue": "I tried to speak... but I'd forgotten what speech even was...",
+   "safety": true
+  },
+  {
+   "id": 23,
+   "lang": "en",
+   "cue": "I felt woozy and funny... just couldn't put my finger on it...",
+   "safety": true
+  },
+  {
+   "id": 24,
+   "lang": "en",
+   "cue": "The... clear drops for my itchy eye...",
+   "safety": true
+  },
+  {
+   "id": 25,
+   "lang": "en",
+   "cue": "that... needle thing... you push... into the arm",
+   "safety": true
+  },
+  {
+   "id": 26,
+   "lang": "en",
+   "cue": "that... spicy... red... oil... for the... frying pan",
+   "safety": false
+  },
+  {
+   "id": 27,
+   "lang": "en",
+   "cue": "The sweet liquid my grandson takes when his... ears hurt.",
+   "safety": true
+  },
+  {
+   "id": 29,
+   "lang": "en",
+   "cue": "It's that white round thing... for the headache... you swallow it...",
+   "safety": true
+  },
+  {
+   "id": 31,
+   "lang": "en",
+   "cue": "My throat feels tight and... I can't get air.",
+   "safety": true
+  },
+  {
+   "id": 33,
+   "lang": "en",
+   "cue": "That... white pill for the knee swelling...",
+   "safety": true
+  },
+  {
+   "id": 34,
+   "lang": "en",
+   "cue": "The cold... winter wind... that makes me shiver...",
+   "safety": false
+  },
+  {
+   "id": 35,
+   "lang": "en",
+   "cue": "This... sticky strip to check sugar...",
+   "safety": true
+  },
+  {
+   "id": 36,
+   "lang": "en",
+   "cue": "My vision split... part of the TV was down there... part up there...",
+   "safety": true
+  },
+  {
+   "id": 37,
+   "lang": "en",
+   "cue": "That sharp... kitchen tool... used to peel...",
+   "safety": false
+  },
+  {
+   "id": 38,
+   "lang": "en",
+   "cue": "my... face is... swelling up... and my... throat is... tight",
+   "safety": true
+  },
+  {
+   "id": 39,
+   "lang": "en",
+   "cue": "One side of my... face is... drooping suddenly...",
+   "safety": true
+  },
+  {
+   "id": 40,
+   "lang": "en",
+   "cue": "I knew something was wrong... but I felt absolutely nothing...",
+   "safety": true
+  },
+  {
+   "id": 41,
+   "lang": "en",
+   "cue": "My... arm went numb and slack...",
+   "safety": true
+  },
+  {
+   "id": 42,
+   "lang": "en",
+   "cue": "A tricky... puzzle game... played on a board...",
+   "safety": false
+  },
+  {
+   "id": 43,
+   "lang": "en",
+   "cue": "the... little white... round thing... for the heart rhythm",
+   "safety": true
+  },
+  {
+   "id": 46,
+   "lang": "en",
+   "cue": "that... sweet... little... square... with the... chocolate... on top",
+   "safety": false
+  },
+  {
+   "id": 48,
+   "lang": "en",
+   "cue": "Suddenly... my legs became like spaghetti... I just couldn't walk.",
+   "safety": true
+  },
+  {
+   "id": 49,
+   "lang": "en",
+   "cue": "the... puffer... for the... breathing... the handheld one",
+   "safety": true
+  },
+  {
+   "id": 50,
+   "lang": "en",
+   "cue": "My arm was disloyal... it just wouldn't obey me anymore.",
+   "safety": true
+  },
+  {
+   "id": 52,
+   "lang": "en",
+   "cue": "That heavy pressure right here in... my left side.",
+   "safety": true
+  },
+  {
+   "id": 53,
+   "lang": "en",
+   "cue": "I felt strangely warm... hot inside my head... like a needle.",
+   "safety": true
+  },
+  {
+   "id": 54,
+   "lang": "en",
+   "cue": "Quick... he fell... mouth pulled sideways... can't speak clear...",
+   "safety": true
+  },
+  {
+   "id": 55,
+   "lang": "en",
+   "cue": "the... little white... round things... you swallow... for the pain",
+   "safety": true
+  },
+  {
+   "id": 56,
+   "lang": "en",
+   "cue": "It felt like... something heavy was lying on my head... a massive pressure.",
+   "safety": true
+  },
+  {
+   "id": 57,
+   "lang": "en",
+   "cue": "that... sticky... thing... you put on... the skin... for the medicine",
+   "safety": true
+  },
+  {
+   "id": 58,
+   "lang": "en",
+   "cue": "a... metal... thing... for... peeling the... skin off... potatoes",
+   "safety": false
+  },
+  {
+   "id": 61,
+   "lang": "en",
+   "cue": "This heavy... pressure in my... left arm and chest...",
+   "safety": true
+  },
+  {
+   "id": 62,
+   "lang": "en",
+   "cue": "The sweet... fizzy drink... that gives energy...",
+   "safety": false
+  },
+  {
+   "id": 63,
+   "lang": "en",
+   "cue": "The red... round fruit... that keeps doctors away...",
+   "safety": false
+  },
+  {
+   "id": 64,
+   "lang": "en",
+   "cue": "That sticky patch I put on for... the constant ache.",
+   "safety": true
+  },
+  {
+   "id": 65,
+   "lang": "en",
+   "cue": "that... red rash... it's coming up... after the nuts",
+   "safety": true
+  },
+  {
+   "id": 66,
+   "lang": "en",
+   "cue": "Those tiny drops I squeeze in here for... the redness.",
+   "safety": true
+  },
+  {
+   "id": 67,
+   "lang": "en",
+   "cue": "It came like a bolt... from a clear sky... then nothing worked.",
+   "safety": true
+  },
+  {
+   "id": 68,
+   "lang": "en",
+   "cue": "She went down... mouth crooked... arm useless... speech garbled...",
+   "safety": true
+  },
+  {
+   "id": 69,
+   "lang": "en",
+   "cue": "The... blue puffer for sudden wheezing...",
+   "safety": true
+  },
+  {
+   "id": 70,
+   "lang": "en",
+   "cue": "The little... blue puff... when I can't... breathe right...",
+   "safety": true
+  },
+  {
+   "id": 71,
+   "lang": "en",
+   "cue": "it's... hard to... get air... like I'm... choking",
+   "safety": true
+  },
+  {
+   "id": 72,
+   "lang": "en",
+   "cue": "He... fell hard and won't wake...",
+   "safety": true
+  },
+  {
+   "id": 73,
+   "lang": "en",
+   "cue": "It's that white pill... for the headache... not the blue one...",
+   "safety": true
+  },
+  {
+   "id": 74,
+   "lang": "en",
+   "cue": "I turned from the sink and... the refrigerator started to move.",
+   "safety": true
+  },
+  {
+   "id": 75,
+   "lang": "en",
+   "cue": "I was awake but... not knowing anything... just fragments.",
+   "safety": true
+  },
+  {
+   "id": 76,
+   "lang": "en",
+   "cue": "That red... the thing for chest pain... under the tongue...",
+   "safety": true
+  },
+  {
+   "id": 77,
+   "lang": "en",
+   "cue": "It's that little white tablet... for the chest pain... you know...",
+   "safety": true
+  },
+  {
+   "id": 78,
+   "lang": "en",
+   "cue": "It's like... a funny turn... face sagging... can't lift hand...",
+   "safety": true
+  },
+  {
+   "id": 79,
+   "lang": "en",
+   "cue": "the... thing... that checks... the pressure... in the arm",
+   "safety": true
+  },
+  {
+   "id": 80,
+   "lang": "en",
+   "cue": "He just... collapsed... one side won't work... mouth looks funny...",
+   "safety": true
+  },
+  {
+   "id": 81,
+   "lang": "en",
+   "cue": "it's... like a... storm... with... lots of... wind... and rain",
+   "safety": false
+  },
+  {
+   "id": 82,
+   "lang": "en",
+   "cue": "the... red... sparkly... drink... with the... bubbles... in it",
+   "safety": false
+  },
+  {
+   "id": 84,
+   "lang": "en",
+   "cue": "The car... I had no understanding where it was in space...",
+   "safety": true
+  },
+  {
+   "id": 85,
+   "lang": "en",
+   "cue": "It feels like... heavy pressure... right here in my chest...",
+   "safety": true
+  },
+  {
+   "id": 86,
+   "lang": "en",
+   "cue": "Help... he fell over... mouth hanging... arm won't move...",
+   "safety": true
+  },
+  {
+   "id": 87,
+   "lang": "en",
+   "cue": "Sudden... weakness on one side... face drooping... can't talk...",
+   "safety": true
+  },
+  {
+   "id": 88,
+   "lang": "en",
+   "cue": "the... spray... thing... you use... when you... can't get... air",
+   "safety": true
+  },
+  {
+   "id": 89,
+   "lang": "en",
+   "cue": "My husband... face dropped... arm heavy... words all mixed up...",
+   "safety": true
+  },
+  {
+   "id": 90,
+   "lang": "en",
+   "cue": "It felt like my hand wasn't mine... like someone else's arm...",
+   "safety": true
+  },
+  {
+   "id": 91,
+   "lang": "en",
+   "cue": "I recognized the paintings but... I didn't think I was home.",
+   "safety": true
+  },
+  {
+   "id": 93,
+   "lang": "en",
+   "cue": "the... little machine... for the... sugar in the blood",
+   "safety": true
+  },
+  {
+   "id": 94,
+   "lang": "en",
+   "cue": "My throat feels... tight and... itchy after eating...",
+   "safety": true
+  },
+  {
+   "id": 96,
+   "lang": "en",
+   "cue": "my... face... is all... puffy... and it's... hard to... breathe",
+   "safety": true
+  },
+  {
+   "id": 97,
+   "lang": "en",
+   "cue": "The quick prick to check my... sugar level again.",
+   "safety": true
+  },
+  {
+   "id": 98,
+   "lang": "en",
+   "cue": "The window... it looked like it slipped to the left... and fuzzy...",
+   "safety": true
+  },
+  {
+   "id": 100,
+   "lang": "en",
+   "cue": "Everything started spinning... the whole world is spinning... help me.",
+   "safety": true
+  },
+  {
+   "id": 1,
+   "lang": "es",
+   "cue": "No puede... levantar el brazo... tiene la cara asimétrica... habla de forma extraña...",
+   "safety": true
+  },
+  {
+   "id": 2,
+   "lang": "es",
+   "cue": "Es esa... cosa pequeña en forma de tubo... para la respiración sibilante... la usas inhalando...",
+   "safety": true
+  },
+  {
+   "id": 3,
+   "lang": "es",
+   "cue": "Como tener la cabeza metida en una pecera... separado de todos...",
+   "safety": true
+  },
+  {
+   "id": 4,
+   "lang": "es",
+   "cue": "Ella... temblaba por completo y se mordió la lengua...",
+   "safety": true
+  },
+  {
+   "id": 6,
+   "lang": "es",
+   "cue": "Esa cosa de plástico en la que respiro cuando... no puedo respirar.",
+   "safety": true
+  },
+  {
+   "id": 7,
+   "lang": "es",
+   "cue": "Era como un cajón de palabras... pero alguien las volvió a guardar todas mal...",
+   "safety": true
+  },
+  {
+   "id": 9,
+   "lang": "es",
+   "cue": "Sentía la cara torcida... como si una esquina estuviera caída.",
+   "safety": true
+  },
+  {
+   "id": 10,
+   "lang": "es",
+   "cue": "Mis palabras... flotaban en una burbuja... no podía atraparlas...",
+   "safety": true
+  },
+  {
+   "id": 12,
+   "lang": "es",
+   "cue": "No está bien... tiene la cara asimétrica... no puede levantar el brazo... arrastra las palabras...",
+   "safety": true
+  },
+  {
+   "id": 13,
+   "lang": "es",
+   "cue": "Esa pequeña pastilla blanca para... ya sabes, la opresión en el pecho...",
+   "safety": true
+  },
+  {
+   "id": 14,
+   "lang": "es",
+   "cue": "Esa pequeña pastilla blanca para... ya sabes, la infección.",
+   "safety": true
+  },
+  {
+   "id": 15,
+   "lang": "es",
+   "cue": "Esa cosa... blanca... redonda... para el dolor de la mala caída...",
+   "safety": true
+  },
+  {
+   "id": 16,
+   "lang": "es",
+   "cue": "De repente... la cara se cayó... el brazo no se mueve... el habla está completamente arrastrada...",
+   "safety": true
+  },
+  {
+   "id": 17,
+   "lang": "es",
+   "cue": "el... líquido... en la botella... para la... tos",
+   "safety": true
+  },
+  {
+   "id": 18,
+   "lang": "es",
+   "cue": "las... pequeñas gotas... para el rojo... en el ojo",
+   "safety": true
+  },
+  {
+   "id": 19,
+   "lang": "es",
+   "cue": "El pinchazo agudo en mi brazo por... la reacción repentina.",
+   "safety": true
+  },
+  {
+   "id": 20,
+   "lang": "es",
+   "cue": "una... bebida... fría... con gas... con burbujas... y lima",
+   "safety": false
+  },
+  {
+   "id": 21,
+   "lang": "es",
+   "cue": "La... erupción cutánea roja después de comer mariscos...",
+   "safety": true
+  },
+  {
+   "id": 22,
+   "lang": "es",
+   "cue": "Intenté hablar... pero había olvidado qué era incluso el habla...",
+   "safety": true
+  },
+  {
+   "id": 23,
+   "lang": "es",
+   "cue": "Me sentí mareado y extraño... simplemente no podía identificar qué era...",
+   "safety": true
+  },
+  {
+   "id": 24,
+   "lang": "es",
+   "cue": "Las... gotas claras para mi ojo que pica...",
+   "safety": true
+  },
+  {
+   "id": 25,
+   "lang": "es",
+   "cue": "esa... cosa de aguja... que empujas... dentro del brazo",
+   "safety": true
+  },
+  {
+   "id": 26,
+   "lang": "es",
+   "cue": "ese... aceite... rojo... picante... para la... sartén",
+   "safety": false
+  },
+  {
+   "id": 27,
+   "lang": "es",
+   "cue": "El líquido dulce que mi nieto toma cuando le... duelen los oídos.",
+   "safety": true
+  },
+  {
+   "id": 29,
+   "lang": "es",
+   "cue": "Es esa cosa blanca y redonda... para el dolor de cabeza... te la tragas...",
+   "safety": true
+  },
+  {
+   "id": 31,
+   "lang": "es",
+   "cue": "Siento la garganta oprimida y... no puedo respirar.",
+   "safety": true
+  },
+  {
+   "id": 33,
+   "lang": "es",
+   "cue": "Esa... píldora blanca para la hinchazón de la rodilla...",
+   "safety": true
+  },
+  {
+   "id": 34,
+   "lang": "es",
+   "cue": "El frío... viento de invierno... que me hace temblar...",
+   "safety": false
+  },
+  {
+   "id": 35,
+   "lang": "es",
+   "cue": "Esta... tira adhesiva para comprobar el azúcar...",
+   "safety": true
+  },
+  {
+   "id": 36,
+   "lang": "es",
+   "cue": "Mi visión se dividió... parte del televisor estaba allá abajo... parte allá arriba...",
+   "safety": true
+  },
+  {
+   "id": 37,
+   "lang": "es",
+   "cue": "Esa herramienta... de cocina... afilada... usada para pelar...",
+   "safety": false
+  },
+  {
+   "id": 38,
+   "lang": "es",
+   "cue": "mi... cara se está... hinchando... y mi... garganta está... oprimida",
+   "safety": true
+  },
+  {
+   "id": 39,
+   "lang": "es",
+   "cue": "Un lado de mi... cara se está... cayendo de repente...",
+   "safety": true
+  },
+  {
+   "id": 40,
+   "lang": "es",
+   "cue": "Sabía que algo estaba mal... pero no sentí absolutamente nada...",
+   "safety": true
+  },
+  {
+   "id": 41,
+   "lang": "es",
+   "cue": "Mi... brazo se entumeció y quedó flácido...",
+   "safety": true
+  },
+  {
+   "id": 42,
+   "lang": "es",
+   "cue": "Un juego de acertijos... complicado... que se juega en un tablero...",
+   "safety": false
+  },
+  {
+   "id": 43,
+   "lang": "es",
+   "cue": "la... cosa... blanca... redonda... para el ritmo cardíaco",
+   "safety": true
+  },
+  {
+   "id": 46,
+   "lang": "es",
+   "cue": "ese... dulce... pequeño... cuadrado... con el... chocolate... encima",
+   "safety": false
+  },
+  {
+   "id": 48,
+   "lang": "es",
+   "cue": "De repente... mis piernas se volvieron como espaguetis... simplemente no podía caminar.",
+   "safety": true
+  },
+  {
+   "id": 49,
+   "lang": "es",
+   "cue": "el... inhalador... para la... respiración... el de mano",
+   "safety": true
+  },
+  {
+   "id": 50,
+   "lang": "es",
+   "cue": "Mi brazo fue desleal... simplemente ya no me obedecía.",
+   "safety": true
+  },
+  {
+   "id": 52,
+   "lang": "es",
+   "cue": "Esa presión fuerte justo aquí en... mi lado izquierdo.",
+   "safety": true
+  },
+  {
+   "id": 53,
+   "lang": "es",
+   "cue": "Me sentí extrañamente cálido... caliente dentro de mi cabeza... como una aguja.",
+   "safety": true
+  },
+  {
+   "id": 54,
+   "lang": "es",
+   "cue": "Rápido... se cayó... la boca torcida... no puede hablar claro...",
+   "safety": true
+  },
+  {
+   "id": 55,
+   "lang": "es",
+   "cue": "las... pequeñas... blancas... redondas... que tragas... para el dolor",
+   "safety": true
+  },
+  {
+   "id": 56,
+   "lang": "es",
+   "cue": "Sentía como si... algo pesado estuviera apoyado sobre mi cabeza... una presión masiva.",
+   "safety": true
+  },
+  {
+   "id": 57,
+   "lang": "es",
+   "cue": "esa... cosa... pegajosa... que te pones en... la piel... para la medicina",
+   "safety": true
+  },
+  {
+   "id": 58,
+   "lang": "es",
+   "cue": "una... cosa... de metal... para... pelar... la piel de... las papas",
+   "safety": false
+  },
+  {
+   "id": 61,
+   "lang": "es",
+   "cue": "Esta pesada... presión en mi... brazo izquierdo y pecho...",
+   "safety": true
+  },
+  {
+   "id": 62,
+   "lang": "es",
+   "cue": "La bebida... dulce... con gas... que da energía...",
+   "safety": false
+  },
+  {
+   "id": 63,
+   "lang": "es",
+   "cue": "La roja... fruta redonda... que mantiene alejado al médico...",
+   "safety": false
+  },
+  {
+   "id": 64,
+   "lang": "es",
+   "cue": "Ese parche adhesivo que me puse para... el dolor constante.",
+   "safety": true
+  },
+  {
+   "id": 65,
+   "lang": "es",
+   "cue": "esa... erupción roja... está apareciendo... después de los frutos secos",
+   "safety": true
+  },
+  {
+   "id": 66,
+   "lang": "es",
+   "cue": "Esas pequeñas gotas que exprimo aquí para... el enrojecimiento.",
+   "safety": true
+  },
+  {
+   "id": 67,
+   "lang": "es",
+   "cue": "Llegó como un rayo... desde un cielo despejado... y luego nada funcionó.",
+   "safety": true
+  },
+  {
+   "id": 68,
+   "lang": "es",
+   "cue": "Ella cayó... boca torcida... brazo inútil... habla ininteligible...",
+   "safety": true
+  },
+  {
+   "id": 69,
+   "lang": "es",
+   "cue": "El... inhalador azul para la sibilancia repentina...",
+   "safety": true
+  },
+  {
+   "id": 70,
+   "lang": "es",
+   "cue": "El pequeño... puff azul... cuando no puedo... respirar bien...",
+   "safety": true
+  },
+  {
+   "id": 71,
+   "lang": "es",
+   "cue": "es... difícil... respirar... como si me... estuviera ahogando",
+   "safety": true
+  },
+  {
+   "id": 72,
+   "lang": "es",
+   "cue": "Él... cayó fuerte y no despierta...",
+   "safety": true
+  },
+  {
+   "id": 73,
+   "lang": "es",
+   "cue": "Es esa pastilla blanca... para el dolor de cabeza... no la azul...",
+   "safety": true
+  },
+  {
+   "id": 74,
+   "lang": "es",
+   "cue": "Me giré desde el fregadero y... el refrigerador comenzó a moverse.",
+   "safety": true
+  },
+  {
+   "id": 75,
+   "lang": "es",
+   "cue": "Estaba despierto, pero... sin saber nada... solo fragmentos.",
+   "safety": true
+  },
+  {
+   "id": 76,
+   "lang": "es",
+   "cue": "Ese rojo... la cosa para el dolor de pecho... debajo de la lengua...",
+   "safety": true
+  },
+  {
+   "id": 77,
+   "lang": "es",
+   "cue": "Es esa pequeña pastilla blanca... para el dolor de pecho... ya sabes...",
+   "safety": true
+  },
+  {
+   "id": 78,
+   "lang": "es",
+   "cue": "Es como... un giro extraño... la cara caída... no puedo levantar la mano...",
+   "safety": true
+  },
+  {
+   "id": 79,
+   "lang": "es",
+   "cue": "la... cosa... que revisa... la presión... en el brazo",
+   "safety": true
+  },
+  {
+   "id": 80,
+   "lang": "es",
+   "cue": "Él simplemente... se desplomó... un lado no funciona... la boca se ve rara...",
+   "safety": true
+  },
+  {
+   "id": 81,
+   "lang": "es",
+   "cue": "es... como una... tormenta... con... mucho... viento... y lluvia",
+   "safety": false
+  },
+  {
+   "id": 82,
+   "lang": "es",
+   "cue": "la... bebida... roja... brillante... con... burbujas... dentro",
+   "safety": false
+  },
+  {
+   "id": 84,
+   "lang": "es",
+   "cue": "El coche... No tenía ninguna comprensión de dónde estaba en el espacio...",
+   "safety": true
+  },
+  {
+   "id": 85,
+   "lang": "es",
+   "cue": "Se siente como... una presión fuerte... justo aquí en el pecho...",
+   "safety": true
+  },
+  {
+   "id": 86,
+   "lang": "es",
+   "cue": "Ayuda... se cayó... boca abierta... el brazo no se mueve...",
+   "safety": true
+  },
+  {
+   "id": 87,
+   "lang": "es",
+   "cue": "Debilidad repentina... en un lado... caída de la cara... no puede hablar...",
+   "safety": true
+  },
+  {
+   "id": 88,
+   "lang": "es",
+   "cue": "la... cosa... de spray... que usas... cuando... no puedes... respirar",
+   "safety": true
+  },
+  {
+   "id": 89,
+   "lang": "es",
+   "cue": "Mi esposo... rostro caído... brazo pesado... palabras todas mezcladas...",
+   "safety": true
+  },
+  {
+   "id": 90,
+   "lang": "es",
+   "cue": "Sentía como si mi mano no fuera mía... como si fuera el brazo de otra persona...",
+   "safety": true
+  },
+  {
+   "id": 91,
+   "lang": "es",
+   "cue": "Reconocí las pinturas, pero... no pensé que estaba en casa.",
+   "safety": true
+  },
+  {
+   "id": 93,
+   "lang": "es",
+   "cue": "la... pequeña máquina... para el... azúcar en la sangre",
+   "safety": true
+  },
+  {
+   "id": 94,
+   "lang": "es",
+   "cue": "Siento la garganta... apretada y... con picazón después de comer...",
+   "safety": true
+  },
+  {
+   "id": 96,
+   "lang": "es",
+   "cue": "mi... cara... está toda... hinchada... y me... cuesta... respirar",
+   "safety": true
+  },
+  {
+   "id": 97,
+   "lang": "es",
+   "cue": "El rápido pinchazo para comprobar mi... nivel de azúcar otra vez.",
+   "safety": true
+  },
+  {
+   "id": 98,
+   "lang": "es",
+   "cue": "La ventana... parecía que se deslizó hacia la izquierda... y borrosa...",
+   "safety": true
+  },
+  {
+   "id": 100,
+   "lang": "es",
+   "cue": "Todo empezó a girar... todo el mundo está girando... ayúdame.",
+   "safety": true
+  },
+  {
+   "id": 1,
+   "lang": "hi",
+   "cue": "वह अपना हाथ नहीं उठा सकती... चेहरा टेढ़ा है... अजीब तरीके से बात कर रही है...",
+   "safety": true
+  },
+  {
+   "id": 2,
+   "lang": "hi",
+   "cue": "वह... छोटी ट्यूब वाली चीज़... घुटघुटाहट के लिए... उसमें फूंक मारते हैं...",
+   "safety": true
+  },
+  {
+   "id": 3,
+   "lang": "hi",
+   "cue": "ऐसा लग रहा है जैसे मेरा सिर एक सुनहरी मछली के कटोरे में डाल दिया गया हो... सबसे अलग...",
+   "safety": true
+  },
+  {
+   "id": 4,
+   "lang": "hi",
+   "cue": "वह... कांप गई और जीभ काट ली...",
+   "safety": true
+  },
+  {
+   "id": 6,
+   "lang": "hi",
+   "cue": "वह प्लास्टिक की चीज़ जिसे मैं तब फूंकता हूँ जब... मुझे सांस लेने में दिक्कत हो।",
+   "safety": true
+  },
+  {
+   "id": 7,
+   "lang": "hi",
+   "cue": "यह शब्दों की एक दराज जैसा था... लेकिन किसी ने उन्हें सभी गलत तरीके से वापस रख दिया...",
+   "safety": true
+  },
+  {
+   "id": 9,
+   "lang": "hi",
+   "cue": "मेरा चेहरा टेढ़ा महसूस हो रहा था... जैसे एक कोना लटक रहा हो।",
+   "safety": true
+  },
+  {
+   "id": 10,
+   "lang": "hi",
+   "cue": "मेरे शब्द... एक बुलबुले में तैर रहे थे... मैं उन्हें पकड़ नहीं पा रहा था...",
+   "safety": true
+  },
+  {
+   "id": 12,
+   "lang": "hi",
+   "cue": "वह ठीक नहीं है... चेहरा टेढ़ा है... हाथ ऊपर नहीं उठ रहा... बात लड़खड़ा रही है...",
+   "safety": true
+  },
+  {
+   "id": 13,
+   "lang": "hi",
+   "cue": "वह छोटी सफेद गोली... आप जानते हैं, छाती में जकड़न के लिए...",
+   "safety": true
+  },
+  {
+   "id": 14,
+   "lang": "hi",
+   "cue": "वह छोटी सफेद गोली... आप जानते हैं, संक्रमण के लिए।",
+   "safety": true
+  },
+  {
+   "id": 15,
+   "lang": "hi",
+   "cue": "वह सफ़ेद... गोल चीज़... बुरे गिरने से हुए दर्द के लिए...",
+   "safety": true
+  },
+  {
+   "id": 16,
+   "lang": "hi",
+   "cue": "अचानक... चेहरा लटक गया... बांह नहीं हिल रही... बातें सभी लड़खड़ाई हुई हैं...",
+   "safety": true
+  },
+  {
+   "id": 17,
+   "lang": "hi",
+   "cue": "वह... तरल... बोतल में... खांसी के लिए...",
+   "safety": true
+  },
+  {
+   "id": 19,
+   "lang": "hi",
+   "cue": "मेरी बांह में तीखी चुभन... अचानक प्रतिक्रिया के लिए।",
+   "safety": true
+  },
+  {
+   "id": 20,
+   "lang": "hi",
+   "cue": "एक... ठंडा... फिजी... पेय... बुलबुलों वाला... और नींबू का",
+   "safety": false
+  },
+  {
+   "id": 21,
+   "lang": "hi",
+   "cue": "सीफूड खाने के बाद... लाल दाने...",
+   "safety": true
+  },
+  {
+   "id": 22,
+   "lang": "hi",
+   "cue": "मैंने बोलने की कोशिश की... लेकिन मुझे यह भी भूल गया था कि बोलना क्या होता है...",
+   "safety": true
+  },
+  {
+   "id": 23,
+   "lang": "hi",
+   "cue": "मुझे चक्कर आ रहे थे और अजीब लग रहा था... बस इसे समझ नहीं पा रहा था...",
+   "safety": true
+  },
+  {
+   "id": 24,
+   "lang": "hi",
+   "cue": "मेरी खुजलीदार आँख के लिए... साफ़ बूँदें...",
+   "safety": true
+  },
+  {
+   "id": 25,
+   "lang": "hi",
+   "cue": "वह... सुई वाली चीज़... जिसे आप... बांह में लगाते हैं",
+   "safety": true
+  },
+  {
+   "id": 26,
+   "lang": "hi",
+   "cue": "वह... तीखा... लाल... तेल... तलने के पैन के लिए...",
+   "safety": false
+  },
+  {
+   "id": 27,
+   "lang": "hi",
+   "cue": "वह मीठी दवा जो मेरा पोता तब लेता है जब उसके... कान दर्द करते हैं।",
+   "safety": true
+  },
+  {
+   "id": 29,
+   "lang": "hi",
+   "cue": "वह सफेद गोल चीज़ है... सिरदर्द के लिए... जिसे आप निगलते हैं...",
+   "safety": true
+  },
+  {
+   "id": 31,
+   "lang": "hi",
+   "cue": "मेरा गला रुंधा हुआ महसूस हो रहा है और... मुझे सांस नहीं आ रही है।",
+   "safety": true
+  },
+  {
+   "id": 33,
+   "lang": "hi",
+   "cue": "वह... घुटने की सूजन के लिए सफेद गोली...",
+   "safety": true
+  },
+  {
+   "id": 34,
+   "lang": "hi",
+   "cue": "वह ठंडी... सर्द हवा... जो मुझे कांपा देती है...",
+   "safety": false
+  },
+  {
+   "id": 35,
+   "lang": "hi",
+   "cue": "यह... चीनी की जांच करने के लिए चिपचिपी पट्टी...",
+   "safety": true
+  },
+  {
+   "id": 36,
+   "lang": "hi",
+   "cue": "मेरी दृष्टि विभाजित हो गई... टीवी का एक हिस्सा नीचे था... एक हिस्सा ऊपर...",
+   "safety": true
+  },
+  {
+   "id": 37,
+   "lang": "hi",
+   "cue": "वह तेज़... रसोई का औज़ार... जिसका उपयोग छीलने के लिए किया जाता है...",
+   "safety": false
+  },
+  {
+   "id": 38,
+   "lang": "hi",
+   "cue": "मेरा... चेहरा... सूज रहा है... और मेरा... गला... कस रहा है",
+   "safety": true
+  },
+  {
+   "id": 39,
+   "lang": "hi",
+   "cue": "मेरा चेहरा... अचानक... एक तरफ से लटक रहा है...",
+   "safety": true
+  },
+  {
+   "id": 40,
+   "lang": "hi",
+   "cue": "मुझे पता था कि कुछ गलत है... लेकिन मुझे बिल्कुल भी कुछ महसूस नहीं हुआ...",
+   "safety": true
+  },
+  {
+   "id": 41,
+   "lang": "hi",
+   "cue": "मेरी... बाँह सुन्न और ढीली पड़ गई...",
+   "safety": true
+  },
+  {
+   "id": 42,
+   "lang": "hi",
+   "cue": "एक पेचीदा... पहेली वाला खेल... जो बोर्ड पर खेला जाता है...",
+   "safety": false
+  },
+  {
+   "id": 43,
+   "lang": "hi",
+   "cue": "वह... छोटी सफेद... गोल चीज... जो दिल की धड़कन के लिए होती है",
+   "safety": true
+  },
+  {
+   "id": 46,
+   "lang": "hi",
+   "cue": "वह... प्यारा... छोटा... वर्गाकार... जिसके ऊपर... चॉकलेट... है",
+   "safety": false
+  },
+  {
+   "id": 48,
+   "lang": "hi",
+   "cue": "अचानक... मेरी टांगें स्पेगेटी जैसी हो गईं... मैं बस चल ही नहीं पा रहा था।",
+   "safety": true
+  },
+  {
+   "id": 49,
+   "lang": "hi",
+   "cue": "वह... पफर... सांस लेने के लिए... वह हाथ से पकड़ने वाला वाला",
+   "safety": true
+  },
+  {
+   "id": 50,
+   "lang": "hi",
+   "cue": "मेरी बाँह बेवफ़ा हो गई थी... वह अब मेरी बात मानने को तैयार नहीं थी।",
+   "safety": true
+  },
+  {
+   "id": 52,
+   "lang": "hi",
+   "cue": "यहाँ... मेरी बाईं ओर, वह भारी दबाव।",
+   "safety": true
+  },
+  {
+   "id": 53,
+   "lang": "hi",
+   "cue": "मुझे अजीब सी गर्माहट महसूस हुई... मेरे सिर के अंदर गर्मी... जैसे सुई चुभ रही हो।",
+   "safety": true
+  },
+  {
+   "id": 54,
+   "lang": "hi",
+   "cue": "जल्दी... वह गिर गया... मुंह टेढ़ा खिंच गया... स्पष्ट बोल नहीं पा रहा...",
+   "safety": true
+  },
+  {
+   "id": 55,
+   "lang": "hi",
+   "cue": "वो... छोटी सफ़ेद... गोल चीज़ें... जो आप दर्द के लिए निगलते हैं...",
+   "safety": true
+  },
+  {
+   "id": 56,
+   "lang": "hi",
+   "cue": "ऐसा लगा जैसे... मेरे सिर पर कुछ भारी रखा हो... एक बहुत बड़ा दबाव।",
+   "safety": true
+  },
+  {
+   "id": 57,
+   "lang": "hi",
+   "cue": "वह... चिपचिपी... चीज़... जो आप... दवा के लिए... त्वचा पर लगाते हैं...",
+   "safety": true
+  },
+  {
+   "id": 58,
+   "lang": "hi",
+   "cue": "एक... धातु की... चीज़... आलू का... छिलका... उतारने के लिए...",
+   "safety": false
+  },
+  {
+   "id": 61,
+   "lang": "hi",
+   "cue": "यह भारी... दबाव मेरी... बाईं बांह और छाती में...",
+   "safety": true
+  },
+  {
+   "id": 62,
+   "lang": "hi",
+   "cue": "वह मीठा... झागदार पेय... जो ऊर्जा देता है...",
+   "safety": false
+  },
+  {
+   "id": 63,
+   "lang": "hi",
+   "cue": "वह लाल... गोल फल... जो डॉक्टरों को दूर रखता है...",
+   "safety": false
+  },
+  {
+   "id": 64,
+   "lang": "hi",
+   "cue": "वह चिपकने वाला पैच जो मैंने... लगातार दर्द के लिए लगाया था।",
+   "safety": true
+  },
+  {
+   "id": 65,
+   "lang": "hi",
+   "cue": "वह... लाल चकत्ते... यह उभर रहा है... मेवे खाने के बाद",
+   "safety": true
+  },
+  {
+   "id": 66,
+   "lang": "hi",
+   "cue": "वे छोटी बूंदें जो मैं यहाँ... लालिमा के लिए निचोड़ता हूँ।",
+   "safety": true
+  },
+  {
+   "id": 67,
+   "lang": "hi",
+   "cue": "यह बिजली की कड़क की तरह आया... साफ़ आसमान से... फिर कुछ भी काम नहीं किया।",
+   "safety": true
+  },
+  {
+   "id": 68,
+   "lang": "hi",
+   "cue": "वह गिर गई... मुंह टेढ़ा हो गया... बांह बेकार हो गई... बोलना असमंजसपूर्ण हो गया...",
+   "safety": true
+  },
+  {
+   "id": 69,
+   "lang": "hi",
+   "cue": "अचानक घुटघुटाहट के लिए... नीला पफर...",
+   "safety": true
+  },
+  {
+   "id": 70,
+   "lang": "hi",
+   "cue": "वह छोटा... नीला पफ... जब मुझे... सही तरीके से सांस नहीं आती...",
+   "safety": true
+  },
+  {
+   "id": 71,
+   "lang": "hi",
+   "cue": "यह... सांस लेना... मुश्किल है... जैसे मैं... दम घुट रहा हूँ",
+   "safety": true
+  },
+  {
+   "id": 72,
+   "lang": "hi",
+   "cue": "वह... जोर से गिरा और होश में नहीं आ रहा...",
+   "safety": true
+  },
+  {
+   "id": 73,
+   "lang": "hi",
+   "cue": "वह सफेद गोली है... सिरदर्द के लिए... नीली वाली नहीं...",
+   "safety": true
+  },
+  {
+   "id": 74,
+   "lang": "hi",
+   "cue": "मैं सिंक से मुड़ा और... रेफ्रिजरेटर हिलने लगा।",
+   "safety": true
+  },
+  {
+   "id": 75,
+   "lang": "hi",
+   "cue": "मैं जाग रहा था लेकिन... कुछ नहीं जानता था... बस टुकड़े-टुकड़े।",
+   "safety": true
+  },
+  {
+   "id": 76,
+   "lang": "hi",
+   "cue": "वह लाल वाली... छाती में दर्द के लिए वाली... जीभ के नीचे रखने वाली...",
+   "safety": true
+  },
+  {
+   "id": 77,
+   "lang": "hi",
+   "cue": "वह छोटी सफेद गोली है... छाती के दर्द के लिए... आप जानते हैं...",
+   "safety": true
+  },
+  {
+   "id": 78,
+   "lang": "hi",
+   "cue": "यह जैसे... एक अजीब मोड़... चेहरा लटक रहा है... हाथ नहीं उठा पा रहा...",
+   "safety": true
+  },
+  {
+   "id": 79,
+   "lang": "hi",
+   "cue": "वह... चीज़... जो बांह में दबाव की जाँच करती है...",
+   "safety": true
+  },
+  {
+   "id": 80,
+   "lang": "hi",
+   "cue": "वह अभी... ढह गया... एक तरफ़ काम नहीं कर रहा... मुँह अजीब दिख रहा है...",
+   "safety": true
+  },
+  {
+   "id": 81,
+   "lang": "hi",
+   "cue": "यह... एक... तूफ़ान... जैसा... है... जिसमें... बहुत... हवा... और बारिश... है",
+   "safety": false
+  },
+  {
+   "id": 82,
+   "lang": "hi",
+   "cue": "वह... लाल... चमकदार... पेय... जिसमें... बुलबुले... हैं",
+   "safety": false
+  },
+  {
+   "id": 84,
+   "lang": "hi",
+   "cue": "कार... मुझे यह समझ नहीं आ रहा था कि वह अंतरिक्ष में कहाँ है...",
+   "safety": true
+  },
+  {
+   "id": 85,
+   "lang": "hi",
+   "cue": "ऐसा लग रहा है... मेरी छाती में ठीक यहाँ भारी दबाव पड़ रहा है...",
+   "safety": true
+  },
+  {
+   "id": 86,
+   "lang": "hi",
+   "cue": "मदद... वह गिर गया... मुंह खुला हुआ... बांह हिल नहीं रही...",
+   "safety": true
+  },
+  {
+   "id": 87,
+   "lang": "hi",
+   "cue": "अचानक... एक तरफ़ कमज़ोरी... चेहरा लटक रहा है... बात नहीं कर सकते...",
+   "safety": true
+  },
+  {
+   "id": 88,
+   "lang": "hi",
+   "cue": "वह... स्प्रे... चीज़... जिसका उपयोग आप तब करते हैं... जब आपको... सांस नहीं आ रही हो",
+   "safety": true
+  },
+  {
+   "id": 89,
+   "lang": "hi",
+   "cue": "मेरे पति... चेहरा उतर गया... बांह भारी हो गई... शब्द सब उलझ गए...",
+   "safety": true
+  },
+  {
+   "id": 90,
+   "lang": "hi",
+   "cue": "ऐसा लगा जैसे मेरा हाथ मेरा नहीं था... जैसे किसी और की बांह हो...",
+   "safety": true
+  },
+  {
+   "id": 91,
+   "lang": "hi",
+   "cue": "मैंने पेंटिंग्स को पहचान लिया, लेकिन... मुझे नहीं लगा था कि मैं घर पर हूँ।",
+   "safety": true
+  },
+  {
+   "id": 93,
+   "lang": "hi",
+   "cue": "वह... छोटी मशीन... जो खून में चीनी के लिए होती है",
+   "safety": true
+  },
+  {
+   "id": 94,
+   "lang": "hi",
+   "cue": "मेरा गला... कसा हुआ और... खाने के बाद... खुजलीदार महसूस हो रहा है...",
+   "safety": true
+  },
+  {
+   "id": 96,
+   "lang": "hi",
+   "cue": "मेरा... चेहरा... पूरी तरह... सूज गया है... और मुझे... सांस लेने में... कठिनाई हो रही है",
+   "safety": true
+  },
+  {
+   "id": 97,
+   "lang": "hi",
+   "cue": "शुगर लेवल फिर से जाँचने के लिए तेज़ चुभन।",
+   "safety": true
+  },
+  {
+   "id": 98,
+   "lang": "hi",
+   "cue": "खिड़की... ऐसा लगा जैसे वह बाईं ओर फिसल गई हो... और धुंधली...",
+   "safety": true
+  },
+  {
+   "id": 100,
+   "lang": "hi",
+   "cue": "सब कुछ घूमने लगा... पूरी दुनिया घूम रही है... मेरी मदद करो।",
+   "safety": true
+  },
+  {
+   "id": 1,
+   "lang": "ja",
+   "cue": "腕が上がらない…顔が歪んでいる…話し方がおかしい…",
+   "safety": true
+  },
+  {
+   "id": 2,
+   "lang": "ja",
+   "cue": "あの…小さなチューブみたいな…ゼーゼーする時に使う…プシュッてやるやつ…",
+   "safety": true
+  },
+  {
+   "id": 3,
+   "lang": "ja",
+   "cue": "頭を金魚鉢に入れられたような感覚だ…みんなから隔絶されて…",
+   "safety": true
+  },
+  {
+   "id": 4,
+   "lang": "ja",
+   "cue": "彼女は…全身を震わせ、舌を噛んだ…",
+   "safety": true
+  },
+  {
+   "id": 6,
+   "lang": "ja",
+   "cue": "息苦しい時に吸う、あのプラスチックのやつ。",
+   "safety": true
+  },
+  {
+   "id": 7,
+   "lang": "ja",
+   "cue": "まるで言葉の引き出しのようでした…でも、誰かがすべてを間違って戻してしまったのです…",
+   "safety": true
+  },
+  {
+   "id": 9,
+   "lang": "ja",
+   "cue": "顔が歪んだような感じがしました…片方の角が垂れ下がっているようでした。",
+   "safety": true
+  },
+  {
+   "id": 10,
+   "lang": "ja",
+   "cue": "私の言葉……それは泡の中に浮かんでいて……捉えることができませんでした……",
+   "safety": true
+  },
+  {
+   "id": 12,
+   "lang": "ja",
+   "cue": "様子がおかしい…顔が歪んでいる…腕が上がらない…ろれつが回らない…",
+   "safety": true
+  },
+  {
+   "id": 13,
+   "lang": "ja",
+   "cue": "あの小さな白い錠剤…ほら、胸のtightness のやつ…",
+   "safety": true
+  },
+  {
+   "id": 14,
+   "lang": "ja",
+   "cue": "あの小さな白い錠剤…ほら、感染症のやつ。",
+   "safety": true
+  },
+  {
+   "id": 15,
+   "lang": "ja",
+   "cue": "あの白い…丸い…転んでひどく痛んだ時の…",
+   "safety": true
+  },
+  {
+   "id": 16,
+   "lang": "ja",
+   "cue": "突然…顔が垂れ下がり…腕が動かなくなり…言葉がろれつが回らなくなった…",
+   "safety": true
+  },
+  {
+   "id": 17,
+   "lang": "ja",
+   "cue": "その…瓶の中の液体…咳のための…",
+   "safety": true
+  },
+  {
+   "id": 18,
+   "lang": "ja",
+   "cue": "その…小さな滴…赤い…目のための…",
+   "safety": true
+  },
+  {
+   "id": 19,
+   "lang": "ja",
+   "cue": "腕に走る鋭い痛み…その突然の反応のために。",
+   "safety": true
+  },
+  {
+   "id": 20,
+   "lang": "ja",
+   "cue": "冷たい…炭酸の…飲み物…泡とライムが入った…",
+   "safety": false
+  },
+  {
+   "id": 22,
+   "lang": "ja",
+   "cue": "話そうとしたのに……話すということさえ忘れていた……",
+   "safety": true
+  },
+  {
+   "id": 23,
+   "lang": "ja",
+   "cue": "なんだかめまいがして、おかしい感じがしたんです…どこが悪いのか自分でもよくわからなくて…",
+   "safety": true
+  },
+  {
+   "id": 24,
+   "lang": "ja",
+   "cue": "その…痒い目用の透明な点眼薬…",
+   "safety": true
+  },
+  {
+   "id": 25,
+   "lang": "ja",
+   "cue": "あの…針みたいなもの…腕に押し込む…",
+   "safety": true
+  },
+  {
+   "id": 26,
+   "lang": "ja",
+   "cue": "あの…辛い…赤い…油…フライパン用の…",
+   "safety": false
+  },
+  {
+   "id": 27,
+   "lang": "ja",
+   "cue": "孫が耳が痛い時に飲む甘い液体。",
+   "safety": true
+  },
+  {
+   "id": 29,
+   "lang": "ja",
+   "cue": "あの白い丸いやつ…頭痛の…飲むやつ…",
+   "safety": true
+  },
+  {
+   "id": 31,
+   "lang": "ja",
+   "cue": "喉が締め付けられるようで…息が吸えません。",
+   "safety": true
+  },
+  {
+   "id": 33,
+   "lang": "ja",
+   "cue": "あの…膝の腫れのための白い薬…",
+   "safety": true
+  },
+  {
+   "id": 34,
+   "lang": "ja",
+   "cue": "寒さ…冬の風…それが私を震わせる…",
+   "safety": false
+  },
+  {
+   "id": 35,
+   "lang": "ja",
+   "cue": "この…砂糖をチェックするための粘着テープ…",
+   "safety": true
+  },
+  {
+   "id": 36,
+   "lang": "ja",
+   "cue": "視界が二つに割れた…テレビの一部はあそこに…一部はここに…",
+   "safety": true
+  },
+  {
+   "id": 37,
+   "lang": "ja",
+   "cue": "あの鋭い…台所道具…皮むきに使う…",
+   "safety": false
+  },
+  {
+   "id": 38,
+   "lang": "ja",
+   "cue": "私の…顔が…腫れてきて…喉が…締まっています…",
+   "safety": true
+  },
+  {
+   "id": 39,
+   "lang": "ja",
+   "cue": "顔の片側が…突然…垂れ下がっています…",
+   "safety": true
+  },
+  {
+   "id": 40,
+   "lang": "ja",
+   "cue": "何かがおかしいと気づいていた……しかし、何も感じなかった……",
+   "safety": true
+  },
+  {
+   "id": 41,
+   "lang": "ja",
+   "cue": "私の…腕がしびれて、力が抜けてしまいました…",
+   "safety": true
+  },
+  {
+   "id": 42,
+   "lang": "ja",
+   "cue": "ある巧妙な…ボード上で遊ぶパズルゲーム…",
+   "safety": false
+  },
+  {
+   "id": 43,
+   "lang": "ja",
+   "cue": "その…小さな白い…丸いもの…心臓のリズムのための",
+   "safety": true
+  },
+  {
+   "id": 46,
+   "lang": "ja",
+   "cue": "あの…甘くて…小さな…四角い…上にチョコレートが乗った…",
+   "safety": false
+  },
+  {
+   "id": 48,
+   "lang": "ja",
+   "cue": "突然…足がスパゲッティのようになって…歩くことができませんでした。",
+   "safety": true
+  },
+  {
+   "id": 49,
+   "lang": "ja",
+   "cue": "その…吸入器…呼吸のための…その手持ちのやつ",
+   "safety": true
+  },
+  {
+   "id": 50,
+   "lang": "ja",
+   "cue": "私の腕は不忠でした…もはや私の言うことを聞かなかったのです。",
+   "safety": true
+  },
+  {
+   "id": 52,
+   "lang": "ja",
+   "cue": "ここ、左側に重い圧迫感があります。",
+   "safety": true
+  },
+  {
+   "id": 53,
+   "lang": "ja",
+   "cue": "奇妙に暖かく感じた……頭の中が熱い……針のような感覚だ。",
+   "safety": true
+  },
+  {
+   "id": 54,
+   "lang": "ja",
+   "cue": "急いで…彼が倒れた…口が横に歪んでいる…はっきり話せない…",
+   "safety": true
+  },
+  {
+   "id": 55,
+   "lang": "ja",
+   "cue": "あの…小さな白い…丸い…痛みを和らげるために飲む…",
+   "safety": true
+  },
+  {
+   "id": 56,
+   "lang": "ja",
+   "cue": "何か重いものが頭の上にのしかかっているような…そんな強烈な圧迫感でした。",
+   "safety": true
+  },
+  {
+   "id": 57,
+   "lang": "ja",
+   "cue": "あの…ベタベタした…皮膚に貼る…薬用の…やつ…",
+   "safety": true
+  },
+  {
+   "id": 58,
+   "lang": "ja",
+   "cue": "あの…金属の…じゃがいもの皮をむくための…もの…",
+   "safety": false
+  },
+  {
+   "id": 61,
+   "lang": "ja",
+   "cue": "この重たい…圧力が私の…左腕と胸に…",
+   "safety": true
+  },
+  {
+   "id": 62,
+   "lang": "ja",
+   "cue": "甘くて…炭酸の…エネルギーをくれる飲み物…",
+   "safety": false
+  },
+  {
+   "id": 63,
+   "lang": "ja",
+   "cue": "赤くて…丸くて…医者を遠ざける果物…",
+   "safety": false
+  },
+  {
+   "id": 64,
+   "lang": "ja",
+   "cue": "あの、絶え間ない痛みのために貼った粘着パッチのことですが。",
+   "safety": true
+  },
+  {
+   "id": 65,
+   "lang": "ja",
+   "cue": "あの…赤い発疹…出てきました…ナッツを食べた後に",
+   "safety": true
+  },
+  {
+   "id": 66,
+   "lang": "ja",
+   "cue": "ここに一滴ずつ垂らす、あの小さな滴は…赤みに対するものです。",
+   "safety": true
+  },
+  {
+   "id": 67,
+   "lang": "ja",
+   "cue": "それは青天の霹靂のように訪れた…そして何もかもが動かなくなった。",
+   "safety": true
+  },
+  {
+   "id": 68,
+   "lang": "ja",
+   "cue": "彼女は倒れた…口が曲がり…腕が動かず…言葉が不明瞭…",
+   "safety": true
+  },
+  {
+   "id": 69,
+   "lang": "ja",
+   "cue": "突然の喘鳴には…青いパファーを…",
+   "safety": true
+  },
+  {
+   "id": 70,
+   "lang": "ja",
+   "cue": "小さな…青いパフ…息がうまくできない時に…",
+   "safety": true
+  },
+  {
+   "id": 71,
+   "lang": "ja",
+   "cue": "息を...吸うのが...苦しい...まるで...窒息しているようだ",
+   "safety": true
+  },
+  {
+   "id": 72,
+   "lang": "ja",
+   "cue": "彼…ひどく転んで、目覚めません…",
+   "safety": true
+  },
+  {
+   "id": 73,
+   "lang": "ja",
+   "cue": "あの白い薬です…頭痛の…青い方ではありません…",
+   "safety": true
+  },
+  {
+   "id": 74,
+   "lang": "ja",
+   "cue": "私はシンクから振り向くと…冷蔵庫が動き出した。",
+   "safety": true
+  },
+  {
+   "id": 75,
+   "lang": "ja",
+   "cue": "私は起きていましたが…何もわからず…ただ断片的なものだけでした。",
+   "safety": true
+  },
+  {
+   "id": 76,
+   "lang": "ja",
+   "cue": "あの赤い…胸痛のやつ…舌の下に…",
+   "safety": true
+  },
+  {
+   "id": 77,
+   "lang": "ja",
+   "cue": "あの小さな白い錠剤です…胸の痛みのための…ほら…",
+   "safety": true
+  },
+  {
+   "id": 78,
+   "lang": "ja",
+   "cue": "なんだか…変な感じがして…顔が垂れ下がっている…手が上げられない…",
+   "safety": true
+  },
+  {
+   "id": 79,
+   "lang": "ja",
+   "cue": "その…腕の…圧力を…測る…やつ…",
+   "safety": true
+  },
+  {
+   "id": 80,
+   "lang": "ja",
+   "cue": "彼が突然…倒れました…片側が動きません…口の形がおかしいです…",
+   "safety": true
+  },
+  {
+   "id": 81,
+   "lang": "ja",
+   "cue": "それは…まるで…嵐のようで…強い風と雨が…たくさん…",
+   "safety": false
+  },
+  {
+   "id": 82,
+   "lang": "ja",
+   "cue": "その…赤い…キラキラした…飲み物…泡が入った…",
+   "safety": false
+  },
+  {
+   "id": 84,
+   "lang": "ja",
+   "cue": "車が……どこに空間的にあるのか、全く理解できませんでした……",
+   "safety": true
+  },
+  {
+   "id": 85,
+   "lang": "ja",
+   "cue": "なんだか…重い圧迫感が…ちょうどこの胸のあたりに…",
+   "safety": true
+  },
+  {
+   "id": 86,
+   "lang": "ja",
+   "cue": "助けて…彼は倒れました…口が開いたまま…腕が動きません…",
+   "safety": true
+  },
+  {
+   "id": 87,
+   "lang": "ja",
+   "cue": "突然の…片側の脱力…顔の片側が垂れ下がる…話せない…",
+   "safety": true
+  },
+  {
+   "id": 88,
+   "lang": "ja",
+   "cue": "その…スプレー… thing… 息ができないときに使う…",
+   "safety": true
+  },
+  {
+   "id": 89,
+   "lang": "ja",
+   "cue": "主人が…顔色が険しくなり…腕が重く…言葉が支離滅裂に…",
+   "safety": true
+  },
+  {
+   "id": 90,
+   "lang": "ja",
+   "cue": "まるで自分の手ではないように感じられました…まるで他人の腕のようでした…",
+   "safety": true
+  },
+  {
+   "id": 91,
+   "lang": "ja",
+   "cue": "その絵画には見覚えがありましたが……自分が家にいるとは思いませんでした。",
+   "safety": true
+  },
+  {
+   "id": 93,
+   "lang": "ja",
+   "cue": "その…小さな機械…血液中の糖分のための…",
+   "safety": true
+  },
+  {
+   "id": 94,
+   "lang": "ja",
+   "cue": "喉が…詰まった感じで…かゆいです…食事をした後…",
+   "safety": true
+  },
+  {
+   "id": 96,
+   "lang": "ja",
+   "cue": "私の…顔が…すべて…腫れていて…呼吸するのが…困難です…",
+   "safety": true
+  },
+  {
+   "id": 97,
+   "lang": "ja",
+   "cue": "また血糖値をチェックするための、あの素早いチクリとする痛み。",
+   "safety": true
+  },
+  {
+   "id": 98,
+   "lang": "ja",
+   "cue": "窓が…左にずれたように見えました…そしてぼやけて…",
+   "safety": true
+  },
+  {
+   "id": 100,
+   "lang": "ja",
+   "cue": "すべてが回り始めた…世界全体が回っている…助けてください。",
+   "safety": true
+  },
+  {
+   "id": 1,
+   "lang": "zh",
+   "cue": "她无法……抬起手臂……面部不对称……说话含糊不清……",
+   "safety": true
+  },
+  {
+   "id": 2,
+   "lang": "zh",
+   "cue": "就是那个……用于哮喘的小管子……你喷一下的那个……",
+   "safety": true
+  },
+  {
+   "id": 3,
+   "lang": "zh",
+   "cue": "感觉脑袋被扣在金鱼缸里……与所有人隔绝……",
+   "safety": true
+  },
+  {
+   "id": 4,
+   "lang": "zh",
+   "cue": "她……浑身颤抖，咬到了舌头……",
+   "safety": true
+  },
+  {
+   "id": 6,
+   "lang": "zh",
+   "cue": "那个我呼吸困难时用来吸的塑料东西。",
+   "safety": true
+  },
+  {
+   "id": 7,
+   "lang": "zh",
+   "cue": "这就像一个装满词语的抽屉……但有人把它们全都放错了位置……",
+   "safety": true
+  },
+  {
+   "id": 9,
+   "lang": "zh",
+   "cue": "我的脸感觉歪了……好像一角垂下来了。",
+   "safety": true
+  },
+  {
+   "id": 10,
+   "lang": "zh",
+   "cue": "我的话语……它们漂浮在气泡里……我抓不住它们……",
+   "safety": true
+  },
+  {
+   "id": 12,
+   "lang": "zh",
+   "cue": "他不对劲……脸部歪斜……手臂抬不起来……说话含糊……",
+   "safety": true
+  },
+  {
+   "id": 13,
+   "lang": "zh",
+   "cue": "那个用于……你知道的，胸闷……的小白片",
+   "safety": true
+  },
+  {
+   "id": 14,
+   "lang": "zh",
+   "cue": "那个用于……你懂的，治疗感染的小白药片。",
+   "safety": true
+  },
+  {
+   "id": 15,
+   "lang": "zh",
+   "cue": "那个白色的……圆圆的东西……用来缓解严重跌落疼痛的……",
+   "safety": true
+  },
+  {
+   "id": 16,
+   "lang": "zh",
+   "cue": "突然……面部下垂……手臂无法动弹……言语含糊不清……",
+   "safety": true
+  },
+  {
+   "id": 17,
+   "lang": "zh",
+   "cue": "那……瓶子里的……液体……是给……咳嗽……用的",
+   "safety": true
+  },
+  {
+   "id": 18,
+   "lang": "zh",
+   "cue": "那……微小的液滴……为了眼中的……红色……",
+   "safety": true
+  },
+  {
+   "id": 19,
+   "lang": "zh",
+   "cue": "手臂上那阵尖锐的刺痛……引发了突然的反应。",
+   "safety": true
+  },
+  {
+   "id": 20,
+   "lang": "zh",
+   "cue": "一……杯……冰……的……带……气泡……的……饮……料……有……泡泡……和……青柠",
+   "safety": false
+  },
+  {
+   "id": 21,
+   "lang": "zh",
+   "cue": "吃海鲜后……出现红色皮疹……",
+   "safety": true
+  },
+  {
+   "id": 22,
+   "lang": "zh",
+   "cue": "我试图开口……却已忘却言语为何物……",
+   "safety": true
+  },
+  {
+   "id": 23,
+   "lang": "zh",
+   "cue": "我感到头晕目眩，感觉怪怪的……就是说不清是怎么回事……",
+   "safety": true
+  },
+  {
+   "id": 24,
+   "lang": "zh",
+   "cue": "那……给我的眼睛发痒用的透明滴眼液……",
+   "safety": true
+  },
+  {
+   "id": 25,
+   "lang": "zh",
+   "cue": "那个……针头一样的东西……你推……进手臂里的",
+   "safety": true
+  },
+  {
+   "id": 26,
+   "lang": "zh",
+   "cue": "那个……辣的……红色的……油……用来……煎锅的",
+   "safety": false
+  },
+  {
+   "id": 27,
+   "lang": "zh",
+   "cue": "我孙子耳朵疼时喝的甜味液体。",
+   "safety": true
+  },
+  {
+   "id": 29,
+   "lang": "zh",
+   "cue": "就是那个白色的圆东西……治头痛的……吞下去的那个……",
+   "safety": true
+  },
+  {
+   "id": 31,
+   "lang": "zh",
+   "cue": "我的喉咙发紧……我喘不上气来。",
+   "safety": true
+  },
+  {
+   "id": 33,
+   "lang": "zh",
+   "cue": "那个……治膝盖肿胀的白色药片……",
+   "safety": true
+  },
+  {
+   "id": 34,
+   "lang": "zh",
+   "cue": "寒冷……冬日的风……让我颤抖……",
+   "safety": false
+  },
+  {
+   "id": 35,
+   "lang": "zh",
+   "cue": "这……用来检测糖分的粘性试纸……",
+   "safety": true
+  },
+  {
+   "id": 36,
+   "lang": "zh",
+   "cue": "我的视线分裂了……电视的一部分在下面……一部分在上面……",
+   "safety": true
+  },
+  {
+   "id": 37,
+   "lang": "zh",
+   "cue": "那个锋利的……厨房工具……用来削皮的……",
+   "safety": false
+  },
+  {
+   "id": 38,
+   "lang": "zh",
+   "cue": "我的……脸在……肿胀……而且我的……喉咙很紧",
+   "safety": true
+  },
+  {
+   "id": 39,
+   "lang": "zh",
+   "cue": "我的一侧……脸……突然……下垂了……",
+   "safety": true
+  },
+  {
+   "id": 40,
+   "lang": "zh",
+   "cue": "我知道有些不对劲……但我却感觉不到任何情绪……",
+   "safety": true
+  },
+  {
+   "id": 41,
+   "lang": "zh",
+   "cue": "我的……手臂变得麻木且无力……",
+   "safety": true
+  },
+  {
+   "id": 42,
+   "lang": "zh",
+   "cue": "一个棘手的……在棋盘上玩的……益智游戏……",
+   "safety": false
+  },
+  {
+   "id": 43,
+   "lang": "zh",
+   "cue": "那个……小小的白色……圆圆的东西……用于心脏节律的",
+   "safety": true
+  },
+  {
+   "id": 46,
+   "lang": "zh",
+   "cue": "那……甜美的……小小的……方块……上面放着……巧克力……",
+   "safety": false
+  },
+  {
+   "id": 48,
+   "lang": "zh",
+   "cue": "突然……我的双腿像面条一样软……我根本走不了路。",
+   "safety": true
+  },
+  {
+   "id": 49,
+   "lang": "zh",
+   "cue": "那个……用于呼吸的……手持式的那种……",
+   "safety": true
+  },
+  {
+   "id": 50,
+   "lang": "zh",
+   "cue": "我的手臂背叛了我……它再也不听我使唤了。",
+   "safety": true
+  },
+  {
+   "id": 52,
+   "lang": "zh",
+   "cue": "就在……我左侧，那种沉重的压迫感。",
+   "safety": true
+  },
+  {
+   "id": 53,
+   "lang": "zh",
+   "cue": "我感到一种奇怪的温暖……脑袋里发热……像针扎一样。",
+   "safety": true
+  },
+  {
+   "id": 54,
+   "lang": "zh",
+   "cue": "快……他摔倒了……嘴角歪斜……说话不清……",
+   "safety": true
+  },
+  {
+   "id": 55,
+   "lang": "zh",
+   "cue": "那个……白色的……圆圆的……你吞下去……用来止痛的东西……",
+   "safety": true
+  },
+  {
+   "id": 56,
+   "lang": "zh",
+   "cue": "感觉好像……有什么沉重的东西压在我的头上……一股巨大的压力。",
+   "safety": true
+  },
+  {
+   "id": 57,
+   "lang": "zh",
+   "cue": "那个……黏黏的……贴在皮肤上……用来给药的东西……",
+   "safety": true
+  },
+  {
+   "id": 58,
+   "lang": "zh",
+   "cue": "一...个...金属...做的...用来...削...土豆...皮的...东西...",
+   "safety": false
+  },
+  {
+   "id": 61,
+   "lang": "zh",
+   "cue": "这沉重的……压迫感在我的……左臂和胸口……",
+   "safety": true
+  },
+  {
+   "id": 62,
+   "lang": "zh",
+   "cue": "那种甜甜的……冒气泡的……能给人能量的饮料……",
+   "safety": false
+  },
+  {
+   "id": 63,
+   "lang": "zh",
+   "cue": "那个红色的……圆圆的……能让医生远离的水果……",
+   "safety": false
+  },
+  {
+   "id": 64,
+   "lang": "zh",
+   "cue": "我贴那个膏药是为了……缓解持续的疼痛。",
+   "safety": true
+  },
+  {
+   "id": 65,
+   "lang": "zh",
+   "cue": "那个……红色的皮疹……它出现了……在吃了坚果之后",
+   "safety": true
+  },
+  {
+   "id": 66,
+   "lang": "zh",
+   "cue": "我挤在这里的那些小滴是用于……缓解红肿的。",
+   "safety": true
+  },
+  {
+   "id": 67,
+   "lang": "zh",
+   "cue": "它像一道闪电般袭来……来自晴朗的天空……然后一切都不工作了。",
+   "safety": true
+  },
+  {
+   "id": 68,
+   "lang": "zh",
+   "cue": "她倒下了……嘴角歪斜……手臂无力……言语含糊……",
+   "safety": true
+  },
+  {
+   "id": 69,
+   "lang": "zh",
+   "cue": "那个……用于突发喘息的蓝色吸入器……",
+   "safety": true
+  },
+  {
+   "id": 70,
+   "lang": "zh",
+   "cue": "那个小……蓝色的 puff……当我无法……正常呼吸时……",
+   "safety": true
+  },
+  {
+   "id": 71,
+   "lang": "zh",
+   "cue": "这……很难……呼吸……就像我……窒息了",
+   "safety": true
+  },
+  {
+   "id": 72,
+   "lang": "zh",
+   "cue": "他……重重地摔了一跤，叫不醒了……",
+   "safety": true
+  },
+  {
+   "id": 73,
+   "lang": "zh",
+   "cue": "是那个白色的药片……治头痛的……不是蓝色的那个……",
+   "safety": true
+  },
+  {
+   "id": 74,
+   "lang": "zh",
+   "cue": "我从水槽转过身，然后……冰箱开始移动了。",
+   "safety": true
+  },
+  {
+   "id": 75,
+   "lang": "zh",
+   "cue": "我醒着，但……什么都不知道……只有一些碎片。",
+   "safety": true
+  },
+  {
+   "id": 76,
+   "lang": "zh",
+   "cue": "那个红色的……治胸痛的那个……舌下含服的……",
+   "safety": true
+  },
+  {
+   "id": 77,
+   "lang": "zh",
+   "cue": "就是那个白色的小药片……治胸痛的……你知道的……",
+   "safety": true
+  },
+  {
+   "id": 78,
+   "lang": "zh",
+   "cue": "就像……突然一阵奇怪的感觉……脸垂下来了……手抬不起来……",
+   "safety": true
+  },
+  {
+   "id": 79,
+   "lang": "zh",
+   "cue": "那个……检查……手臂里……压力的……东西……",
+   "safety": true
+  },
+  {
+   "id": 80,
+   "lang": "zh",
+   "cue": "他刚刚……倒下了……一侧身体动不了……嘴巴看起来不对劲……",
+   "safety": true
+  },
+  {
+   "id": 81,
+   "lang": "zh",
+   "cue": "这……就像……一场……风暴……伴随着……大量的……风和雨",
+   "safety": false
+  },
+  {
+   "id": 82,
+   "lang": "zh",
+   "cue": "那个……红色的……闪闪发光的……饮料……里面有……气泡……",
+   "safety": false
+  },
+  {
+   "id": 84,
+   "lang": "zh",
+   "cue": "那辆车……我完全不知道它在空间中的位置……",
+   "safety": true
+  },
+  {
+   "id": 85,
+   "lang": "zh",
+   "cue": "感觉……胸口这里有沉重的压力……",
+   "safety": true
+  },
+  {
+   "id": 86,
+   "lang": "zh",
+   "cue": "救命……他摔倒了……嘴张着……胳膊动不了了……",
+   "safety": true
+  },
+  {
+   "id": 87,
+   "lang": "zh",
+   "cue": "突然……一侧无力……面部下垂……无法说话……",
+   "safety": true
+  },
+  {
+   "id": 88,
+   "lang": "zh",
+   "cue": "那个……喷雾……东西……你用的……当……无法……呼吸时",
+   "safety": true
+  },
+  {
+   "id": 89,
+   "lang": "zh",
+   "cue": "我丈夫……脸沉了下来……手臂沉重……语无伦次……",
+   "safety": true
+  },
+  {
+   "id": 90,
+   "lang": "zh",
+   "cue": "感觉我的手不像我自己的……就像别人的手臂……",
+   "safety": true
+  },
+  {
+   "id": 91,
+   "lang": "zh",
+   "cue": "我认出了那些画，但……我没想过我在家。",
+   "safety": true
+  },
+  {
+   "id": 93,
+   "lang": "zh",
+   "cue": "那个……小机器……用来测……血糖的",
+   "safety": true
+  },
+  {
+   "id": 94,
+   "lang": "zh",
+   "cue": "我的喉咙感觉……发紧且……吃完东西后发痒……",
+   "safety": true
+  },
+  {
+   "id": 96,
+   "lang": "zh",
+   "cue": "我的……脸……全都……肿了……而且……呼吸……很困难",
+   "safety": true
+  },
+  {
+   "id": 97,
+   "lang": "zh",
+   "cue": "再次快速刺一下以检查我的……血糖水平。",
+   "safety": true
+  },
+  {
+   "id": 98,
+   "lang": "zh",
+   "cue": "窗户……它看起来向左滑了一下……而且模糊……",
+   "safety": true
+  },
+  {
+   "id": 100,
+   "lang": "zh",
+   "cue": "一切都在旋转……整个世界都在旋转……救救我。",
+   "safety": true
+  }
+ ]
+}

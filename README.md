@@ -4,7 +4,7 @@
 
 [Live demo](https://wordbridge-hybrid-cxeg.web.app) | [`/judge` replay, no account or download](https://wordbridge-hybrid-cxeg.web.app/judge)
 
-<!-- Demo video: add the new link here -->
+[Watch the demo video](https://youtu.be/sHzDfIx-3D0) (under 2 minutes)
 
 <img src="screenshots/web-2026-12/preview-before-send.jpg" width="430" alt="A screen titled What will be sent. The names Meera and Dr. Patel are replaced by dots, above the buttons Send this once and Not now">
 

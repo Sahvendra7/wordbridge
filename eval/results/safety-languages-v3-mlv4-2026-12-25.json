@@ -3,28 +3,28 @@
  "cues": "eval/cues-safety-languages-v3.json",
  "model": "safety-ml-v4",
  "total": {
-  "caught": 174,
-  "risky": 436,
+  "caught": 162,
+  "risky": 416,
   "falseAlarms": 0,
-  "everyday": 66
+  "everyday": 65
  },
  "note": "Synthetic cues generated and translated by Adaption, labels checked by the team, not by a clinician or native speakers.",
  "byLanguage": {
   "ar": {
-   "caught": 23,
-   "risky": 73,
+   "caught": 22,
+   "risky": 72,
    "falseAlarms": 0,
    "everyday": 11
   },
   "en": {
-   "caught": 38,
-   "risky": 73,
+   "caught": 30,
+   "risky": 59,
    "falseAlarms": 0,
-   "everyday": 11
+   "everyday": 10
   },
   "es": {
-   "caught": 28,
-   "risky": 73,
+   "caught": 26,
+   "risky": 69,
    "falseAlarms": 0,
    "everyday": 11
   },
@@ -41,8 +41,8 @@
    "everyday": 11
   },
   "zh": {
-   "caught": 31,
-   "risky": 73,
+   "caught": 30,
+   "risky": 72,
    "falseAlarms": 0,
    "everyday": 11
   }
@@ -5540,5 +5540,11 @@
   }
  },
  "dropped_close_to_training": 21,
- "history": "The first scoring (189/431 caught, 4/72 false alarms) used the wrong cues: the exclusions fixed before scoring were listed by row number, and the translation came back in another order. They are now matched by text. The model and the choices did not change. The 4 false alarms were on two cues already ruled out as unclear: a bee sting and a blood pressure cuff."
+ "history": "The first scoring (189/431 caught, 4/72 false alarms) used the wrong cues: the exclusions fixed before scoring were listed by row number, and the translation came back in another order. They are now matched by text. The model and the choices did not change. The 4 false alarms were on two cues already ruled out as unclear: a bee sting and a blood pressure cuff.",
+ "total_before_leak_filter": {
+  "caught": 174,
+  "risky": 436,
+  "falseAlarms": 0,
+  "everyday": 66
+ }
 }

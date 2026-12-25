@@ -4,7 +4,7 @@ import { readFileSync } from "node:fs";
 import { addFound, composeCue, fillPrompt, LANGUAGE_OPTIONS, ownWords, rescueRequest } from "./prompt.ts";
 
 const tpl = readFileSync(new URL("../../shared/prompt.txt", import.meta.url), "utf8");
-// The measured v1 prompt (spikes/eval/prompt.mjs), inlined so a fresh clone can run this test.
+// The measured v1 prompt, inlined so a fresh clone can run this test.
 const v1 = (cue: string) => `A person with aphasia is trying to say a word they can't find. They described it like this:
 "${cue}"
 List the 5 most likely words or short phrases they mean, most likely first, one per line.

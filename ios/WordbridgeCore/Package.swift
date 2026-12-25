@@ -10,5 +10,5 @@ let package = Package(
         .target(name: "WordbridgeCore", resources: [.process("Resources")]),
         .testTarget(name: "WordbridgeCoreTests", dependencies: ["WordbridgeCore"]),
     ],
-    swiftLanguageModes: [.v5]
+    swiftLanguageModes: [.v6]
 )

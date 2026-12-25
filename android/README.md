@@ -1,6 +1,6 @@
 # Wordbridge for Android
 
-How to run it is in the [main README](../README.md#run-locally).
+How to run it is in the [setup guide](../docs/architecture.md#android).
 
 ## Signed release
 

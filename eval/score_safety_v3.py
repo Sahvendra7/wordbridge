@@ -53,6 +53,11 @@ def table(rows):
 for r in report["rows"]: r["close_to_training"] = leaks(r["cue"])
 report["result"] = table([r for r in report["rows"] if not r["close_to_training"]])
 report["result_before_leak_filter"] = table(report["rows"])
+# The headline counts leave out cues close to a training row, the same as every table in docs/benchmarks.md.
+counts = lambda t: {"caught": t["caught"], "risky": t["risky"], "falseAlarms": t["false_alarms"], "everyday": t["everyday"]}
+report["total"] = counts(report["result"]["all"])
+report["total_before_leak_filter"] = counts(report["result_before_leak_filter"]["all"])
+report["byLanguage"] = {lang: counts(t) for lang, t in report["result"].items() if lang != "all"}
 report["dropped_close_to_training"] = sum(r["close_to_training"] for r in report["rows"])
 report["history"] = ("The first scoring (189/431 caught, 4/72 false alarms) used the wrong cues: the exclusions fixed before scoring were listed by row number, and the translation came back in another order. "
                      "They are now matched by text. The model and the choices did not change. The 4 false alarms were on two cues already ruled out as unclear: a bee sting and a blood pressure cuff.")

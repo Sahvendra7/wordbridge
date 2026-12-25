@@ -105,6 +105,8 @@ import WordbridgeCore
     // MARK: Find
 
     private var related: [String] { relatedWords(words, cue: cueParts.joined(separator: " "), about: saved.practice, firstLetter: letter, category: category?.rawValue) }
+    /// Every private word to hide before any cloud request: My words plus Emergency ID details.
+    private var privateWords: [String] { Array(Set(words + emergencyPrivateTerms(saved.emergency))) }
 
     func find() async {
         let c = cue
@@ -123,12 +125,12 @@ import WordbridgeCore
             await run(guessPrompt(c, plan: plan, myWords: related, rejected: rejected, close: close, found: earlier), route: .deviceOnly, label: "Thinking on this device…")
         case .hybrid:
             // Firebase routes this: on device first, Gemini if the device can't answer. Never holds My words.
-            await run(guessPrompt(c, plan: plan, myWords: words, rejected: rejected, close: close), route: .hybrid, label: "Thinking…")
+            await run(guessPrompt(c, plan: plan, myWords: privateWords, rejected: rejected, close: close), route: .hybrid, label: "Thinking…")
         }
     }
 
-    /// Every description so far, turned-down and close guesses, with My words removed: what a rescue would send.
-    var currentRescue: RescueRequest { rescueRequest(parts: cueParts, myWords: words, rejected: rejected, close: close) }
+    /// Every description so far, turned-down and close guesses, with My words and Emergency ID details removed.
+    var currentRescue: RescueRequest { rescueRequest(parts: cueParts, myWords: privateWords, rejected: rejected, close: close) }
 
     /// "None of these": "Always" asks the cloud now, "Ask each time" shows the exact request first, "Never" asks to describe again.
     func notIt() async {
@@ -307,7 +309,7 @@ import WordbridgeCore
         await askCloudForPhrases(word)
     }
     func askCloudForPhrases(_ word: String) async {
-        let r = phraseBuilderRequest(word: word, context: context(word), myWords: words)
+        let r = phraseBuilderRequest(word: word, context: context(word), myWords: privateWords)
         if cloudMode == .never { phrasePhase = .problem("This needs Cloud Help, and it is set to Never in Settings.") }
         else if !ai.online { phrasePhase = .problem("No connection, so Cloud Help can't write sentences. Try again later.") }
         else if cloudMode == .always { await sendPhrases(r, word) } else {
@@ -365,7 +367,7 @@ import WordbridgeCore
     }
 
     func askCloudForMessage() async {
-        let r = messageRequest(messageText, myWords: words)
+        let r = messageRequest(messageText, myWords: privateWords)
         if cloudMode == .never {
             messagePhase = .problem(ai.deviceReady ? "This device couldn't write it this time. Try fewer or different words."
                 : "This device can't write messages by itself, and Cloud Help is set to Never. You can change that in Settings.")

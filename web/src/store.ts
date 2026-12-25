@@ -17,9 +17,9 @@ import { localDay, practiceOrder, practised } from "./practice.ts";
 import { openBackup, sealBackup } from "./backup.ts";
 import { buildCommunicationCard, formatCardMarkdown, formatCardPlainText, formatCardJSON, parseCardImportJSON, SAMPLE_CARD_ENTRIES, SAMPLE_CAREGIVER_NOTE } from "./card.ts";
 import { DEMO_SCENARIOS, getDemoScenario, type DemoScenarioId } from "./demo.ts";
-import { describeImageLocally, preprocessLocalImage, type LocalVisualCue } from "./vision.ts";
+import { describeImageLocally, hasLocalMultimodalNano, preprocessLocalImage, type LocalVisualCue } from "./vision.ts";
 import { getRuntimeConfig } from "./remoteConfig.ts";
-import { EmergencyStore, SAMPLE_EMERGENCY_PROFILE, QUICK_RESPONSES, formatEmergencySpeech, formatSpacedCode, formatDigitSpeech, type EmergencyProfile } from "./emergency.ts";
+import { EmergencyStore, SAMPLE_EMERGENCY_PROFILE, QUICK_RESPONSES, emergencyPrivateTerms, formatEmergencySpeech, formatSpacedCode, formatDigitSpeech, type EmergencyProfile } from "./emergency.ts";
 import { pickBestVoice } from "./voice.ts";
 import { getBoardPack, formatPainStatement, type BoardPackId, type PainLevel, type BodyAreaId } from "./board.ts";
 import { buildWordHint, spokenCue } from "./cueing.ts";
@@ -105,7 +105,7 @@ export const COPY = {
   cloud: "Cloud help sends what you said to Google's Gemini only when local guesses miss. Your saved words are never sent.",
   // Unpaid Gemini API tier (Spark plan) disclosure — concise first layer + expandable details.
   googleShort: "Free cloud tier: Google may review this text to improve its service. Don't send private IDs.",
-  googleDetail: "Wordbridge currently runs on Firebase's free Spark tier (Gemini API unpaid terms). Google may use cloud-sent text to improve its products, and human reviewers may read it. Your saved My words are replaced with “…” before sending, and voice/photos never leave your device.",
+  googleDetail: "Wordbridge currently runs on Firebase's free Spark tier (Gemini API unpaid terms). Google may use cloud-sent text to improve its products, and human reviewers may read it. Your saved My words are replaced with “…” before sending. So are names, phone numbers, medicines, allergies and conditions from your Emergency ID when Wordbridge spots them, but it can miss some, so check the text first. Voice and photos never leave your device.",
   offline: "You're offline, so Cloud help can't answer. Try describing it another way.",
   busy: "Cloud help is busy. Try again in a minute.",
   cloudFailed: "Cloud help couldn't answer this time. Try describing it another way.",
@@ -158,6 +158,7 @@ function readFontPref(): FontPref {
 export const s = {
   screen: "home" as Screen,
   model: "unsupported" as ModelState,
+  multimodal: false,
   speech: "unsupported" as SpeechState,
   progress: -1,
   ready: false,
@@ -173,7 +174,7 @@ export const s = {
   holdingMessage: "",
   pending: null as RescueRequest | null,
   pendingPhrase: null as PhraseRequest | null,
-  phrasePack: null as { word: string; pack: PhrasePack; ms: number; recorded: boolean } | null,
+  phrasePack: null as { word: string; pack: PhrasePack; ms: number; recorded: boolean; source?: Guess["source"] } | null,
   practice: null as { words: string[]; at: number; hints: number; shown: "" | "said" | "gave-up" } | null,
   /** Words found in this conversation. In memory only, given only to the on-device model, never part of a cloud request. */
   found: [] as string[],
@@ -246,6 +247,8 @@ function abandon(): void {
 export const cloudMode = (): CloudMode => s.simMode ?? getCloudMode();
 export const isOnline = () => navigator.onLine && !s.simulateOffline;
 const callOpts = (L: Lookup) => ({ signal: L.ctl.signal, timeout: getRuntimeConfig().cloudTimeoutMs || CLOUD_TIMEOUT_MS });
+/** Every private word to hide before any cloud call: My words plus Emergency ID details. */
+const privateWords = (): string[] => [...new Set([...myWords.list(), ...emergencyPrivateTerms(emergencyStore.get())])];
 export const MODES: { v: CloudMode; t: string; d: string }[] = [
   { v: "ask", t: "Ask each time", d: "Show what would be sent. Send only when I tap." },
   { v: "always", t: "Always", d: "Use Cloud help automatically when local guesses miss." },
@@ -418,10 +421,11 @@ async function guess(): Promise<void> {
       return show({ cands, source: "mywords", ms: 0, route: "MY_WORDS_ONLY" });
     }
     if (cloudMode() === "ask" && online && !L.rescued) {
-      s.pending = rescueRequest(tpl, L.parts, L.rejected, myWords.list(), L.close);
+      const hidden = privateWords();
+      s.pending = rescueRequest(tpl, L.parts, L.rejected, hidden, L.close);
       s.telemetry = {
         route: "ONLY_IN_CLOUD (awaiting consent)", inferenceSource: "pending", modelVersion: getRuntimeConfig().cloudModel, ms: 0,
-        rawPayload: L.parts.join(" … "), redactedPayload: s.pending.prompt, redactedWords: myWords.list(), recorded: false,
+        rawPayload: L.parts.join(" … "), redactedPayload: s.pending.prompt, redactedWords: hidden, recorded: false,
       };
       return go("send", "This device can't guess it, and your saved words don't have it.");
     }
@@ -433,7 +437,7 @@ async function guess(): Promise<void> {
   setBusy("Thinking…", "Finding your word…", holding);
   try {
     // PREFER_ON_DEVICE can end up in the cloud with this same prompt, so it gets no saved words and no words found earlier.
-    const mine = plan.mode === "PREFER_ON_DEVICE" ? myWords.list() : [];
+    const mine = plan.mode === "PREFER_ON_DEVICE" ? privateWords() : [];
     const safeCue = redactMyWords(cue, mine);
     const prompt = fillPrompt(tpl, safeCue, { myWords: plan.includeMyWords ? related(L) : [], rejected: withoutMyWords(L.rejected, mine), close: withoutMyWords(L.close, mine), found: plan.mode === "ONLY_ON_DEVICE" ? s.found : [] });
     const g = await ask(guessModel(plan.mode), prompt, undefined, callOpts(L));
@@ -469,7 +473,8 @@ async function notIt(failed = false): Promise<void> {
   const next = nextAfterNotIt({ rescued: L.rescued, mode: cloudMode(), online: isOnline() });
   if (next === "offline") return go("describe", COPY.offline, "warn");
   if (next === "describe-again") return go("describe", failed ? `${FAILED} Try again, or describe it another way.` : COPY.again, failed ? "warn" : "");
-  const req = rescueRequest(tpl, L.parts, L.rejected, myWords.list(), L.close);
+  const hidden = privateWords();
+  const req = rescueRequest(tpl, L.parts, L.rejected, hidden, L.close);
   s.telemetry = {
     route: "ONLY_IN_CLOUD",
     inferenceSource: "pending",
@@ -477,7 +482,7 @@ async function notIt(failed = false): Promise<void> {
     ms: 0,
     rawPayload: L.parts.join(" … "),
     redactedPayload: req.prompt,
-    redactedWords: myWords.list(),
+    redactedWords: hidden,
     recorded: false,
   };
   if (next === "confirm") { s.pending = req; return go("send", failed ? `${FAILED} You can ask Cloud help instead.` : ""); }
@@ -502,7 +507,7 @@ async function rescue(req: RescueRequest): Promise<void> {
       ms: g.ms,
       rawPayload: L.parts.join(" … "),
       redactedPayload: req.prompt,
-      redactedWords: myWords.list(),
+      redactedWords: privateWords(),
       recorded: false,
     };
     s.busy = ""; s.holdingMessage = ""; s.pending = null;
@@ -515,67 +520,93 @@ async function rescue(req: RescueRequest): Promise<void> {
   }
 }
 
-/** Cloud Conversation Phrase Builder ("Help me say it"), consent-gated with exact payload preview. */
+/** Conversation Phrase Builder ("Help me say it"): tries on-device first, then consent-gated Cloud help with exact payload preview. */
+/** Still where the sentences were asked for. If not, a late answer must not pull them away, least of all from Emergency ID. */
+const onPhrases = (word: string) => s.chosen === word && (s.screen === "tiles" || s.screen === "phrase-send");
 async function startPhraseBuilder(): Promise<void> {
   if (!s.chosen || s.busy) return;
+  const L = s.lookup, word = s.chosen;
+  let triedLocal = false;
+  if (s.model === "ready") {
+    triedLocal = true;
+    const localReq = phraseBuilderRequest(word, L.parts.join(" … "), []);
+    if (await runPhraseBuilder(localReq, word, false)) return;
+    if (s.lookup !== L || !onPhrases(word)) return;
+  }
   const mode = cloudMode();
-  if (mode === "never" || !isOnline()) return;
-  const L = s.lookup;
-  const req = phraseBuilderRequest(s.chosen, L.parts.join(" … "), myWords.list());
+  if (mode === "never") {
+    if (triedLocal) go("tiles", "This device couldn't draft sentences this time, and Cloud help is set to Never in Settings.", "warn");
+    return;
+  }
+  if (!isOnline()) {
+    if (triedLocal) go("tiles", "This device couldn't draft sentences this time, and you're offline.", "warn");
+    return;
+  }
+  const hidden = privateWords();
+  const req = phraseBuilderRequest(word, L.parts.join(" … "), hidden);
   s.telemetry = {
     route: "ONLY_IN_CLOUD (Phrase Builder)",
     inferenceSource: "pending",
     modelVersion: getRuntimeConfig().cloudModel,
     ms: 0,
-    rawPayload: `${s.chosen} | ${L.parts.join(" … ")}`,
+    rawPayload: `${word} | ${L.parts.join(" … ")}`,
     redactedPayload: req.prompt,
-    redactedWords: myWords.list(),
+    redactedWords: hidden,
     recorded: false,
   };
   if (mode === "ask") {
     s.pendingPhrase = req;
     return go("phrase-send");
   }
-  return runPhraseBuilder(req, s.chosen);
+  await runPhraseBuilder(req, word, true);
 }
 
-async function runPhraseBuilder(req: PhraseRequest, originalWord: string): Promise<void> {
-  if (s.busy) return;
+async function runPhraseBuilder(req: PhraseRequest, originalWord: string, cloud = true): Promise<boolean> {
+  if (s.busy) return true;
   s.crossed = "";
   const L = s.lookup;
-  setBusy("Drafting…", "Asking Cloud help to draft sentences…", `Please give me a moment — drafting sentences for “${originalWord}”.`);
+  setBusy("Drafting…", cloud ? "Asking Cloud help to draft sentences…" : "Drafting sentences on this device…", cloud ? `Please give me a moment — drafting sentences for “${originalWord}”.` : "");
   try {
-    const res = await askCloudWithRetry(
-      req.prompt,
-      undefined,
-      (p) => askRawText(cloudModel(), p, undefined, callOpts(L)),
-      () => s.lookup === L && cloudMode() !== "never",
-    );
-    if (s.lookup !== L) return;
+    const call = (p: string) => askRawText(cloud ? cloudModel() : guessModel("ONLY_ON_DEVICE"), p, undefined, callOpts(L));
+    const res = cloud
+      ? await askCloudWithRetry(req.prompt, undefined, call, () => s.lookup === L && cloudMode() !== "never")
+      : await call(req.prompt);
+    if (s.lookup !== L) return true;
+    if (!cloud && !res.text.trim()) {
+      s.busy = "";
+      s.holdingMessage = "";
+      render();
+      return false;
+    }
     const pack = parsePhrasePack(res.text, originalWord, req.word !== originalWord.trim());
-    s.phrasePack = { word: originalWord, pack, ms: res.ms, recorded: false };
+    s.phrasePack = { word: originalWord, pack, ms: res.ms, recorded: false, source: res.source };
     s.telemetry = {
-      route: "ONLY_IN_CLOUD (Phrase Builder)",
+      route: cloud ? "ONLY_IN_CLOUD (Phrase Builder)" : "ONLY_ON_DEVICE (Phrase Builder)",
       inferenceSource: res.source,
       modelVersion: res.modelVersion,
       ms: res.ms,
       rawPayload: `${originalWord} | ${L.parts.join(" … ")}`,
-      redactedPayload: req.prompt,
-      redactedWords: myWords.list(),
+      redactedPayload: cloud ? req.prompt : "(Nothing sent — stayed on device)",
+      redactedWords: cloud ? privateWords() : [],
       recorded: false,
     };
     s.busy = "";
     s.holdingMessage = "";
     s.pendingPhrase = null;
+    if (!onPhrases(originalWord)) { render(); return true; } // kept with its word for when they come back
     go("tiles");
     announce(`Sentences ready for ${originalWord}.`);
+    return true;
   } catch (e) {
-    if (s.lookup !== L) return;
+    if (s.lookup !== L) return true;
     s.busy = "";
     s.holdingMessage = "";
     s.pendingPhrase = null;
+    if (!cloud) { render(); return false; }
+    if (!onPhrases(originalWord)) { render(); return true; }
     const busy = (e as Error).message === "busy";
     go("tiles", busy ? COPY.busy : isOnline() ? COPY.cloudFailed : COPY.offline, "warn");
+    return true;
   }
 }
 
@@ -593,7 +624,7 @@ async function writeMessage(): Promise<void> {
   if (s.screen !== "message") return;
   if (cloudMode() === "never") return go("message", "This needs Cloud help, and it is set to Never in Settings.", "warn");
   if (!isOnline()) return go("message", "You're offline, so Cloud help can't write this. Try again later.", "warn");
-  const req = messageRequest(messageTpl, s.msg, myWords.list());
+  const req = messageRequest(messageTpl, s.msg, privateWords());
   if (cloudMode() === "always") return void await runMessage(req, true);
   s.pendingMsg = req;
   go("message-send");
@@ -637,7 +668,7 @@ async function closeTo(word: string): Promise<void> {
   setBusy("Thinking…", `Looking for words near ${word}…`);
   try {
     const prompt = fillPrompt(tpl, L.parts.join(" … "), { myWords: related(L), rejected: L.rejected, close: L.close, found: s.found });
-    const g = await ask(guessModel("ONLY_ON_DEVICE"), prompt);
+    const g = await ask(guessModel("ONLY_ON_DEVICE"), prompt, undefined, callOpts(L));
     if (s.lookup !== L) return;
     g.cands = g.cands.filter((c) => !L.rejected.includes(c) && c !== word);
     s.telemetry = {
@@ -1006,7 +1037,7 @@ export async function act(act: string, v = ""): Promise<void> {
     case "send-once": return s.pending ? rescue(s.pending) : undefined;
     case "send-no": s.pending = null; return go("describe", COPY.declined);
     case "build-phrases": return startPhraseBuilder();
-    case "phrase-send-once": return s.pendingPhrase ? runPhraseBuilder(s.pendingPhrase, s.chosen) : undefined;
+    case "phrase-send-once": return s.pendingPhrase ? void await runPhraseBuilder(s.pendingPhrase, s.chosen, true) : undefined;
     case "phrase-send-no": s.pendingPhrase = null; return go("tiles", COPY.declined);
     case "speak-word": speak(v); return announce(`I mean: ${v}`);
     case "audition-tile": {
@@ -1273,7 +1304,7 @@ function checkInitialRoute(): void {
 }
 
 async function refresh(): Promise<void> {
-  [s.model, s.speech] = await Promise.all([modelState(), speechState()]);
+  [s.model, s.speech, s.multimodal] = await Promise.all([modelState(), speechState(), hasLocalMultimodalNano()]);
   render();
   if (s.model === "ready" && !s.ready) { await warmUp(); s.ready = true; render(); }
 }

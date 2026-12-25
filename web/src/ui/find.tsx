@@ -44,15 +44,22 @@ export function Home() {
             )}
           </Card>
 
-          <section className="cols grid grid-cols-6 gap-3" aria-label="Tools">
-            {TOOLS.map((t) => (
-              <Button key={t.act} act={t.act} tone="bare" size="none" style={{ "--hue": `var(${t.hue})` } as React.CSSProperties}
-                className={cx("hue rounded-[20px] border-[1.5px] leading-tight max-[17em]:col-span-full", t.wide ? "col-span-3 min-h-28 flex-col items-start! justify-between! p-4 text-left! text-lg" : "col-span-2 min-h-28 flex-col p-3")}>
-                <Icon name={t.icon} weight="duotone" className="text-[1.7rem]" /><span>{t.label}</span>
-              </Button>
-            ))}
-            <Button act="emergency" tone="danger" size="lg" icon="emergency" iconWeight="fill" className="col-span-full">Emergency ID</Button>
-          </section>
+          <Button act="emergency" tone="danger" size="lg" icon="emergency" iconWeight="fill" className="w-full">Emergency ID</Button>
+
+          <details className="group card rounded-[20px] border-[1.5px] border-line bg-surface">
+            <summary className="flex min-h-14 flex-wrap items-center justify-between gap-2 rounded-[20px] px-4 py-3 text-base font-bold hover:bg-sunk">
+              <span className="flex items-center gap-2"><Icon name="chevron" className="transition-transform group-open:rotate-90" />More tools</span>
+              <span className="text-sm font-normal text-muted">Messages, practice, pictures, talk with me, my card</span>
+            </summary>
+            <section className="cols grid grid-cols-6 gap-3 border-t border-line p-4" aria-label="Tools">
+              {TOOLS.map((t) => (
+                <Button key={t.act} act={t.act} tone="bare" size="none" style={{ "--hue": `var(${t.hue})` } as React.CSSProperties}
+                  className={cx("hue rounded-[20px] border-[1.5px] leading-tight max-[17em]:col-span-full", t.wide ? "col-span-3 min-h-28 flex-col items-start! justify-between! p-4 text-left! text-lg" : "col-span-2 min-h-28 flex-col p-3")}>
+                  <Icon name={t.icon} weight="duotone" className="text-[1.7rem]" /><span>{t.label}</span>
+                </Button>
+              ))}
+            </section>
+          </details>
 
           <section className="flex flex-col gap-3" aria-labelledby="h-shelf">
             <Row className="justify-between"><h2 id="h-shelf">My words</h2><Button act="words" tone="link" size="sm" className="text-accent!">{words.length ? "See all and add photos" : "Add a word"}</Button></Row>
@@ -142,24 +149,26 @@ export function Describe() {
       </Card>
       <details className="card rounded-card border-[1.5px] border-line bg-surface" open={hints.length > 0 || undefined}>
         <summary className="flex min-h-14 flex-wrap items-center justify-between gap-2 rounded-card px-5 py-3 font-bold hover:bg-sunk">
-          <span className="flex flex-wrap items-center gap-2">Optional hints {hints.length ? hints.map((h) => <Pill key={h}>{h}</Pill>) : <span className="text-sm font-normal text-muted">Category, first letter, beats, photo</span>}</span>
+          <span className="flex flex-wrap items-center gap-2">Optional hints {hints.length ? hints.map((h) => <Pill key={h}>{h}</Pill>) : <span className="text-sm font-normal text-muted">{s.multimodal || s.visualCue ? "Category, first letter, beats, photo" : "Category, first letter, beats"}</span>}</span>
           <span className="text-sm font-normal text-muted">{hints.length ? "Edit" : "Add"}</span>
         </summary>
         <div className="flex flex-col gap-5 border-t border-line p-5">
           <div role="group" aria-labelledby="l-cat" className="flex flex-col gap-2"><p className="label" id="l-cat">It&apos;s a…</p><Row>{CATEGORIES.map((c) => <Button key={c} act="cat" v={c} tone="chip" pressed={L.category === c}><Icon name={CATEGORY_ICON[c]} weight={L.category === c ? "fill" : "regular"} />{c}</Button>)}</Row></div>
           <div role="group" aria-labelledby="l-letter" className="flex flex-col gap-2"><p className="label" id="l-letter">It starts with…</p><div className="letters grid grid-cols-[repeat(auto-fill,minmax(52px,1fr))] gap-2">{[..."ABCDEFGHIJKLMNOPQRSTUVWXYZ"].map((l) => <Button key={l} act="letter" v={l} tone="chip" size="none" pressed={L.firstLetter === l} className="min-h-13 rounded-xl">{l}</Button>)}</div></div>
           <div role="group" aria-labelledby="l-syl" className="flex flex-col gap-2"><p className="label" id="l-syl">Syllable beats…</p><Row>{SYLLABLE_OPTIONS.map((o) => <Button key={o.v} act="syl" v={o.v} tone="chip" pressed={L.syllables === o.v}>{o.label}</Button>)}</Row></div>
-          <div className="flex flex-col items-start gap-2">
-            <label htmlFor="visual-cue-input" className="big-target inline-flex! min-h-13 cursor-pointer items-center gap-2 rounded-control border-[1.5px] border-dashed border-edge bg-sunk px-4 py-2"><Icon name="camera" />Add a local photo cue <span className="font-normal text-muted">(never uploaded)</span></label>
-            <input id="visual-cue-input" type="file" accept="image/*" className="sr-only" onChange={(e) => { const f = e.target.files?.[0]; e.target.value = ""; if (f) void addPhotoClue(f); }} />
-            {s.visualCue && (
-              <div className="flex w-full items-start gap-3 rounded-control bg-sunk p-3">
-                {/* eslint-disable-next-line @next/next/no-img-element -- a local picture that never leaves this device */}
-                <img src={s.visualCue.previewUrl} alt="Local visual cue preview" width={Math.min(120, s.visualCue.width)} className="max-h-24 rounded-control object-cover" />
-                <div className="flex min-w-0 flex-col items-start gap-1 text-sm text-muted"><span>{s.visualCue.note}</span>{s.visualCue.caption && <span><b>Local caption:</b> {s.visualCue.caption}</span>}<Button act="clear-photo" tone="quiet" size="sm">Remove photo</Button></div>
-              </div>
-            )}
-          </div>
+          {(s.multimodal || s.visualCue) && (
+            <div className="flex flex-col items-start gap-2">
+              <label htmlFor="visual-cue-input" className="big-target inline-flex! min-h-13 cursor-pointer items-center gap-2 rounded-control border-[1.5px] border-dashed border-edge bg-sunk px-4 py-2"><Icon name="camera" />Add a local photo cue <span className="font-normal text-muted">(never uploaded)</span></label>
+              <input id="visual-cue-input" type="file" accept="image/*" className="sr-only" onChange={(e) => { const f = e.target.files?.[0]; e.target.value = ""; if (f) void addPhotoClue(f); }} />
+              {s.visualCue && (
+                <div className="flex w-full items-start gap-3 rounded-control bg-sunk p-3">
+                  {/* eslint-disable-next-line @next/next/no-img-element -- a local picture that never leaves this device */}
+                  <img src={s.visualCue.previewUrl} alt="Local visual cue preview" width={Math.min(120, s.visualCue.width)} className="max-h-24 rounded-control object-cover" />
+                  <div className="flex min-w-0 flex-col items-start gap-1 text-sm text-muted"><span>{s.visualCue.note}</span>{s.visualCue.caption && <span><b>Local caption:</b> {s.visualCue.caption}</span>}<Button act="clear-photo" tone="quiet" size="sm">Remove photo</Button></div>
+                </div>
+              )}
+            </div>
+          )}
         </div>
       </details>
       <Inspector />
@@ -216,7 +225,7 @@ export function Guesses() {
           <Button act="speak-word" v={s.chosen} tone="primary" icon="speaker" className="min-w-36 flex-1 wrap-anywhere">Speak “{s.chosen}”</Button>
           <Button act="speak-slow" v={s.chosen} icon="speaker" className="min-w-36 flex-1">Speak slowly</Button>
           <Button act="show-partner" v={s.chosen} icon="eye" className="min-w-36 flex-1">Show large</Button>
-          <Button act="build-phrases" icon="sentence" className="min-w-36 flex-1" disabled={cloudMode() === "never" || !isOnline() || Boolean(s.busy)}>{!isOnline() ? "Phrases (offline)" : cloudMode() === "never" ? "Phrases (Cloud off)" : "Help me say it"}</Button>
+          <Button act="build-phrases" icon="sentence" className="min-w-36 flex-1" disabled={(s.model !== "ready" && (cloudMode() === "never" || !isOnline())) || Boolean(s.busy)}>{s.model !== "ready" && !isOnline() ? "Phrases (offline)" : s.model !== "ready" && cloudMode() === "never" ? "Phrases (Cloud off)" : "Help me say it"}</Button>
         </Card>
       )}
       {s.phrasePack?.word === s.chosen && s.phrasePack && <Phrases {...s.phrasePack} />}
@@ -236,13 +245,13 @@ export function Send() {
   const rows: [string, React.ReactNode][] = [["What you said", <>“<Redacted text={r.said} />”</>]];
   if (r.turnedDown.length) rows.push(["Turned down", r.turnedDown.join(", ")]);
   if (r.close.length) rows.push(["Close to your word", r.close.join(", ")]);
-  return <><SendPreview title="Ask Cloud help once?" lede="Sends this text once to Google's Gemini for new guesses." icon="cloud" rows={rows} hidden={r.hidden ? "Saved personal word hidden as “…”" : ""} prompt={r.prompt} send="send-once" no="send-no" never /><Inspector /></>;
+  return <><SendPreview title="Ask Cloud help once?" lede="Sends this text once to Google's Gemini for new guesses." icon="cloud" rows={rows} hidden={r.hidden ? "Private words hidden as “…”" : ""} prompt={r.prompt} send="send-once" no="send-no" never /><Inspector /></>;
 }
 
 export function PhraseSend() {
   const r = s.pendingPhrase!;
   const rows: [string, React.ReactNode][] = [["Word", <>“<Redacted text={r.word} />”</>]];
   if (r.context) rows.push(["Context", <>“<Redacted text={r.context} />”</>]);
-  const hidden = !r.hidden ? "" : r.word === s.chosen ? "Saved personal word hidden as “…”" : "Your word stays here. This device puts it back in the sentences.";
+  const hidden = !r.hidden ? "" : r.word === s.chosen ? "Private words hidden as “…”" : "Your word stays here. This device puts it back in the sentences.";
   return <SendPreview title="Draft sentences with Cloud help?" lede="Sends this once to Google's Gemini to draft 3 ready-to-say sentences." icon="sentence" rows={rows} hidden={hidden} prompt={r.prompt} send="phrase-send-once" no="phrase-send-no" never />;
 }

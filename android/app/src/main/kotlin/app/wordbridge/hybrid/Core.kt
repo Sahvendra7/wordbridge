@@ -102,6 +102,7 @@ private fun nfc(s: String): String = Normalizer.normalize(s, Normalizer.Form.NFC
 private val nonWord = Regex("""[^\p{L}\p{M}\p{N}]+""")
 internal fun words(s: String): List<String> = s.lowercase().split(nonWord).filter { it.isNotEmpty() }
 private val unspaced = Regex("""[\p{IsHan}\p{IsHiragana}\p{IsKatakana}\p{IsThai}\p{IsLao}\p{IsKhmer}\p{IsMyanmar}]""")
+private val phoneOnly = Regex("""[0-9\s\-().+]+""")
 private val arabic = Regex("""\p{IsArabic}""")
 
 /**
@@ -112,6 +113,10 @@ fun wholeWord(word: String): String {
     val n = nfc(word)
     val parts = words(n) // letters, marks and digits only, so nothing to escape
     if (parts.isEmpty()) return ""
+    // A phone number, however it is spaced and with or without its country code.
+    val digits = n.filter { it in '0'..'9' }
+    if (digits.length >= 6 && phoneOnly.matches(n)) return """(?<![\p{L}\p{M}\p{N}])(?:\+?[0-9]{1,3}[^\p{L}\p{M}\p{N}]{0,3})?""" +
+        digits.toList().joinToString("""[^\p{L}\p{M}\p{N}]{0,3}""") + """(?![\p{L}\p{M}\p{N}])"""
     if (unspaced.containsMatchIn(n)) return parts.joinToString("""[^\p{L}\p{M}\p{N}]*""")
     // Arabic joins "and/to/by/the" to the next word. Hindi may join the honorific "ji" to a name.
     val joined = if (arabic.containsMatchIn(n)) "[وفبكل]{0,3}(?:ال)?" else ""

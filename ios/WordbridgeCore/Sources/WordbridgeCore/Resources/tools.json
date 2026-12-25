@@ -30,6 +30,7 @@
     "I have trouble finding words sometimes. Please don't finish my sentence unless I ask.",
     "Can you ask me a yes-or-no question instead?"
   ],
+  "emergencyCommonWords": ["none", "no", "not", "nil", "any", "all", "some", "other", "known", "unknown", "and", "or", "the", "to", "for", "with", "of", "in", "at", "on", "by", "my", "our", "is", "are", "call", "ring", "phone", "mobile", "cell", "home", "house", "work", "office", "number", "contact", "emergency", "please", "mother", "mom", "mum", "father", "dad", "son", "daughter", "wife", "husband", "partner", "sister", "brother", "friend", "neighbour", "neighbor", "carer", "caregiver", "doctor", "nurse", "aunt", "uncle", "cousin", "grandson", "granddaughter", "grandmother", "grandfather", "daily", "once", "twice", "three", "four", "times", "time", "day", "days", "week", "weekly", "month", "monthly", "hour", "hours", "every", "each", "morning", "noon", "afternoon", "evening", "night", "nightly", "bedtime", "before", "after", "food", "meal", "meals", "breakfast", "lunch", "dinner", "needed", "when", "only", "take", "tablet", "tablets", "pill", "pills", "capsule", "capsules", "drop", "drops", "puff", "puffs", "spray", "cream", "injection", "dose", "doses", "unit", "units", "low", "high", "medicine", "medicines", "medication", "medications", "allergy", "allergies", "allergic", "severe", "mild", "moderate", "swelling", "rash", "hives", "itching", "reaction", "causes"],
   "letterSounds": {
     "a": ["AA","AE","AH","AO","AW","AY","EH","EY"],
     "b": ["B"],

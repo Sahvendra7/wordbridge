@@ -755,7 +755,7 @@ struct RescueSheet: View {
                     if !request.turnedDown.isEmpty { field("Turned down", request.turnedDown.joined(separator: ", ")) }
                     if !request.close.isEmpty { field("Close to your word", request.close.joined(separator: ", ")) }
                     if request.hidden {
-                        Label("Saved personal word hidden as “…”", glyph: .shield)
+                        Label("Private words hidden as “…”", glyph: .shield)
                             .font(.subheadline.weight(.semibold))
                             .foregroundStyle(Color.chosenFg)
                             .padding(.horizontal, 10).padding(.vertical, 6)

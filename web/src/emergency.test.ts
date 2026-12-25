@@ -6,6 +6,7 @@ import {
   SAMPLE_EMERGENCY_PROFILE,
   PARTNER_COACHING_RULES,
   QUICK_RESPONSES,
+  emergencyPrivateTerms,
   sanitizeEmergencyProfile,
   hasEmergencyData,
   formatEmergencySpeech,
@@ -74,4 +75,14 @@ test("EmergencyStore degrades gracefully when storage throws (private browsing)"
   assert.deepEqual(store.get(), EMPTY_EMERGENCY_PROFILE);
   assert.equal(store.save(SAMPLE_EMERGENCY_PROFILE).bloodType, "O+");
   assert.doesNotThrow(() => store.clear());
+});
+
+test("emergencyPrivateTerms extracts names, contacts, medicines, and allergies for cloud redaction", () => {
+  const terms = emergencyPrivateTerms(SAMPLE_EMERGENCY_PROFILE);
+  for (const expected of ["Asha Rao", "asha", "rao", "meera", "Meera Rao", "+91 98000 00000", "aspirin", "metformin", "penicillin"]) {
+    assert.ok(terms.includes(expected), `expected ${expected} in ${JSON.stringify(terms)}`);
+  }
+  const uncommaed = emergencyPrivateTerms({ ...EMPTY_EMERGENCY_PROFILE, emergencyContact: "Meera Rao (daughter) 555-0199" });
+  assert.ok(uncommaed.includes("555-0199"), `expected standalone phone in ${JSON.stringify(uncommaed)}`);
+  assert.deepEqual(emergencyPrivateTerms(EMPTY_EMERGENCY_PROFILE), []);
 });

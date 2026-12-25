@@ -73,19 +73,9 @@ Words she misses come back sooner. There are no points or badges, and "Stop here
 >
 > Gemini answers: **crutches**, walker, slings, canes, casts
 
-The names never leave the device, and the word is still found. Try it as example 4 in the [replay](https://wordbridge-hybrid-cxeg.web.app/judge). When the found word is itself private, the cloud sees only `[word]`, and the device puts the real word back into the sentence.
+The names never leave the device, and the word is still found. Try it as example 4 in the [replay](https://wordbridge-hybrid-cxeg.web.app/judge). Names, phone numbers, medicines, allergies and conditions from Emergency ID are hidden the same way when the app spots them, and the preview lets you check. When the found word is itself private, the cloud sees only `[word]`, and the device puts the real word back into the sentence.
 
-**Also included, all offline:** a picture board with a pain check, a "Talk with me" screen for the other person, a communication card, an Emergency ID, and locked backups that move between the three apps.
-
-## For judges
-
-| Criterion | Where to look |
-|---|---|
-| **Innovation and Originality, 25%** | Device first, one consented rescue, names hidden: examples 2, 3 and 4 in [`/judge`](https://wordbridge-hybrid-cxeg.web.app/judge) |
-| **Technical Implementation, 25%** | Web, SwiftUI and Kotlin apps that read the same [`shared/`](shared) files, with [CI](https://github.com/Sahvendra7/wordbridge/actions/workflows/ci.yml) checking the same 676 safety decisions in each: [architecture](docs/architecture.md) |
-| **Real World Impact, 20%** | Built from published aphasia studies in the UK, US, Australia, Canada and South Africa: [design notes](docs/clinical-design.md) |
-| **AI Integration and Responsible Use, 15%** | [`network.test.ts`](web/src/network.test.ts) proves that the text sent is the text previewed, with no saved word in it. Misses are published too: [benchmarks](docs/benchmarks.md) |
-| **User Experience and Presentation, 15%** | The [live app](https://wordbridge-hybrid-cxeg.web.app), and the replay with **Under the hood** open to see the route, timing and payload |
+**Also included, all offline:** an Emergency ID on Home, plus a picture board with a pain check, a "Talk with me" screen, a communication card, and locked backups that move between the three apps.
 
 ## How it uses Firebase AI Logic
 
@@ -174,19 +164,15 @@ android/gradlew -p android testDebugUnitTest
 | iPhone Simulator, device then cloud | 40 of 40, with 10 from the cloud (30 of 40 on the device alone) | [Raw run](eval/results/ios-sim-escalate-2026-11-30.json) |
 | Cloud help in Spanish, Hindi, Arabic, Japanese and Chinese | 361 of 372 | [Raw run](eval/results/languages-models-2026-12-25.json) |
 | Medicine and emergency notes, blind test in six languages | 162 of 416 caught, up from 93 without our model, and 0 false alarms in 65 | [Raw run](eval/results/safety-languages-v3-mlv4-2026-12-25.json) |
-| Automated tests | 151 web, 37 iPhone, 21 Android | [CI runs](https://github.com/Sahvendra7/wordbridge/actions/workflows/ci.yml) |
+| Automated tests | 154 web, 38 iPhone, 22 Android | [CI runs](https://github.com/Sahvendra7/wordbridge/actions/workflows/ci.yml) |
 
 Methods, other models and weaker results are in [benchmarks](docs/benchmarks.md).
 
-## Scope
+## Scope & limits
 
-- **Not a medical tool.** No one with aphasia and no speech therapist has tested it yet. That is the next step.
-- **A missing safety note does not mean something is safe.** The check still misses most risky descriptions in the blind test above.
-- **AI can be wrong.** Sentences sometimes add a detail, so the app asks people to check them. Translations and non-English safety words have not been checked by native speakers.
-- **Where it has run:** Chrome, iPhone and iPad Simulators, one physical iPad, an Android emulator and, in an earlier build, one Android phone. Not a physical iPhone. On-device guessing on Android is built but untested, because neither Android device had Gemini Nano, and sentences there need Cloud help.
-- **Free Gemini tier.** Google may review text sent to the cloud. The app says so before each send.
-
-We used AI coding assistants to build and test Wordbridge.
+- **Not a medical device or clinically tested:** no one with aphasia or speech therapist has tested Wordbridge yet, non-English translations/safety terms are unreviewed by native speakers, and the blind safety check still misses 61% of risky cues.
+- **Hardware & release gaps:** verified on Chrome, iOS Simulators, one physical iPad, and an Android emulator; untested on a physical iPhone, Android on-device Nano hardware, iOS App Attest, and Android Play Integrity.
+- **Free Gemini Spark tier:** Google may review cloud-sent text (disclosed before each send; saved words are hidden first, and so are the Emergency ID details the app spots). Built and tested with AI coding assistants.
 
 ## Deeper docs
 

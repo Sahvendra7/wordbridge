@@ -261,6 +261,42 @@ fun emergencySpeech(details: Map<String, String>): String =
         emergencyFields.mapNotNull { (field, say) -> details[field]?.trim()?.ifEmpty { null }?.let { "$say $it." } } +
         listOfNotNull(details[HELP_NOTE]?.trim()?.ifEmpty { null })).joinToString(" ")
 
+private val parenNote = Regex("""\([^)]*\)""")
+private val phoneSpan = Regex("""\+?[0-9][0-9\s\-().]{4,}[0-9]""")
+private val spaces = Regex("""\s+""")
+private val hasNumber = Regex("""\p{N}""")
+private val latin = Regex("[a-z]+")
+private val commonWords = tools.getJSONArray("emergencyCommonWords").strings().toSet()
+private enum class Hide { Name, Contact, Words, Whole }
+
+/**
+ * Private terms from Emergency ID that are also hidden before any cloud call (web/src/emergency.ts).
+ * Names, contacts, medicines and allergies are hidden word by word, conditions only as a whole ("high blood pressure").
+ */
+fun emergencyPrivateTerms(details: Map<String, String>): List<String> {
+    val out = LinkedHashSet<String>()
+    fun addField(field: String, kind: Hide) {
+        for (part in details[field].orEmpty().split(',', ';', '\n', '/')) {
+            val chunk = part.trim().replace(spaces, " ")
+            val telling = words(chunk).let { all -> if (kind == Hide.Name) all else all.filter { it !in commonWords } }
+            if (chunk.length < 2 || telling.isEmpty()) continue // "None", "No known allergies"
+            out += chunk
+            chunk.replace(parenNote, " ").replace(spaces, " ").trim().let { if (it.length >= 2) out += it }
+            // Two letters are enough in scripts such as Chinese, but not in "Jo" or "Li".
+            if (kind != Hide.Whole) out += telling.filter { !hasNumber.containsMatchIn(it) && it.length >= (if (latin.matches(it)) 3 else 2) }
+            if (kind == Hide.Name || kind == Hide.Contact) for (phone in phoneSpan.findAll(chunk)) {
+                val digits = phone.value.filter { it in '0'..'9' }
+                out += phone.value
+                // The same number is often said without its country or area code.
+                if (digits.length >= 10) { out += digits.takeLast(10); out += digits.takeLast(7) }
+            }
+        }
+    }
+    addField("Name", Hide.Name); addField("Emergency contact", Hide.Contact); addField("Medicines", Hide.Words)
+    addField("Allergies", Hide.Words); addField("Conditions", Hide.Whole)
+    return out.toList()
+}
+
 // Back up my words (web/src/backup.ts): one locked file that the web, iPhone and Android apps can all open.
 
 /** One saved word with everything about it. [photo] is a small picture, as the bytes of its file. */

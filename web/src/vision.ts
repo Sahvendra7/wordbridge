@@ -34,6 +34,17 @@ type MultimodalLM = {
   create?: (opts: unknown) => Promise<{ prompt(input: unknown): Promise<string>; destroy?(): void }>;
 };
 
+/** True only when this browser actually supports on-device multimodal image input. */
+export async function hasLocalMultimodalNano(): Promise<boolean> {
+  const LM = (globalThis as { LanguageModel?: MultimodalLM }).LanguageModel;
+  if (!LM?.availability || !LM?.create) return false;
+  try {
+    return (await LM.availability({ expectedInputs: [{ type: "image" }, { type: "text", languages: ["en"] }] })) === "available";
+  } catch {
+    return false;
+  }
+}
+
 /**
  * Attempts local-only image captioning with Chrome's multimodal Gemini Nano if enabled.
  * Degrades gracefully on browsers without multimodal Nano — never sends the photo to the cloud.

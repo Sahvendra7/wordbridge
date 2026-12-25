@@ -9,7 +9,7 @@ private struct Tools: Decodable {
     struct Answer: Decodable { let label, spoken: String }
     struct Simplify: Decodable { let facts: [[String]]; let sentences, clauses, fillers: String }
     let painLevels: [PainLevel], bodyAreas: [BodyArea], answers: [Answer], waysToHelp: [WayToHelp], whenStuck: [String]
-    let letterSounds: [String: [String]], soundLabels: [String: String], simplify: Simplify
+    let emergencyCommonWords: Set<String>, letterSounds: [String: [String]], soundLabels: [String: String], simplify: Simplify
 }
 private let tools: Tools = shared("tools")
 
@@ -295,6 +295,39 @@ public func emergencySpeech(_ details: [String: String]) -> String {
         let v = (details[f.key] ?? "").trimmingCharacters(in: .whitespacesAndNewlines)
         return v.isEmpty ? nil : f.say.isEmpty ? v : "\(f.say) \(v)."
     }).joined(separator: " ")
+}
+
+private let phoneSpan = #"\+?[0-9][0-9\s\-().]{4,}[0-9]"#
+
+/// Private terms from Emergency ID that are also hidden before any cloud call (web/src/emergency.ts).
+/// Names, contacts, medicines and allergies are hidden word by word, conditions only as a whole ("high blood pressure").
+public func emergencyPrivateTerms(_ details: [String: String]) -> [String] {
+    enum Kind { case name, contact, words, whole }
+    var seen = Set<String>(), out: [String] = []
+    func add(_ t: String) { if seen.insert(t).inserted { out.append(t) } }
+    func addField(_ key: String, _ kind: Kind) {
+        for part in (details[key] ?? "").split(whereSeparator: { ",;\n/".contains($0) }) {
+            let chunk = wordsIn(String(part)).joined(separator: " ")
+            let words = replacing(chunk.lowercased(), #"[^\p{L}\p{M}\p{N}]+"#, " ").split(separator: " ").map(String.init)
+            let telling = kind == .name ? words : words.filter { !tools.emergencyCommonWords.contains($0) }
+            if chunk.count < 2 || telling.isEmpty { continue } // "None", "No known allergies"
+            add(chunk)
+            let plain = wordsIn(replacing(chunk, #"\([^)]*\)"#, " ")).joined(separator: " ")
+            if plain.count >= 2 { add(plain) }
+            // Two letters are enough in scripts such as Chinese, but not in "Jo" or "Li".
+            if kind != .whole { for w in telling where !matches(w, #"\p{N}"#) && w.unicodeScalars.count >= (matches(w, "^[a-z]+$") ? 3 : 2) { add(w) } }
+            if kind == .name || kind == .contact {
+                for r in find(phoneSpan, in: chunk) {
+                    let digits = chunk[r].filter { ("0"..."9").contains($0) }
+                    add(String(chunk[r]))
+                    // The same number is often said without its country or area code.
+                    if digits.count >= 10 { add(String(digits.suffix(10))); add(String(digits.suffix(7))) }
+                }
+            }
+        }
+    }
+    addField("name", .name); addField("contact", .contact); addField("meds", .words); addField("allergies", .words); addField("conditions", .whole)
+    return out
 }
 
 // MARK: Back up my words (web/src/backup.ts): one locked file that the web, iPhone and Android apps can all open.

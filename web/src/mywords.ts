@@ -202,6 +202,9 @@ const ARABIC = /\p{Script=Arabic}/u;
 export function wholeWord(word: string): string {
   const parts = splitUnicodeWords(word.normalize("NFC")).map(escRe);
   if (!parts.length) return "";
+  // A phone number, however it is spaced and with or without its country code.
+  const digits = word.replace(/[^0-9]/g, "");
+  if (digits.length >= 6 && /^[0-9\s\-().+]+$/.test(word)) return `(?<![\\p{L}\\p{M}\\p{N}])(?:\\+?[0-9]{1,3}[^\\p{L}\\p{M}\\p{N}]{0,3})?${[...digits].join("[^\\p{L}\\p{M}\\p{N}]{0,3}")}(?![\\p{L}\\p{M}\\p{N}])`;
   if (UNSPACED.test(word)) return parts.join("[^\\p{L}\\p{M}\\p{N}]*");
   // Arabic joins "and/to/by/the" to the next word. Hindi may join the honorific "ji" to a name.
   const joined = ARABIC.test(word) ? "[وفبكل]{0,3}(?:ال)?" : "";

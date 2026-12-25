@@ -16,12 +16,13 @@ final class ToolTests: XCTestCase {
     private struct Fact: Decodable { let icon: String, text, label: String? }
     private struct Note: Decodable { let text: String, points, facts: [Fact], more: Bool }
     private struct Emergency: Decodable { let profile: [String: String], out: String }
+    private struct Hidden: Decodable { let profile: [String: String], text, out: String }
     private struct CardText: Decodable { let note, day, out: String }
     private struct Related: Decodable { struct Case: Decodable { let cue: String, letter, category: String?, out: [String] }; let saved: [String: Practice], cases: [Case] }
     private struct Backup: Decodable { let passphrase, file: String }
     private struct Vectors: Decodable {
         let words: [Word], sounds: [Sound], ranked: [Ranked], practice: [Run], order: Order, summary: Summary, numbers: [Number], pain: [Pain], notes: [Note]
-        let emergency: [Emergency], found: String, card: CardText, related: Related, backup: Backup
+        let emergency: [Emergency], emergencyHidden: [Hidden], found: String, card: CardText, related: Related, backup: Backup
     }
     private static let data = try! Data(contentsOf: URL(fileURLWithPath: #filePath).appendingPathComponent("../../../../../shared/tool-vectors.json").standardized)
     private let v = try! JSONDecoder().decode(Vectors.self, from: data)
@@ -95,5 +96,13 @@ final class ToolTests: XCTestCase {
         let mine = practised(s.practice["meera"], saidIt: false, hints: 0, now: want[0].about.last + 1)
         XCTAssertEqual(merged(mine, want[0].about).known, 0) // practice done since the backup stays
         XCTAssertEqual(cardText(want.map(\.word), Dictionary(uniqueKeysWithValues: want.map { ($0.word, $0.about) }), note: v.card.note, day: v.card.day), v.card.out)
+    }
+    func testEmergencyDetailsAreHiddenLikeTheWeb() {
+        let keys = ["medications": "meds", "emergencyContact": "contact"]
+        for c in v.emergencyHidden {
+            let terms = emergencyPrivateTerms(Dictionary(uniqueKeysWithValues: c.profile.map { (keys[$0.key] ?? $0.key, $0.value) }))
+            XCTAssertEqual(redactMyWords(c.text, terms), c.out)
+        }
+        XCTAssertEqual(emergencyPrivateTerms([:]), [])
     }
 }

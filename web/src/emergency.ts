@@ -125,3 +125,40 @@ export function formatDigitSpeech(raw: string): string {
   }
   return clean;
 }
+
+const PHONE_SPAN = /\+?[0-9][0-9\s\-().]{4,}[0-9]/g;
+const COMMON = new Set(tools.emergencyCommonWords);
+
+/**
+ * Private terms from Emergency ID that are also hidden before any cloud request, even if the person never added them to My words.
+ * Names, contacts, medicines and allergies are hidden word by word, conditions only as a whole ("high blood pressure").
+ * Blood type and "How to help me" are not covered. shortcut: the everyday words left visible are English only.
+ */
+export function emergencyPrivateTerms(p: EmergencyProfile): string[] {
+  const out = new Set<string>();
+  const addField = (raw: string, kind: "name" | "contact" | "words" | "whole") => {
+    for (const part of raw.split(/[,;\n/]+/)) {
+      const chunk = part.replace(/\s+/g, " ").trim();
+      const words = chunk.toLowerCase().split(/[^\p{L}\p{M}\p{N}]+/u).filter(Boolean);
+      const telling = kind === "name" ? words : words.filter((w) => !COMMON.has(w));
+      if (chunk.length < 2 || !telling.length) continue; // "None", "No known allergies"
+      out.add(chunk);
+      const plain = chunk.replace(/\([^)]*\)/g, " ").replace(/\s+/g, " ").trim();
+      if (plain.length >= 2) out.add(plain);
+      // Two letters are enough in scripts such as Chinese, but not in "Jo" or "Li".
+      if (kind !== "whole") for (const w of telling) if (!/\p{N}/u.test(w) && w.length >= (/^[a-z]+$/.test(w) ? 3 : 2)) out.add(w);
+      if (kind === "name" || kind === "contact") for (const phone of chunk.match(PHONE_SPAN) ?? []) {
+        const digits = phone.replace(/[^0-9]/g, "");
+        out.add(phone);
+        // The same number is often said without its country or area code.
+        if (digits.length >= 10) out.add(digits.slice(-10)).add(digits.slice(-7));
+      }
+    }
+  };
+  addField(p.name, "name");
+  addField(p.emergencyContact, "contact");
+  addField(p.medications, "words");
+  addField(p.allergies, "words");
+  addField(p.conditions, "whole");
+  return [...out];
+}

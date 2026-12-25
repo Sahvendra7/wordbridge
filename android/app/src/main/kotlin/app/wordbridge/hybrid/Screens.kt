@@ -413,7 +413,7 @@ private val starters = listOf("Found in…" to "you find it in ", "Used for…" 
     Panel(scheme.outline) {
         Heading("What will be sent", Glyph.Cloud)
         r.shown.forEach { (name, value) -> Column { Text(name, style = type.bodyMedium, color = scheme.onSurfaceVariant); Text(value, style = type.titleMedium) } }
-        if (r.hidden) Text("A word from My words is hidden. This device keeps it.", style = type.bodyMedium)
+        if (r.hidden) Text("Private words are hidden. This device keeps them.", style = type.bodyMedium)
         TextButton({ full = !full }, Modifier.heightIn(min = 48.dp), contentPadding = PaddingValues(0.dp)) { Text(if (full) "Hide full text" else "See full text") }
         if (full) Text(r.prompt, style = type.bodyMedium)
     }

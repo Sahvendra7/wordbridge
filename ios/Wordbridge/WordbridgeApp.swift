@@ -7,7 +7,8 @@ import FirebaseAppCheck
     @State private var model: AppModel
 
     init() {
-        // App Check must be set before FirebaseApp.configure().
+        // App Check must be set before FirebaseApp.configure(), and FirebaseCore must be configured
+        // before FirebaseAILogic creates even on-device SystemLanguageModel sessions.
         #if DEBUG
         setvbuf(stdout, nil, _IOLBF, 0) // WBROUTE / WBEVAL evidence lines reach a redirected stdout immediately
         // Simulator and development installs. The token comes from the AppCheckDebugToken environment

@@ -293,6 +293,11 @@ func wholeWord(_ word: String) -> String {
         .split(separator: " ").map { NSRegularExpression.escapedPattern(for: String($0)) }
     guard !parts.isEmpty else { return "" }
     func has(_ script: String) -> Bool { nfc.range(of: script, options: .regularExpression) != nil }
+    // A phone number, however it is spaced and with or without its country code.
+    let digits = nfc.filter { ("0"..."9").contains($0) }
+    if digits.count >= 6, nfc.range(of: #"^[0-9\s\-().+]+$"#, options: .regularExpression) != nil {
+        return #"(?<![\p{L}\p{M}\p{N}])(?:\+?[0-9]{1,3}[^\p{L}\p{M}\p{N}]{0,3})?"# + digits.map(String.init).joined(separator: #"[^\p{L}\p{M}\p{N}]{0,3}"#) + #"(?![\p{L}\p{M}\p{N}])"#
+    }
     if has(#"[\p{Han}\p{Hiragana}\p{Katakana}\p{Thai}\p{Lao}\p{Khmer}\p{Myanmar}]"#) { return parts.joined(separator: #"[^\p{L}\p{M}\p{N}]*"#) }
     // Arabic joins "and/to/by/the" to the next word. Hindi may join the honorific "ji" to a name.
     let joined = has(#"\p{Arabic}"#) ? "[وفبكل]{0,3}(?:ال)?" : ""

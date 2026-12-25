@@ -139,6 +139,8 @@ class AppModel(app: Application) : AndroidViewModel(app) {
     }
 
     private fun related() = relatedWords(words, parts.joinToString(" "), progress, letter, category?.name)
+    /** Every private word to hide before any cloud call: My words plus Emergency ID details. */
+    private fun privateWords(): List<String> = (words + emergencyPrivateTerms(emergency)).distinct()
     fun find() {
         val cue = composeCue(text, category, letter, beats, language)
         if (cue.isEmpty()) { message = "Say or type something about the word first."; return }
@@ -157,7 +159,7 @@ class AppModel(app: Application) : AndroidViewModel(app) {
                         else "Try describing it another way."
                 }
             }
-            else -> ask(guessPrompt(cue, route, if (route == Route.DeviceOnly) related() else words, rejected, close, earlier), route)
+            else -> ask(guessPrompt(cue, route, if (route == Route.DeviceOnly) related() else privateWords(), rejected, close, earlier), route)
         }
     }
 
@@ -178,11 +180,11 @@ class AppModel(app: Application) : AndroidViewModel(app) {
     }
     fun askCloud() { val r = rescue(); if (cloudMode == CloudMode.Always) send(r) else preview(r) }
     fun askSentences() {
-        val r = phraseRequest(found, parts.joinToString(" … "), words)
+        val r = phraseRequest(found, parts.joinToString(" … "), privateWords())
         if (cloudMode == CloudMode.Always) send(r) else preview(r)
     }
 
-    private fun rescue() = rescueRequest(parts, words, rejected, close)
+    private fun rescue() = rescueRequest(parts, privateWords(), rejected, close)
     private fun turnDown(list: List<String>) { rejected = (rejected + (list - close.toSet())).distinct(); closing = false; picked = null }
     private fun preview(r: CloudRequest) { pending = r; message = null; screen = Screen.Preview }
     private fun show(list: List<String>, from: String) { guesses = list; source = from; picked = null; closing = false; opened = emptyMap(); canAskCloud = false; screen = Screen.Guesses }
@@ -221,7 +223,7 @@ class AppModel(app: Application) : AndroidViewModel(app) {
         launchAsk("Writing your message…", Route.DeviceOnly, r.prompt, { cloudMessage() }) { answered(it, r) }
     }
     private fun cloudMessage() {
-        val r = cloudRequest(messageRequest(msg, words))
+        val r = cloudRequest(messageRequest(msg, privateWords()))
         when {
             cloudMode == CloudMode.Never -> message = "This needs Cloud help, and it is set to Never in Settings."
             !online -> message = "No connection, so Cloud help can't write this. Try again later."
@@ -324,7 +326,7 @@ class AppModel(app: Application) : AndroidViewModel(app) {
 
     // Stored on this device
 
-    fun chooseCloudMode(m: CloudMode) { cloudMode = m; prefs.edit { putString("cloudMode", m.name) } }
+    fun chooseCloudMode(m: CloudMode) { cloudMode = m; prefs.edit { putString("cloudMode", m.name) }; if (m != CloudMode.Never) ensureAppCheckInstalled() }
     fun chooseLanguage(l: Language) { language = l; prefs.edit { putString("language", l.name) }; speaker.use(l); listener.language = l }
     fun saveCardNote(t: String) { cardNote = t.take(300); prefs.edit { putString("cardNote", cardNote) } }
     fun addWord(w: String, cue: String = "", kind: Category? = null) {

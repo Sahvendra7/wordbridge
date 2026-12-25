@@ -6,9 +6,9 @@ import { sealBackup } from "../src/backup.ts";
 import { BODY_AREAS, formatPainStatement, PAIN_LEVELS } from "../src/board.ts";
 import { buildCommunicationCard, formatCardPlainText } from "../src/card.ts";
 import { buildWordHint, spokenCue } from "../src/cueing.ts";
-import { EMPTY_EMERGENCY_PROFILE, formatDigitSpeech, formatEmergencySpeech, formatSpacedCode, SAMPLE_EMERGENCY_PROFILE } from "../src/emergency.ts";
+import { emergencyPrivateTerms, EMPTY_EMERGENCY_PROFILE, formatDigitSpeech, formatEmergencySpeech, formatSpacedCode, SAMPLE_EMERGENCY_PROFILE } from "../src/emergency.ts";
 import { verifyConstraints } from "../src/parse.ts";
-import { relatedWords } from "../src/mywords.ts";
+import { redactMyWords, relatedWords } from "../src/mywords.ts";
 import { matchesFirstSound } from "../src/phonetics.ts";
 import { practiceCard, practiceOrder, practiceSummary, practised, type Progress } from "../src/practice.ts";
 import { fillPrompt } from "../src/prompt.ts";
@@ -46,6 +46,16 @@ const json = {
   pain: PAIN_LEVELS.flatMap((l) => ["", ...BODY_AREAS.map((b) => b.id)].map((area) => ({ level: l.id, area, out: formatPainStatement(l.id, area as "") }))),
   notes: notes.map((text) => { const r = simplifyForPartner(text); return { text, points: r.bullets.map((b) => ({ icon: b.icon, text: b.text })), facts: r.keyFacts, more: r.truncated }; }),
   emergency: [EMPTY_EMERGENCY_PROFILE, SAMPLE_EMERGENCY_PROFILE].map((profile) => ({ profile, out: formatEmergencySpeech(profile) })),
+  emergencyHidden: ([
+    [{ medications: "Aspirin daily" }, "the box for my aspirin"], [{ medications: "Aspirin 75mg and Metformin 500mg, Vitamin D" }, "my metformin box, daily, near the vitamins"],
+    [{ medications: "Acetaminophen (Tylenol)" }, "the Tylenol box"], [{ allergies: "Allergic to penicillin (severe swelling)" }, "a card about penicillin, not the severe one"],
+    [{ allergies: "None" }, "none of my cups fit"], [{ allergies: "No known allergies", medications: "none" }, "no cup I have known"],
+    [{ emergencyContact: "My daughter Meera, +91 98000 00000" }, "my daughter Meera, ring 98000 00000 or 9800000000 or +91-98000-00000 or 980 000 0000 now"],
+    [{ emergencyContact: "Meera Rao (daughter) 555-0199" }, "ring 5550199, not 5550198"], [{ emergencyContact: "Call the son at home, 98000 00000" }, "the thing you call the taxi with at home"],
+    [{ emergencyContact: "Dr. O'Brien 5550199" }, "see Dr O'Brien at 555 0199"], [{ emergencyContact: "李明 5550199" }, "李明的杯子"], [{ name: "Asha-Marie Day" }, "Asha has a day bag"],
+    [{ conditions: "Epilepsy (since 2019), high blood pressure" }, "a card for epilepsy and high blood pressure, not my blood or the high shelf"],
+    [{ name: "Asha Rao", emergencyContact: "Meera" }, "it cuts bread and has 12 teeth in 2026"], [{}, "the thing at home"],
+  ] as [Partial<typeof EMPTY_EMERGENCY_PROFILE>, string][]).map(([p, text]) => { const profile = { ...EMPTY_EMERGENCY_PROFILE, ...p }; return { profile, text, out: redactMyWords(text, emergencyPrivateTerms(profile)) }; }),
   related: { saved, cases: [["you sit on it in the garden (it's a thing)"], ["it keeps the rains off"], ["hot water for tea"], ["she visits on Sunday", undefined, "person"], ["the road near us"], ["we live there", undefined, "place"], ["it locks", "p"], ["सुबह का"], [""]]
     .map(([cue, letter, category]) => ({ cue, letter, category, out: relatedWords(Object.keys(saved), cue!, (w) => saved[w], letter, category) })) },
   found: fillPrompt("{cue}", "for tea", { myWords: ["meera"], found: ["kettle", "cup"], rejected: ["pot"] }),

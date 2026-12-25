@@ -228,4 +228,13 @@ class CoreTest {
         assertTrue(listenProblem(SpeechRecognizer.ERROR_CLIENT, stopped = false)!!.startsWith("Listening isn't working"))
         assertTrue(listenProblem(SpeechRecognizer.ERROR_NO_MATCH, stopped = true)!!.startsWith("No words were heard"))
     }
+
+    @Test fun emergencyDetailsAreHiddenLikeTheWeb() {
+        val fields = mapOf("name" to "Name", "conditions" to "Conditions", "allergies" to "Allergies", "medications" to "Medicines", "emergencyContact" to "Emergency contact")
+        for (c in cases("emergencyHidden")) {
+            val terms = emergencyPrivateTerms(fields.entries.associate { (web, mine) -> mine to c.getJSONObject("profile").getString(web) })
+            assertEquals(c.getString("out"), redactMyWords(c.getString("text"), terms))
+        }
+        assertEquals(emptyList<String>(), emergencyPrivateTerms(emptyMap()))
+    }
 }

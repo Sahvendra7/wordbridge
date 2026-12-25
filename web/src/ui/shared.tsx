@@ -127,11 +127,12 @@ export function Sentence({ text, label, show = true, className }: { text: string
   );
 }
 
-export function Phrases({ word, pack, ms, recorded }: { word: string; pack: PhrasePack; ms: number; recorded: boolean }) {
+export function Phrases({ word, pack, ms, recorded, source }: { word: string; pack: PhrasePack; ms: number; recorded: boolean; source?: "on_device" | "in_cloud" }) {
   const rows: [string, string][] = [["Short", pack.short], ["Polite", pack.polite], ["Detailed", pack.detailed], ["Plain-language backup", pack.backup]];
+  const badge = recorded ? "Recorded replay" : source === "on_device" ? `On this device, ${seconds(ms)}` : `Cloud help, ${seconds(ms)}`;
   return (
     <Card aria-labelledby="h-phrases">
-      <Row className="justify-between"><H2 id="h-phrases" icon="sentence">Help me say “{word}”</H2><Pill>{recorded ? "Recorded replay" : `Cloud help, ${seconds(ms)}`}</Pill></Row>
+      <Row className="justify-between"><H2 id="h-phrases" icon="sentence">Help me say “{word}”</H2><Pill tone={source === "on_device" ? "ok" : undefined}>{badge}</Pill></Row>
       <Small>Check that a sentence is true for you before you use it. Tap it to speak it aloud, or tap Show to display it large.</Small>
       <div className="flex flex-col gap-2">{rows.filter(([, t]) => t).map(([label, text]) => <Sentence key={label} label={label} text={text} />)}</div>
       {pack.followUps.length > 0 && <div className="flex flex-col gap-2"><Small>Words you may need next. Tap to hear.</Small><Row>{pack.followUps.map((w) => <Button key={w} act="speak-raw" v={w} tone="chip" icon="speaker">{w}</Button>)}</Row></div>}
@@ -156,6 +157,7 @@ export function SendPreview({ title, lede, icon: i, rows, hidden, prompt, send, 
         <details><summary className="flex min-h-13 items-center text-sm font-bold text-accent">See full text</summary><pre className="rounded-control bg-sunk p-3"><Redacted text={prompt} /></pre></details>
       </Card>
       {never && <Fact icon="shield">Never sent: <b>My words</b>, your voice, or your photos.</Fact>}
+      <Fact icon="alert">Details from your <b>Emergency ID</b> are hidden when Wordbridge spots them. It can miss some, so check the text above.</Fact>
       <div className="rounded-control bg-sunk px-4 py-3 text-sm text-muted">
         <p>{COPY.googleShort}</p>
         <details><summary className="flex min-h-13 items-center font-bold text-ink">Data details</summary><p>{COPY.googleDetail}</p></details>
@@ -180,7 +182,7 @@ export function Inspector({ force, telemetry: t = s.telemetry }: { force?: boole
     ["Time taken", t ? `${t.ms} ms (${(t.ms / 1000).toFixed(2)} s)` : "not run"],
     ["Settings from", `${rc.source} (${rc.cloudModel})`],
   ];
-  const local = t?.route === "ONLY_ON_DEVICE";
+  const local = t?.inferenceSource === "on_device" || t?.inferenceSource === "mywords" || Boolean(t?.route.startsWith("ONLY_ON_DEVICE"));
   return (
     <Card aria-labelledby="h-inspector" className="gap-0! p-0!">
       <button type="button" data-act="toggle-inspector" aria-expanded={s.inspectorOpen} onClick={() => void act("toggle-inspector")} className="flex min-h-13 cursor-pointer flex-wrap items-center justify-between gap-2 rounded-card px-5 py-3 text-left hover:bg-sunk">

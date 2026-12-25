@@ -1,5 +1,5 @@
-// Phase 2 Asymmetric Cloud Workload: "Help me say it" Conversation Phrase Builder.
-// Runs ONLY in the cloud after explicit consent (or Always mode), with My words redacted.
+// "Help me say it" Conversation Phrase Builder.
+// Tries on-device first when available; falls back to consent-gated Cloud help with My words and Emergency ID redacted.
 import { redactMyWords } from "./mywords.ts";
 
 export type PhraseRequest = {

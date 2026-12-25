@@ -205,5 +205,5 @@ export function WriteMessage() {
 export function MessageSend() {
   const r = s.pendingMsg!;
   return <SendPreview title="Ask Cloud help to write it?" lede="Sends this once to Google's Gemini to write three short messages." icon="cloud" rows={[["Your words", <>“<Redacted text={r.said} />”</>]]}
-    hidden={r.names.length ? "My words hidden. This device puts them back." : ""} prompt={r.prompt} send="message-send-once" no="message-send-no" />;
+    hidden={r.names.length ? "Private words hidden. This device puts them back." : ""} prompt={r.prompt} send="message-send-once" no="message-send-no" />;
 }

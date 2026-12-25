@@ -14,8 +14,9 @@ A small safety model (`shared/safetyModel.json`) also runs on the device, inside
 
 - **Preview equals payload.** The text on the consent screen is the text handed to the SDK. `web/src/network.test.ts` compares the two on the real request.
 - **Saved words are hidden.** Each saved word becomes `…` in the description and leaves the list of rejected guesses. Matching covers accents, Hindi, Arabic prefixes, Japanese and Chinese, and regular plurals. It misses irregular ones, such as "knives" for a saved "knife".
+- **Emergency ID details are hidden when they are spotted.** Names, contacts, medicines and allergies are matched word by word, phone numbers in any spacing, and conditions as whole phrases. Everyday words such as "none", "daily" and "daughter" stay (`emergencyCommonWords` in `shared/tools.json`). Misspellings, blood type and the "How to help me" note are not covered, so the preview asks people to check the text. All three apps pass the same cases in `shared/tool-vectors.json`.
 - **Private words come back.** In sentences the cloud sees `[word]`, and in messages `[word1]`. The device puts the real word back. A message that lost a hidden word is dropped.
-- **Never means never.** With Cloud help set to Never, the web app makes no request to Google, App Check and Remote Config included.
+- **Never means never.** With Cloud help set to Never, the web app skips Firebase, App Check, and Remote Config completely; Android skips App Check installation; iOS configures FirebaseCore locally for on-device `FirebaseAILogic` sessions without instantiating a cloud model; and no user text or cloud request leaves the device on any platform.
 - **On-device fails closed.** With no on-device model, an on-device request fails instead of going to the cloud. We added this after an "only on device" request in the SDK went to the cloud.
 - **The small model sees few saved words.** At most three that fit the description. Given the whole list, it repeated the list instead of guessing.
 - **The last three words found** help the on-device model with the next one. They live in memory only and are never in a cloud request.

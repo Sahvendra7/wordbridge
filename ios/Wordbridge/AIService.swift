@@ -32,11 +32,10 @@ import WordbridgeCore
 
     private func model(_ route: Route) -> any LanguageModelProvider {
         let system = FirebaseAI.SystemLanguageModel.default
-        let cloud = ai.geminiModel(name: Self.cloudModelName)
         switch route {
         case .deviceOnly: return system
-        case .cloudOnly: return cloud
-        case .hybrid: return .hybridModel(primary: system, secondary: cloud)
+        case .cloudOnly: return ai.geminiModel(name: Self.cloudModelName)
+        case .hybrid: return .hybridModel(primary: system, secondary: ai.geminiModel(name: Self.cloudModelName))
         }
     }
 

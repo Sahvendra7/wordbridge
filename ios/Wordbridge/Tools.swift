@@ -106,7 +106,7 @@ struct SendOnceSheet: View {
                 Text("What will be sent").font(.headline)
                 Text("“\(said)”").font(.title3)
                 if hidden {
-                    Label("Your saved words are hidden. This device puts them back.", glyph: .shield)
+                    Label("Your private words are hidden. This device puts them back.", glyph: .shield)
                         .font(.subheadline.weight(.semibold)).foregroundStyle(Color.chosenFg)
                 }
                 DisclosureGroup("See full text", isExpanded: $full) {
